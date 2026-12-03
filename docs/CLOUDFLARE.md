@@ -1,6 +1,6 @@
 # PHYSICA Cloudflare backend
 
-Backend target: Cloudflare Workers (HTTP API), D1 (SQLite database) and Durable Objects (one authoritative WebSocket room actor per room). The Next.js frontend remains independently deployable; its browser should call the API via a configured `NEXT_PUBLIC_API_URL` (same-origin proxy can be configured at deployment).
+Frontend: Vercel (Next.js). Backend only: a separate Cloudflare Worker (`workers/api`), D1, and Durable Objects. `next.config.mjs` rewrites same-origin `/api/*` requests to `PHYSICA_API_ORIGIN`; configure that environment variable in Vercel to the deployed Worker URL. Do not deploy the Next.js frontend through the Cloudflare Worker project.
 
 ## API currently implemented
 - `GET /health`
@@ -17,22 +17,21 @@ npm run cf:dev
 ```
 Wrangler's local runtime keeps D1 and Durable Object state under its local `.wrangler` directory (ignored by git). Use a second terminal to test the API at `http://localhost:8787`.
 
-## Cloudflare Git deployment
-For the Cloudflare dashboard's Git-connected Workers build, keep the Worker name in the project settings identical to `package.json` `name` (`physlab-life`). The generated OpenNext self-reference service binding uses the package name; a mismatch can fail deployment with error 10143 (`WORKER_SELF_REFERENCE` points at a non-existent Worker), even when `npm run build` succeeds. The current repo package name is aligned to `physlab-life`.
+## Cloudflare Git deployment (API Worker only)
+In Cloudflare Workers Builds, create a Worker project from this repository with:
+- Worker name: `physica-api` (must match `workers/api/wrangler.toml`)
+- Root directory: `/`
+- Build command: `echo "PHYSICA frontend is deployed separately on Vercel"`
+- Deploy command: `npm run cf:migrate:remote && npm run cf:deploy:github`
+- Build variable: `PHYSICA_D1_DATABASE_ID` = the UUID of the Cloudflare D1 database (not a secret, but keep it in project settings).
 
-For Next.js deploys use Cloudflare's OpenNext setup (or the dashboard's guided Next.js migration) rather than treating `.next` as static assets. If the UI asks for a deploy command, use the OpenNext deploy command it generates; don't manually run generic `wrangler deploy` against an unbuilt Next output. Keep the Git integration targeting `main` so merged commits trigger production builds.
+The build process installs root dependencies; the deploy script invokes Wrangler with `workers/api/wrangler.toml` and injects the D1 ID into a temporary config file that it removes afterward. This keeps the ID out of Git. This project must not use `npm run build` / Next.js auto-migration; Vercel owns the frontend build. If the Cloudflare project currently has Worker name `physlab-life`, create/reconfigure it as `physica-api` and point deploy command to the API config above.
 
-## One-time Cloudflare setup and deployment
-Requires the account owner to authenticate Wrangler in a trusted terminal (`npx wrangler login`) and select the intended Cloudflare account. Then:
-```sh
-npm run cf:create-db
-```
-Copy the returned database ID to `database_id` in `workers/api/wrangler.toml`, then:
-```sh
-npm run cf:migrate:remote
-npm run cf:deploy
-```
-Never commit account secrets or teacher tokens. The API currently sets permissive CORS for integration; before a public production launch set `ALLOWED_ORIGIN` to the exact frontend origin and enforce it in middleware. Add rate limits, teacher-token authorization for teacher actions, abuse controls, retention policy, and authentication before broad public exposure.
+Create the D1 database `physica-db` in Cloudflare first and copy its database UUID into `PHYSICA_D1_DATABASE_ID`. Wrangler login/Cloudflare Build authorization must allow deploying the Worker and applying D1 migrations. `npm run cf:create-db` remains available for a locally authenticated Wrangler session.
+
+In Vercel, set `PHYSICA_API_ORIGIN` to the Worker URL (for example `https://physica-api.<account-subdomain>.workers.dev`) for the Production, Preview, and Development environments as appropriate. The `/api/*` rewrite then proxies browser calls to the Worker while the browser stays on the Vercel origin.
+
+Never commit account secrets or teacher tokens. The API currently permits `*` CORS by default; before direct cross-origin API use, set `ALLOWED_ORIGIN` to the exact frontend origin. Add rate limits, teacher-token authorization for teacher actions, abuse controls, retention policy, and authentication before broad public exposure.
 
 ## Data model
 D1 schema/migration: `workers/api/migrations/0001_initial.sql` — rooms, guest participants, and submitted lab results. Shared live instrument/session state belongs to Durable Object storage, not client-authoritative data. R2 can be added later for uploaded reports/assets; no object storage is needed for the current feature set.
