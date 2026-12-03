@@ -17,6 +17,11 @@ npm run cf:dev
 ```
 Wrangler's local runtime keeps D1 and Durable Object state under its local `.wrangler` directory (ignored by git). Use a second terminal to test the API at `http://localhost:8787`.
 
+## Cloudflare Git deployment
+For the Cloudflare dashboard's Git-connected Workers build, keep the Worker name in the project settings identical to `package.json` `name` (`physlab-life`). The generated OpenNext self-reference service binding uses the package name; a mismatch can fail deployment with error 10143 (`WORKER_SELF_REFERENCE` points at a non-existent Worker), even when `npm run build` succeeds. The current repo package name is aligned to `physlab-life`.
+
+For Next.js deploys use Cloudflare's OpenNext setup (or the dashboard's guided Next.js migration) rather than treating `.next` as static assets. If the UI asks for a deploy command, use the OpenNext deploy command it generates; don't manually run generic `wrangler deploy` against an unbuilt Next output. Keep the Git integration targeting `main` so merged commits trigger production builds.
+
 ## One-time Cloudflare setup and deployment
 Requires the account owner to authenticate Wrangler in a trusted terminal (`npx wrangler login`) and select the intended Cloudflare account. Then:
 ```sh
