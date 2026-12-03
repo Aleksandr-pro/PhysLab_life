@@ -22,7 +22,7 @@ npm run dev
 - `/profile`, `/admin` — профиль и администрирование
 
 ## Технологии
-Frontend: Next.js 15 + React 19 + TypeScript + Tailwind CSS 4. Backend: Cloudflare Workers, D1 и Durable Objects (WebSocket-состояние комнат).
+Frontend: Next.js 15 + React 19 + TypeScript + Tailwind CSS 4, развёртывается на Vercel. API backend: отдельный Cloudflare Worker, D1 и Durable Objects (WebSocket-состояние комнат). См. `docs/CLOUDFLARE.md`.
 
 ## Локальный API
 Требуются два терминала:

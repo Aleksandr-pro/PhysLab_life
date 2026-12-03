@@ -1,5 +1,5 @@
 {
-  "name": "physlab-life",
+  "name": "physica",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,9 +10,10 @@
     "cf:dev": "wrangler dev --config workers/api/wrangler.toml --local --ip 0.0.0.0",
     "cf:deploy": "wrangler deploy --config workers/api/wrangler.toml",
     "cf:migrate:local": "wrangler d1 migrations apply physica-db --local --config workers/api/wrangler.toml",
-    "cf:migrate:remote": "wrangler d1 migrations apply physica-db --remote --config workers/api/wrangler.toml",
+    "cf:migrate:remote": "node scripts/cloudflare-wrangler.mjs d1 migrations apply physica-db --remote",
     "cf:create-db": "wrangler d1 create physica-db",
-    "cf:whoami": "wrangler whoami"
+    "cf:whoami": "wrangler whoami",
+    "cf:deploy:github": "node scripts/cloudflare-wrangler.mjs deploy"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
