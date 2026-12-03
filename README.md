@@ -21,6 +21,16 @@ npm run dev
 - `/results` — отчёты, оценки, аналитика процесса
 - `/profile`, `/admin` — профиль и администрирование
 
-## Технологии (Этап 1)
-Next.js 15 + React 19 + TypeScript + Tailwind CSS 4, lucide-react, qrcode.
-Сервер, БД и Cloudflare — следующий этап, см. `docs/ARCHITECTURE.md`.
+## Технологии
+Frontend: Next.js 15 + React 19 + TypeScript + Tailwind CSS 4. Backend: Cloudflare Workers, D1 и Durable Objects (WebSocket-состояние комнат).
+
+## Локальный API
+Требуются два терминала:
+```bash
+npm run cf:migrate:local
+npm run cf:dev       # API на :8787
+```
+```bash
+npm run dev          # сайт на :3000, /api/* проксируется к Worker
+```
+API-разработка и настройка Cloudflare deployment: `docs/CLOUDFLARE.md`.

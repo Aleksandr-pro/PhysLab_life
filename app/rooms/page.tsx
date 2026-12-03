@@ -19,6 +19,31 @@ export default function Rooms(){
   const [joinCode,setJoinCode]=useState("");
   const [session,setSession]=useState("");
   const [locked,setLocked]=useState(false);
+  const [apiMessage,setApiMessage]=useState("");
+  const [teacherToken,setTeacherToken]=useState("");
+  const [busy,setBusy]=useState(false);
+
+  async function createRoom(){
+    setBusy(true); setApiMessage("");
+    try {
+      const response=await fetch("/api/rooms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({title:"Занятие по физике",labId:"density",teacherName:"Учитель"})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Не удалось создать комнату");
+      setCode(data.code); setTeacherToken(data.teacherToken); setApiMessage("Комната создана на сервере Cloudflare и сохранена в D1.");
+    } catch { setCode(roomCode()); setApiMessage("API пока недоступен: показан демо-код. Запустите Cloudflare API."); }
+    finally { setBusy(false); }
+  }
+
+  async function joinRoom(){
+    setBusy(true); setApiMessage("");
+    try {
+      const response=await fetch(`/api/rooms/${encodeURIComponent(joinCode)}/join`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Не удалось подключиться");
+      setSession(data.resumeToken); setJoined(current=>[...current,data.name]); setApiMessage("Подключено к комнате на сервере; сессию можно восстановить по этому токену.");
+    } catch(error) { setApiMessage(error instanceof Error?error.message:"Ошибка подключения"); }
+    finally { setBusy(false); }
+  }
 
   const sizes = distribute(studentCount, groupCount);
   const groups = useMemo(()=>makeGroups(STUDENTS_MOCK.slice(0,studentCount), groupCount),[studentCount,groupCount]);
@@ -56,7 +81,9 @@ export default function Rooms(){
             <div className="small muted">Система учитывает реальное число подключённых, а не предполагаемое. Пример: 23 и 4 → 6+6+6+5.</div>
           </div>
         </>}
-        <button className="btn btn-primary" style={{width:"100%",marginTop:16}} onClick={()=>setCode(roomCode())}><Play size={18}/> Создать занятие</button>
+        <button className="btn btn-primary" style={{width:"100%",marginTop:16}} disabled={busy} onClick={createRoom}><Play size={18}/> {busy?"Подождите…":"Создать занятие на сервере"}</button>
+        {apiMessage && <p role="status" className="small" style={{marginBottom:0}}>{apiMessage}</p>}
+        {teacherToken && <p className="small muted">Секрет учителя получен. Не делитесь им публично.</p>}
       </div>
 
       {/* QR / live */}
@@ -103,7 +130,7 @@ export default function Rooms(){
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:10,marginTop:12}}>
         <div><label className="label">Код комнаты</label><input className="input" placeholder="K7X2P9" value={joinCode} onChange={e=>setJoinCode(e.target.value.toUpperCase())}/></div>
         <div><label className="label">Имя ученика</label><input className="input" placeholder="Например, Айдар" value={name} onChange={e=>setName(e.target.value)}/></div>
-        <div style={{display:"flex",alignItems:"flex-end"}}><button className="btn btn-primary" style={{width:"100%"}} onClick={()=>setSession("SES-"+Math.random().toString(36).slice(2,8).toUpperCase())}><Users size={16}/> Подключиться</button></div>
+        <div style={{display:"flex",alignItems:"flex-end"}}><button className="btn btn-primary" style={{width:"100%"}} disabled={busy||!name.trim()||!joinCode.trim()} onClick={joinRoom}><Users size={16}/> Подключиться</button></div>
       </div>
       {session && <div className="chip chip-green" style={{marginTop:12}}>Подключено! Идентификатор сессии: <b>{session}</b> · Сохраните его для возврата в рабочую область. <Link href="/lab/density" style={{fontWeight:800,color:"#2563EB"}}>Перейти в лабораторию →</Link></div>}
       <div style={{overflowX:"auto",marginTop:16}}><table>

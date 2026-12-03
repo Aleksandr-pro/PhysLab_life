@@ -4,3 +4,6 @@ out/
 .env*.local
 *.log
 .DS_Store
+.wrangler/
+.dev.vars
+workers/api/.dev.vars
