@@ -1,0 +1,2 @@
+import Shell from "@/components/Shell";
+export default function Profile(){return <Shell><h1 style={{fontSize:30}}>Профиль</h1><div className="card" style={{padding:20,maxWidth:640}}><h2 style={{fontSize:20}}>Постоянный профиль ученика пока не создан</h2><p className="muted">Постоянный вход ученика через личный код класса. Назначенные работы и выставленные баллы доступны в разделе «Мои работы».</p><p className="small">Учителям доступен вход по аккаунту, выданному администратором.</p></div></Shell>}

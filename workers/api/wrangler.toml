@@ -1,0 +1,40 @@
+name = "physica-api"
+main = "index.ts"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:3000,https://physica-steel.vercel.app,https://physica-alexandrs-projects-40ccc9eb.vercel.app,https://physica-git-main-alexandrs-projects-40ccc9eb.vercel.app"
+ROOM_TTL_HOURS = "8"
+
+[[ratelimits]]
+name = "ROOM_CREATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "ROOM_JOIN_LIMITER"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "ACCOUNT_LOGIN_LIMITER"
+namespace_id = "1003"
+simple = { limit = 10, period = 60 }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "phys_db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "ROOM_HUB"
+class_name = "RoomHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomHub"]
+
+[triggers]
+crons = ["0 3 * * *"]
