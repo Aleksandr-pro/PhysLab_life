@@ -88,7 +88,7 @@ export default function Admin() {
   }
 
   if (loading || !user) {
-    return <Shell role="teacher"><div className="muted">Загрузка…</div></Shell>;
+    return <Shell role="admin"><div className="muted">Загрузка…</div></Shell>;
   }
 
   const statCards = [
@@ -103,7 +103,7 @@ export default function Admin() {
   const used = invites.filter((i) => i.usedAt);
 
   return (
-    <Shell role="teacher">
+    <Shell role="admin">
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
         <div>
           <div className="muted small">Вы вошли как {user.login}</div>
