@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Atom, FlaskConical, GraduationCap, Briefcase, QrCode, Play, ArrowRight, CheckCircle2, Sparkles, BarChart3, Users } from "lucide-react";
-import { LABS, CURRICULUM } from "@/lib/data";
+import { LABS, GRADES } from "@/lib/data";
+import { contentForGrade } from "@/lib/content/physics-11";
+import SceneBand from "@/components/scenes/SceneBand";
 
 export default function Home(){
   return (
   <div>
     <header style={{position:"sticky",top:0,zIndex:20,background:"rgba(255,255,255,.9)",backdropFilter:"blur(10px)",borderBottom:"1px solid var(--border)"}}>
       <div style={{maxWidth:1200,margin:"0 auto",padding:"14px 20px",display:"flex",alignItems:"center",gap:12}}>
-        <Link href="/" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:20}}><span style={{width:38,height:38,borderRadius:12,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={20}/></span>PHYSICA</Link>
+        <Link href="/" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:20}}><span style={{width:38,height:38,borderRadius:12,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={20}/></span>Lab_platform</Link>
         <nav className="hidden md:flex" style={{gap:18,marginLeft:24,fontWeight:600,fontSize:14}}>
           <Link href="/learn">Обучение</Link><Link href="/lab">Лаборатория</Link><Link href="/rooms">Занятия</Link><Link href="/teacher">Учителям</Link>
         </nav>
@@ -22,7 +24,7 @@ export default function Home(){
       <div>
         <span className="chip chip-blue"><Sparkles size={14}/> Интерактивная образовательная платформа по физике</span>
         <h1 style={{fontSize:"clamp(36px,6vw,64px)",lineHeight:1.02,letterSpacing:-1.5,margin:"18px 0"}}>Учи физику<br/>через <span style={{color:"#2563EB"}}>эксперимент</span>,<br/>а не переписывание.</h1>
-        <p className="muted" style={{fontSize:18,lineHeight:1.6}}>PHYSICA объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду — для учеников 5–11 классов и учителей физики.</p>
+        <p className="muted" style={{fontSize:18,lineHeight:1.6}}>Lab_platform объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду — для учеников 5–11 классов и учителей физики, химии, биологии и географии.</p>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:22}}>
           <Link href="/lab/density" className="btn btn-primary" style={{padding:"14px 22px"}}><Play size={18}/> Открыть лабораторию</Link>
           <Link href="/rooms" className="btn btn-ghost" style={{padding:"14px 22px"}}><QrCode size={18}/> Создать занятие</Link>
@@ -33,8 +35,16 @@ export default function Home(){
           ))}
         </div>
       </div>
-      <div className="lab-dark" style={{padding:20}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><b>Лаборатория №3</b><span className="chip chip-green">● Live</span></div>
+      <div className="lab-dark" style={{padding:0,overflow:"hidden"}}>
+        <div style={{position:"relative",height:"clamp(220px,28vw,300px)"}}>
+          <SceneBand variant="visualization" />
+          <div style={{position:"absolute",top:14,left:14,right:14,display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+            <b style={{fontSize:14}}>3D-сцена · атом</b>
+            <span className="chip chip-green" style={{background:"rgba(240,253,244,.92)"}}>● Live</span>
+          </div>
+        </div>
+        <div style={{padding:20}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><b>Лаборатория №3</b><span className="chip chip-blue">7 класс</span></div>
         <div style={{fontSize:22,fontWeight:900,marginTop:10}}>Определение плотности вещества</div>
         <div className="muted small">7 класс · Механика · Весы и мензурка</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginTop:16}}>
@@ -45,6 +55,7 @@ export default function Home(){
         <div className="progress" style={{marginTop:16,background:"#1E293B"}}><div style={{width:"40%"}}/></div>
         <div className="small" style={{marginTop:8}}>Выполнено 2 из 5 этапов · 40%</div>
         <Link href="/lab/density" className="btn btn-cyan" style={{width:"100%",marginTop:14}}>Продолжить эксперимент <ArrowRight size={16}/></Link>
+        </div>
       </div>
     </section>
 
@@ -84,12 +95,15 @@ export default function Home(){
       <h2 style={{fontSize:30,letterSpacing:-.5}}>Учебная структура 5–11 классов</h2>
       <p className="muted">Физика → Класс → Раздел → Тема → Теория · Формулы · Примеры · Задачи · Лабораторные · Тесты. Не зависит от одного учебника.</p>
       <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:14}}>
-        {CURRICULUM.map(g=>(<Link key={g.grade} href="/learn" className="chip chip-blue" style={{padding:"10px 16px",fontSize:14}}>{g.grade} класс · {g.sections.length} раздела</Link>))}
+        {GRADES.map(g=>{
+          const c=contentForGrade(g);
+          return <Link key={g} href="/learn" className="chip chip-blue" style={{padding:"10px 16px",fontSize:14}}>{c?`${g} класс · ${c.chapters[0].num} глава`:`${g} класс`}</Link>;
+        })}
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginTop:20}}>
         {LABS.map(l=>(
-          <Link key={l.id} href={l.status==="ready"?"/lab/density":"/lab"} className="card card-hover" style={{padding:20}}>
-            <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip">№ {l.num} · {l.grade} класс</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-amber"}`}>{l.status==="ready"?"Интерактивная":"Скоро"}</span></div>
+          <Link key={l.id} href={l.href} className="card card-hover" style={{padding:20}}>
+            <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip">№ {l.num} · {l.grade} класс</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-blue"}`}>{l.status==="ready"?"Интерактивная":"Руководство"}</span></div>
             <h3 style={{margin:"12px 0 6px"}}>{l.title}</h3><p className="muted small">{l.desc}</p>
             <div className="small" style={{marginTop:10,display:"flex",gap:6,alignItems:"center"}}><CheckCircle2 size={14} color="#16A34A"/> {l.section} · {l.duration}</div>
           </Link>
@@ -98,7 +112,7 @@ export default function Home(){
     </section>
 
     <footer style={{borderTop:"1px solid var(--border)",padding:"28px 20px",textAlign:"center"}} className="muted small">
-      PHYSICA · Интерактивная цифровая научно-образовательная платформа · Mobile-first · Этап 1: основа платформы (сайт)
+      Lab_platform · Интерактивная цифровая научно-образовательная платформа · Mobile-first
     </footer>
   </div>);
 }

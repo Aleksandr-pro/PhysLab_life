@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { api, WORK_TYPE_RU } from "@/lib/api";
 import { useUser } from "@/lib/useUser";
+import SceneBand from "@/components/scenes/SceneBand";
 
 type Stage = { id: string; title: string; text?: string };
 type Payload = { stages?: Record<string, boolean>; report?: string };
@@ -220,7 +221,20 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
       </Link>
 
       {/* Шапка работы */}
-      <div className="card" style={{padding:18,marginTop:12}}>
+      <div className="card" style={{padding:0,overflow:"hidden",marginTop:12}}>
+        {/* 3D-сцена лаборатории по типу работы */}
+        <div style={{position:"relative",height:"clamp(160px,26vw,230px)"}}>
+          <SceneBand variant={work.type === "lab" ? "lab" : work.type === "visualization" ? "visualization" : "practical"} />
+          <div style={{position:"absolute",top:12,left:12,display:"flex",gap:8,flexWrap:"wrap"}}>
+            <span className="chip chip-blue" style={{background:"rgba(255,255,255,.9)",backdropFilter:"blur(6px)"}}>
+              {typeIcon(work.type, 13)} {WORK_TYPE_RU[work.type]}
+            </span>
+            <span className="chip" style={{background:"rgba(15,23,42,.62)",color:"#E2E8F0",borderColor:"rgba(255,255,255,.16)",backdropFilter:"blur(6px)"}}>
+              {work.sectionTitle}
+            </span>
+          </div>
+        </div>
+        <div style={{padding:18}}>
         <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
           <span style={{width:44,height:44,borderRadius:12,background:"#EFF6FF",color:"#2563EB",display:"grid",placeItems:"center",flexShrink:0}}>
             {typeIcon(work.type)}
@@ -243,6 +257,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
             <LabIcon size={16}/> Открыть лабораторию
           </Link>
         )}
+        </div>
       </div>
 
       {/* Прогресс по этапам */}

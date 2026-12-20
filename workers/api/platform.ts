@@ -436,6 +436,39 @@ export async function handlePlatform(request: Request, env: PlatformEnv, url: UR
   }
 
   /* --- Пригласительные коды (админ) --- */
+  /* --- Админка: сводка и пользователи --- */
+  if (path === "/admin/stats" && method === "GET") {
+    const auth = await requireUser(env, request, "admin");
+    if ("error" in auth) return auth.error;
+    const s = await env.DB.prepare(
+      `SELECT
+        (SELECT COUNT(*) FROM users WHERE role = 'teacher') AS teachers,
+        (SELECT COUNT(*) FROM users WHERE role = 'student') AS students,
+        (SELECT COUNT(*) FROM users WHERE role = 'admin') AS admins,
+        (SELECT COUNT(*) FROM classes) AS classes,
+        (SELECT COUNT(*) FROM sections) AS sections,
+        (SELECT COUNT(*) FROM works) AS works,
+        (SELECT COUNT(*) FROM assignments) AS assignments,
+        (SELECT COUNT(*) FROM submissions WHERE status = 'submitted') AS submitted,
+        (SELECT COUNT(*) FROM grades) AS grades`,
+    ).first<any>();
+    return reply({ stats: s }, 200, origin);
+  }
+
+  if (path === "/admin/users" && method === "GET") {
+    const auth = await requireUser(env, request, "admin");
+    if ("error" in auth) return auth.error;
+    const rows = await env.DB.prepare(
+      `SELECT u.id, u.role, u.login, u.full_name AS fullName, u.subject,
+              u.is_active AS isActive, u.created_at AS createdAt, c.name AS className
+       FROM users u LEFT JOIN classes c ON c.id = u.class_id
+       ORDER BY CASE u.role WHEN 'admin' THEN 0 WHEN 'teacher' THEN 1 ELSE 2 END,
+                u.created_at
+       LIMIT 500`,
+    ).all();
+    return reply({ users: rows.results }, 200, origin);
+  }
+
   if (path === "/admin/invites" && method === "GET") {
     const auth = await requireUser(env, request, "admin");
     if ("error" in auth) return auth.error;
