@@ -48,7 +48,7 @@ export default function Results() {
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
         <div>
           <div className="muted small">Твои оценки</div>
-          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>Результаты</h1>
+          <h1 style={{margin:"4px 0"}}>Результаты</h1>
         </div>
         {avg && (
           <span className="chip chip-blue"><TrendingUp size={14}/> Средний балл: {avg}</span>

@@ -107,7 +107,7 @@ export default function Admin() {
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
         <div>
           <div className="muted small">Вы вошли как {user.login}</div>
-          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>Администрирование</h1>
+          <h1 style={{margin:"4px 0"}}>Администрирование</h1>
         </div>
         <span className="chip chip-amber"><Shield size={14}/> Администратор</span>
       </div>
@@ -151,7 +151,7 @@ export default function Admin() {
         </form>
 
         {freshCodes.length > 0 && (
-          <div style={{marginTop:14,padding:"14px 16px",borderRadius:12,background:"#F0FDF4",border:"1px solid #86EFAC"}}>
+          <div style={{marginTop:14,padding:"14px 16px",borderRadius:6,background:"#F0FDF4",border:"1px solid #86EFAC"}}>
             <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center",flexWrap:"wrap"}}>
               <b className="small">Создано: {freshCodes.length}</b>
               <div style={{display:"flex",gap:8}}>

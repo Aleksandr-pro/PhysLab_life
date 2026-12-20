@@ -57,12 +57,12 @@ export default function Shell({ children, role = "student" }: { children: React.
       {/* Desktop sidebar */}
       <aside className="hidden md:flex" style={{ width: 260, flexShrink: 0, flexDirection: "column", background: "var(--surface)", borderRight: "1px solid var(--border)", padding: 20, position: "sticky", top: 0, height: "100vh" }}>
         <Link href="/" className="display" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 22, letterSpacing: -.5 }}>
-          <span style={{ width: 40, height: 40, borderRadius: 12, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}><Atom size={22} /></span> Lab_platform
+          <span style={{ width: 40, height: 40, borderRadius: 6, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}><Atom size={22} /></span> Lab_platform
         </Link>
         <div className="chip chip-blue" style={{ marginTop: 14, alignSelf: "flex-start" }}>{ROLE_LABEL[effective]}</div>
         <nav style={{ marginTop: 22, display: "grid", gap: 6 }}>
           {nav.map(n => (
-            <Link key={n.href + n.label} href={n.href} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", borderRadius: 12, fontWeight: 600, background: isActive(n.href) ? "#E0E7FF" : "transparent", color: isActive(n.href) ? "#4F46E5" : "var(--text)" }}>
+            <Link key={n.href + n.label} href={n.href} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", borderRadius: 6, fontWeight: 600, background: isActive(n.href) ? "#E0E7FF" : "transparent", color: isActive(n.href) ? "#4F46E5" : "var(--text)" }}>
               <n.icon size={19} />{n.label}
             </Link>
           ))}
@@ -85,7 +85,7 @@ export default function Shell({ children, role = "student" }: { children: React.
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
         {/* Mobile topbar */}
         <header className="md:hidden" style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--surface)", borderBottom: "1px solid var(--border)", padding: "12px 16px", display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ width: 34, height: 34, borderRadius: 10, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}><Atom size={18} /></span>
+          <span style={{ width: 34, height: 34, borderRadius: 6, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}><Atom size={18} /></span>
           <b>Lab_platform</b><span className="chip chip-blue" style={{ marginLeft: 4 }}>{ROLE_LABEL[effective]}</span>
           <button onClick={() => setDark(!dark)} className="btn btn-ghost" style={{ marginLeft: "auto", padding: 8 }}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
           {effective !== "admin" && (

@@ -376,7 +376,7 @@ export default function ClassPage() {
                 <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
                   {subItems.map((it) => (
                     <div key={it.assignmentId}
-                      style={{ padding: "12px 14px", border: "1px solid var(--border)", borderRadius: 12, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                      style={{ padding: "12px 14px", border: "1px solid var(--border)", borderRadius: 6, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                       <div style={{ flex: "1 1 230px", minWidth: 0 }}>
                         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                           <b className="small">{it.title}</b>
@@ -450,7 +450,7 @@ export default function ClassPage() {
                 {s.works.map((w) => {
                   const isAssigned = assignments.some((a) => a.title === w.title && a.sectionTitle === s.title);
                   return (
-                    <div key={w.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", background: "var(--bg, #F5F7FB)", borderRadius: 12, flexWrap: "wrap" }}>
+                    <div key={w.id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 12px", background: "var(--bg, #F5F7FB)", borderRadius: 6, flexWrap: "wrap" }}>
                       <span className={`chip ${w.type === "lab" ? "chip-green" : w.type === "practical" ? "chip-blue" : "chip-amber"}`}>
                         {WORK_TYPE_RU[w.type] || w.type}
                       </span>

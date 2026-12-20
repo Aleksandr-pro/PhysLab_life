@@ -5,7 +5,7 @@ import { FlaskConical, Clock } from "lucide-react";
 export default function LabCatalog(){
   return (
   <Shell role="student">
-    <h1 style={{fontSize:30,letterSpacing:-.5,margin:"4px 0"}}>Научная лаборатория</h1>
+    <h1 style={{margin:"4px 0"}}>Научная лаборатория</h1>
     <p className="muted">Лабораторные работы 5–11 классов: интерактивные симуляции и методические руководства для опытов с реальным оборудованием.</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16,marginTop:18}}>
       {LABS.map(l=>(
