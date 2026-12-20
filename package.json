@@ -13,7 +13,8 @@
     "cf:migrate:remote": "node scripts/cloudflare-wrangler.mjs d1 migrations apply lab_plat --remote",
     "cf:create-db": "wrangler d1 create lab_plat",
     "cf:whoami": "wrangler whoami",
-    "cf:deploy:github": "node scripts/cloudflare-wrangler.mjs deploy"
+    "cf:deploy:github": "node scripts/cloudflare-wrangler.mjs deploy && node scripts/put-secret.mjs ADMIN_BOOTSTRAP_SECRET",
+    "cf:secret:bootstrap": "node scripts/put-secret.mjs ADMIN_BOOTSTRAP_SECRET"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
