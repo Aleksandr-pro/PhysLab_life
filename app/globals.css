@@ -8,6 +8,14 @@
 [data-theme="dark"]{
   --bg:#0B1220; --surface:#111827; --surface2:#1E293B; --text:#F1F5F9; --muted:#94A3B8; --border:#1E293B;
 }
+/* Тёмная тема: чипы и акцентные поверхности */
+[data-theme="dark"] .chip{background:#1E293B;color:#94A3B8;border-color:#334155}
+[data-theme="dark"] .chip-blue{background:rgba(37,99,235,.16);color:#60A5FA;border-color:rgba(96,165,250,.35)}
+[data-theme="dark"] .chip-green{background:rgba(22,163,74,.16);color:#4ADE80;border-color:rgba(74,222,128,.35)}
+[data-theme="dark"] .chip-amber{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(251,191,36,.35)}
+[data-theme="dark"] .card-hover:hover{border-color:#475569}
+[data-theme="dark"] .btn-ghost:hover{border-color:#60A5FA;color:#60A5FA}
+::selection{background:rgba(37,99,235,.18)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
