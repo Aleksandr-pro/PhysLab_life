@@ -91,6 +91,14 @@ check("CSS: радиусы только <10px (без крупных скруг�
 const shell = readFileSync(join(ROOT, "components/Shell.tsx"), "utf8");
 check("Shell: контент учитывает safe-area снизу", /calc\(96px \+ env\(safe-area-inset-bottom\)\)/.test(shell));
 check("Shell: лого без градиента", !/linear-gradient/.test(shell));
+// Меню не мешают друг другу: боковое — только десктоп, верхнее/нижнее — только мобиле
+check("Shell: боковое меню только ≥md (hidden md:flex)", /className="hidden md:flex"/.test(shell));
+const mobileMenus = shell.split('className="md:hidden"').length - 1;
+check("Shell: верхнее и нижнее меню только <md (2× md:hidden)", mobileMenus >= 2, `найдено ${mobileMenus}`);
+const stepsTop = /sticky-steps\{position:sticky;top:(\d+)px/.exec(css);
+check("CSS: липкий прогресс ниже топбара (top ≥ 70px)", !!stepsTop && Number(stepsTop[1]) >= 70, stepsTop ? stepsTop[1] : "нет правила");
+check("Shell: нижнее меню учитывает safe-area (не перекрывает фикс-бары)", /env\(safe-area-inset-bottom\)/.test(shell));
+check("lab-5: есть визуальная модель опыта", readFileSync(join(ROOT, "app/learn/11/7/lab-5/page.tsx"), "utf8").includes("RefractScene"));
 
 /* ---------- 5. Роли ---------- */
 check("Shell: есть навигация админа (ADMIN_NAV → /admin)", /admin:\s*\[[^\]]*\/admin/s.test(shell));

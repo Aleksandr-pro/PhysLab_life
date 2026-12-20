@@ -50,7 +50,7 @@
 ::selection{background:rgba(79,70,229,.18)}
 
 /* — липкие панели — */
-.sticky-steps{position:sticky;top:62px;z-index:15}
+.sticky-steps{position:sticky;top:72px;z-index:15}
 @media(min-width:768px){.sticky-steps{top:12px}}
 /* На телефоне — фикс-бар над нижней навигацией; на ПК — обычный блок в потоке,
    ничего не перекрывает (фикс на десктопе врезался в контент). */

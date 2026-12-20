@@ -17,6 +17,6 @@ const LabScene = dynamic(() => import("./LabScene"), {
 });
 
 /** Ленивая 3D-сцена: гидратация только на клиенте, SSR-заглушка с тем же фоном. */
-export default function SceneBand({ variant = "lab" }: { variant?: SceneVariant }) {
-  return <LabScene variant={variant} />;
+export default function SceneBand({ variant = "lab", loadColor, loadScale }: { variant?: SceneVariant; loadColor?: string; loadScale?: number }) {
+  return <LabScene variant={variant} loadColor={loadColor} loadScale={loadScale} />;
 }
