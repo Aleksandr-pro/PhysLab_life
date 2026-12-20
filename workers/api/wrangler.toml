@@ -4,11 +4,11 @@ compatibility_date = "2026-12-03"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://physica-steel.vercel.app"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "physica-db"
+database_name = "lab_plat"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
 migrations_dir = "migrations"
 

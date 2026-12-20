@@ -45,7 +45,7 @@ Vercel: Next.js 15 (лендинг, кабинеты, рабочее прост�
    │  rewrite /ws/*   →  PHYSICA_API_ORIGIN   (пока добавить)
    ▼
 Cloudflare Worker (workers/api): REST + WebSocket
-   ├── D1 «physica-db»      — все данные (0001 комнаты, 0002 платформа)
+   ├── D1 «lab_plat»        — все данные (0001 комнаты, 0002 платформа, 0003 приглашения)
    ├── Durable Object RoomHub — live-состояние занятий/лабораторий
    └── (опц.) R2 — отчёты/файлы, KV — rate-limit/флаги
 ```
@@ -148,7 +148,7 @@ Cloudflare Worker (workers/api): REST + WebSocket
 2. Env: `PHYSICA_API_ORIGIN=https://physica-api.<account>.workers.dev` (Production/Preview/Development).
 
 **Cloudflare (API)**
-1. Создать D1 `physica-db` → UUID в переменную `PHYSICA_D1_DATABASE_ID` (Build variable).
+1. D1 база `lab_plat` создана ✅ (биндинг `DB`) → UUID в переменную `PHYSICA_D1_DATABASE_ID` (Build variable; фолбэки `D1_DATABASE_ID`/`DB`).
 2. Workers Builds → новый проект из этого репо: root `/`, build `echo …`, deploy `npm run cf:migrate:remote && npm run cf:deploy:github` (см. `docs/CLOUDFLARE.md`).
 3. Secrets/vars Worker'а: `ALLOWED_ORIGIN` = точный домен Vercel, `ADMIN_BOOTSTRAP_SECRET` = случайная строка (локально — `workers/api/.dev.vars`, уже в .gitignore).
 4. После первого деплоя: `curl -X POST https://<worker>/admin/bootstrap` с секретом и логином/паролем админа (создаётся ровно один раз); админ выдаёт пригласительные коды учителям (`POST /admin/invites`).
