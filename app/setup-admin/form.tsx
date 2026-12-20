@@ -51,8 +51,8 @@ export default function SetupForm({ preset }: { preset: Preset }) {
   return (
     <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 20, background: "var(--bg, #F5F7FB)" }}>
       <form onSubmit={submit} className="card" style={{ width: "100%", maxWidth: 440, padding: 28 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 20, marginBottom: 6 }}>
-          <span style={{ width: 40, height: 40, borderRadius: 12, background: "linear-gradient(135deg,#2563EB,#06B6D4)", display: "grid", placeItems: "center", color: "#fff" }}>
+        <div className="display" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 20, marginBottom: 6 }}>
+          <span style={{ width: 40, height: 40, borderRadius: 12, background: "linear-gradient(135deg,#4F46E5,#EA580C)", display: "grid", placeItems: "center", color: "#fff" }}>
             <ShieldCheck size={22} />
           </span>
           Первый запуск
@@ -94,7 +94,7 @@ export default function SetupForm({ preset }: { preset: Preset }) {
         </button>
 
         <div className="muted small" style={{ marginTop: 14, textAlign: "center" }}>
-          Уже есть аккаунт? <Link href="/login" style={{ color: "#2563EB", fontWeight: 700 }}>Войти</Link>
+          Уже есть аккаунт? <Link href="/login" style={{ color: "#4F46E5", fontWeight: 700 }}>Войти</Link>
         </div>
       </form>
     </div>

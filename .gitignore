@@ -9,3 +9,4 @@ out/
 workers/api/.dev.vars
 workers/api/.wrangler-generated-*.toml
 *.tsbuildinfo
+__pycache__/

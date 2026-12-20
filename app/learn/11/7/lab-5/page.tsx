@@ -63,7 +63,7 @@ export default function Lab5Page() {
         </div>
         <h1 style={{margin:"12px 0 8",fontSize:24,letterSpacing:-.4,lineHeight:1.25}}>{lab.title}</h1>
         <div style={{display:"flex",gap:8,alignItems:"flex-start",padding:"12px 14px",borderRadius:12,background:"var(--surface2)"}}>
-          <Target size={18} color="#2563EB" style={{flexShrink:0,marginTop:2}}/>
+          <Target size={18} color="#4F46E5" style={{flexShrink:0,marginTop:2}}/>
           <div className="small"><b>Цель:</b> {lab.goal}</div>
         </div>
       </div>
@@ -72,7 +72,7 @@ export default function Lab5Page() {
       <div className="sticky-steps card" style={{padding:"12px 16px",marginTop:14}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
           <b className="small" style={{display:"flex",gap:7,alignItems:"center"}}>
-            <ListChecks size={16} color="#2563EB"/> Этапы работы
+            <ListChecks size={16} color="#4F46E5"/> Этапы работы
           </b>
           <span className={`small ${allDone ? "" : "muted"}`} style={{color: allDone ? "#16A34A" : undefined, fontWeight: 700}}>
             {hydrated ? `${doneCount} из ${total}` : "…"}
@@ -85,7 +85,7 @@ export default function Lab5Page() {
 
       {/* Оборудование */}
       <div className="card" style={{padding:18,marginTop:14}}>
-        <b style={{display:"flex",gap:8,alignItems:"center",fontSize:15}}><FlaskConical size={17} color="#06B6D4"/> Оборудование</b>
+        <b style={{display:"flex",gap:8,alignItems:"center",fontSize:15}}><FlaskConical size={17} color="#EA580C"/> Оборудование</b>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}>
           {lab.equipment.map((e) => (<span key={e} className="chip" style={{padding:"8px 12px",fontSize:13}}>{e}</span>))}
         </div>
@@ -93,7 +93,7 @@ export default function Lab5Page() {
 
       {/* Ход работы */}
       <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
-        <ListChecks size={19} color="#2563EB"/> Ход работы
+        <ListChecks size={19} color="#4F46E5"/> Ход работы
       </h2>
       <div style={{display:"grid",gap:10}}>
         {lab.stages.map((s, i) => {
@@ -126,12 +126,12 @@ export default function Lab5Page() {
 
       {/* Формулы */}
       <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
-        <Sigma size={19} color="#2563EB"/> Формулы
+        <Sigma size={19} color="#4F46E5"/> Формулы
       </h2>
       <div style={{display:"grid",gap:10}}>
         {lab.formulas.map((f) => (
           <div key={f.expr} className="card" style={{padding:16}}>
-            <div style={{fontSize:19,fontWeight:900,color:"#2563EB",fontFamily:"ui-monospace,monospace",wordBreak:"break-word"}}>{f.expr}</div>
+            <div style={{fontSize:19,fontWeight:900,color:"#4F46E5",fontFamily:"ui-monospace,monospace",wordBreak:"break-word"}}>{f.expr}</div>
             <div style={{display:"grid",gap:5,marginTop:10}}>
               {f.vars.map(([sym, desc]) => (
                 <div key={sym} className="small" style={{display:"flex",gap:8}}>
@@ -159,14 +159,14 @@ export default function Lab5Page() {
 
       {/* Отчёт */}
       <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
-        <ClipboardList size={19} color="#2563EB"/> Структура отчёта
+        <ClipboardList size={19} color="#4F46E5"/> Структура отчёта
       </h2>
       <div className="card" style={{padding:16}}>
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           {lab.report.map((r) => (<span key={r} className="chip" style={{padding:"8px 12px",fontSize:13}}>{r}</span>))}
         </div>
-        <div style={{display:"flex",gap:8,alignItems:"flex-start",marginTop:14,padding:"12px 14px",borderRadius:12,background:"#EFF6FF",border:"1px solid #DBEAFE"}}>
-          <BookOpen size={17} color="#2563EB" style={{flexShrink:0,marginTop:1}}/>
+        <div style={{display:"flex",gap:8,alignItems:"flex-start",marginTop:14,padding:"12px 14px",borderRadius:12,background:"#E0E7FF",border:"1px solid #C7D2FE"}}>
+          <BookOpen size={17} color="#4F46E5" style={{flexShrink:0,marginTop:1}}/>
           <div className="small" style={{color:"#1E40AF"}}>{lab.note}</div>
         </div>
       </div>

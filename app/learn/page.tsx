@@ -27,7 +27,7 @@ export default function Learn() {
             <button key={g} onClick={() => { setGrade(g); setTopicId("t1"); }}
               className="btn"
               style={{
-                background: active ? "#2563EB" : "var(--surface)",
+                background: active ? "#4F46E5" : "var(--surface)",
                 color: active ? "#fff" : "var(--text)",
                 border: "1px solid var(--border)",
                 position: "relative",
@@ -66,14 +66,14 @@ export default function Learn() {
                     <button key={t.id} onClick={() => setTopicId(t.id)}
                       style={{
                         textAlign:"left",padding:"12px 14px",borderRadius:12,
-                        border:`1px solid ${active ? "#2563EB" : "var(--border)"}`,
-                        background: active ? "#EFF6FF" : "var(--surface)",
+                        border:`1px solid ${active ? "#4F46E5" : "var(--border)"}`,
+                        background: active ? "#E0E7FF" : "var(--surface)",
                         fontWeight:700,display:"flex",gap:10,alignItems:"center",
                         color:"var(--text)",
                       }}>
                       <span className="muted small">{i + 1}.</span>
                       <span style={{flex:1}}>{t.title}</span>
-                      {active && <CheckCircle2 size={16} color="#2563EB"/>}
+                      {active && <CheckCircle2 size={16} color="#4F46E5"/>}
                     </button>
                   );
                 })}
@@ -109,7 +109,7 @@ export default function Learn() {
                   <div style={{display:"grid",gap:10,marginTop:14}}>
                     {topic.formulas.map((f) => (
                       <div key={f.expr} className="card" style={{padding:14,background:"var(--surface2)"}}>
-                        <div style={{fontSize:19,fontWeight:900,color:"#2563EB",fontFamily:"ui-monospace,monospace"}}>{f.expr}</div>
+                        <div style={{fontSize:19,fontWeight:900,color:"#4F46E5",fontFamily:"ui-monospace,monospace"}}>{f.expr}</div>
                         <div className="small muted" style={{marginTop:5}}>{f.note}</div>
                       </div>
                     ))}
@@ -123,7 +123,7 @@ export default function Learn() {
               <div style={{display:"grid",gap:12,marginTop:12}}>
                 {FORMULAS.map((f) => (
                   <div key={f.f} style={{borderBottom:"1px solid var(--border)",paddingBottom:12}}>
-                    <div style={{fontSize:19,fontWeight:900,color:"#2563EB"}}>{f.f} <span className="small muted">· {f.name}</span></div>
+                    <div style={{fontSize:19,fontWeight:900,color:"#4F46E5"}}>{f.f} <span className="small muted">· {f.name}</span></div>
                     <div className="small" style={{marginTop:4}}>{f.vars.map(([s, d]) => (<span key={s} className="chip" style={{marginRight:6,marginBottom:4}}>{s} — {d}</span>))}</div>
                     <div className="small muted" style={{marginTop:6}}>Пример: {f.ex}</div>
                   </div>
@@ -138,7 +138,7 @@ export default function Learn() {
                   <Link key={l.id} href={l.href}
                     style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center",padding:"10px 0",borderBottom:"1px solid var(--border)"}} className="small">
                     <span>№{l.num} · {l.title}</span>
-                    <b style={{color:"#2563EB",whiteSpace:"nowrap"}}>{l.status === "ready" ? "Открыть" : "Руководство"}</b>
+                    <b style={{color:"#4F46E5",whiteSpace:"nowrap"}}>{l.status === "ready" ? "Открыть" : "Руководство"}</b>
                   </Link>
                 ))}
               </div>

@@ -256,8 +256,8 @@ export default function ClassPage() {
             style={{
               display: "flex", gap: 8, alignItems: "center", padding: "10px 16px", border: "none", cursor: "pointer",
               fontWeight: 800, fontSize: 14, background: "transparent",
-              color: tab === t.id ? "#2563EB" : "var(--muted)",
-              borderBottom: tab === t.id ? "3px solid #2563EB" : "3px solid transparent",
+              color: tab === t.id ? "#4F46E5" : "var(--muted)",
+              borderBottom: tab === t.id ? "3px solid #4F46E5" : "3px solid transparent",
               marginBottom: -1,
             }}>
             <t.icon size={16} /> {t.label}
@@ -340,7 +340,7 @@ export default function ClassPage() {
                   <thead><tr><th>#</th><th>ФИО</th><th>Логин</th><th>Статус</th><th></th></tr></thead>
                   <tbody>
                     {detail.students.map((s, i) => (
-                      <tr key={s.id} style={openStudent?.id === s.id ? { background: "#EFF6FF" } : undefined}>
+                      <tr key={s.id} style={openStudent?.id === s.id ? { background: "#E0E7FF" } : undefined}>
                         <td className="muted">{i + 1}</td>
                         <td><b>{s.fullName}</b></td>
                         <td style={{ fontFamily: "monospace" }}>{s.login}</td>

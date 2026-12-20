@@ -155,7 +155,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
 
         <div className="card" style={{padding:20,marginTop:16}}>
           <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-            <span style={{width:44,height:44,borderRadius:12,background:"#EFF6FF",color:"#2563EB",display:"grid",placeItems:"center"}}>
+            <span style={{width:44,height:44,borderRadius:12,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}>
               {typeIcon(work.type)}
             </span>
             <div>
@@ -189,7 +189,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
 
         {grade ? (
           <div className="card" style={{padding:24,marginTop:16,display:"flex",gap:18,alignItems:"center"}}>
-            <span style={{width:64,height:64,borderRadius:999,background:"#EFF6FF",color:"#2563EB",display:"grid",placeItems:"center",fontSize:26,fontWeight:900}}>
+            <span style={{width:64,height:64,borderRadius:999,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",fontSize:26,fontWeight:900}}>
               {grade.score}
             </span>
             <div>
@@ -236,7 +236,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
         </div>
         <div style={{padding:18}}>
         <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-          <span style={{width:44,height:44,borderRadius:12,background:"#EFF6FF",color:"#2563EB",display:"grid",placeItems:"center",flexShrink:0}}>
+          <span style={{width:44,height:44,borderRadius:12,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
             {typeIcon(work.type)}
           </span>
           <div style={{minWidth:0,flex:"1 1 200px"}}>

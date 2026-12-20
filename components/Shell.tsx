@@ -37,13 +37,13 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
   <div style={{minHeight:"100vh",display:"flex"}}>
     {/* Desktop sidebar */}
     <aside className="hidden md:flex" style={{width:260,flexShrink:0,flexDirection:"column",background:"var(--surface)",borderRight:"1px solid var(--border)",padding:20,position:"sticky",top:0,height:"100vh"}}>
-      <Link href="/" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:22,letterSpacing:-.5}}>
-        <span style={{width:40,height:40,borderRadius:12,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={22}/></span> Lab_platform
+      <Link href="/" className="display" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:22,letterSpacing:-.5}}>
+        <span style={{width:40,height:40,borderRadius:12,background:"linear-gradient(135deg,#4F46E5,#EA580C)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={22}/></span> Lab_platform
       </Link>
       <div className="chip chip-blue" style={{marginTop:14,alignSelf:"flex-start"}}>{role==="teacher"?"Пространство учителя":"Пространство ученика"}</div>
       <nav style={{marginTop:22,display:"grid",gap:6}}>
         {nav.map(n=>(
-          <Link key={n.href+n.label} href={n.href} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 14px",borderRadius:12,fontWeight:600,background:isActive(n.href)?"#EFF6FF":"transparent",color:isActive(n.href)?"#2563EB":"var(--text)"}}>
+          <Link key={n.href+n.label} href={n.href} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 14px",borderRadius:12,fontWeight:600,background:isActive(n.href)?"#E0E7FF":"transparent",color:isActive(n.href)?"#4F46E5":"var(--text)"}}>
             <n.icon size={19}/>{n.label}
           </Link>
         ))}
@@ -52,7 +52,7 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
         <Link href={role==="teacher"?"/student":"/teacher"} className="btn btn-ghost" style={{width:"100%"}}>{role==="teacher"?<><GraduationCap size={18}/> Режим ученика</>:<><Briefcase size={18}/> Режим учителя</>}</Link>
         <button className="btn btn-ghost" onClick={()=>setDark(!dark)} style={{width:"100%"}}>{dark?<Sun size={18}/>:<Moon size={18}/>} {dark?"Светлая тема":"Тёмная тема"}</button>
         <div className="card" style={{padding:14,display:"flex",gap:10,alignItems:"center"}}>
-          <div style={{width:40,height:40,borderRadius:999,background:"#2563EB",color:"#fff",display:"grid",placeItems:"center",fontWeight:800}}>{initials}</div>
+          <div style={{width:40,height:40,borderRadius:999,background:"#4F46E5",color:"#fff",display:"grid",placeItems:"center",fontWeight:800}}>{initials}</div>
           <div style={{minWidth:0}}><div style={{fontWeight:800,fontSize:14,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{displayName}</div><div className="muted small">{subtitle}</div></div>
           <button onClick={logout} title="Выйти" style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--muted)",padding:4}}><LogOut size={18}/></button>
         </div>
@@ -62,7 +62,7 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
     <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column"}}>
       {/* Mobile topbar */}
       <header className="md:hidden" style={{position:"sticky",top:0,zIndex:20,background:"var(--surface)",borderBottom:"1px solid var(--border)",padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
-        <span style={{width:34,height:34,borderRadius:10,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={18}/></span>
+        <span style={{width:34,height:34,borderRadius:10,background:"linear-gradient(135deg,#4F46E5,#EA580C)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={18}/></span>
         <b>Lab_platform</b><span className="chip chip-blue" style={{marginLeft:4}}>{role==="teacher"?"Учитель":"Ученик"}</span>
         <button onClick={()=>setDark(!dark)} className="btn btn-ghost" style={{marginLeft:"auto",padding:8}}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
         <Link href={role==="teacher"?"/student":"/teacher"} className="btn btn-ghost" style={{padding:8}}>{role==="teacher"?<GraduationCap size={18}/>:<Briefcase size={18}/>}</Link>
@@ -71,7 +71,7 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
       {/* Mobile bottom nav */}
       <nav className="md:hidden" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:30,background:"var(--surface)",borderTop:"1px solid var(--border)",display:"grid",gridTemplateColumns:`repeat(${nav.length},1fr)`,padding:"8px 6px calc(8px + env(safe-area-inset-bottom))"}}>
         {nav.map(n=>(
-          <Link key={n.href+n.label} href={n.href} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,fontSize:11,fontWeight:700,color:isActive(n.href)?"#2563EB":"var(--muted)",padding:"6px 2px"}}>
+          <Link key={n.href+n.label} href={n.href} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,fontSize:11,fontWeight:700,color:isActive(n.href)?"#4F46E5":"var(--muted)",padding:"6px 2px"}}>
             <n.icon size={22}/>{n.label}
           </Link>
         ))}
