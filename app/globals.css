@@ -69,19 +69,20 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit}
+.card,.btn,.input{max-width:100%}
 
 /* — типографика: шкала сдержанная (frontend-design: без дефолтных лечений) — */
 h1,h2,h3,h4,h5,h6,.display{
   font-family:var(--font-display);font-weight:800;letter-spacing:-.015em;line-height:1.2;
 }
-h1{font-size:clamp(24px,3.6vw,34px)}
-h2{font-size:clamp(20px,2.6vw,26px)}
-h3{font-size:clamp(16px,1.6vw,18px)}
+h1{font-size:clamp(22px,3vw,28px)}
+h2{font-size:clamp(18px,2.2vw,22px)}
+h3{font-size:clamp(15px,1.4vw,16px)}
 
 /* — карточки — */
 .card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:14px;box-shadow:var(--shadow-card);
+  border-radius:6px;box-shadow:var(--shadow-card);
 }
 .card-hover{transition:border-color .18s ease,box-shadow .18s ease}
 .card-hover:hover{box-shadow:var(--shadow-card-hover);border-color:var(--indigo-400)}
@@ -89,8 +90,8 @@ h3{font-size:clamp(16px,1.6vw,18px)}
 /* — кнопки — */
 .btn{
   display:inline-flex;align-items:center;gap:8px;justify-content:center;
-  border-radius:12px;padding:10px 18px;min-height:42px;
-  font-family:var(--font-body);font-weight:700;font-size:15px;
+  border-radius:6px;padding:8px 14px;min-height:38px;
+  font-family:var(--font-body);font-weight:700;font-size:14px;
   border:1px solid transparent;box-shadow:var(--shadow-btn);
   transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
 }
@@ -106,7 +107,7 @@ h3{font-size:clamp(16px,1.6vw,18px)}
 
 /* — чипы — */
 .chip{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;
   font-size:12px;font-weight:600;background:var(--surface2);color:var(--muted);
   border:1px solid var(--border);
 }
@@ -116,7 +117,7 @@ h3{font-size:clamp(16px,1.6vw,18px)}
 
 /* — формы — */
 .input{
-  width:100%;padding:10px 13px;border-radius:12px;
+  width:100%;padding:10px 13px;border-radius:6px;
   border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none;
   transition:border-color .18s ease,box-shadow .18s ease;
 }
@@ -124,13 +125,13 @@ h3{font-size:clamp(16px,1.6vw,18px)}
 .label{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;display:block}
 
 /* — прогресс — */
-.progress{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
-.progress>div{height:100%;border-radius:999px;background:#4F46E5}
+.progress{height:6px;border-radius:2px;background:var(--surface2);overflow:hidden}
+.progress>div{height:100%;border-radius:2px;background:#4F46E5}
 
 .muted{color:var(--muted)} .small{font-size:13px}
 
 /* — тёмная «лаборатория» (3D/симуляции) — */
-.lab-dark{background:#0B1220;color:#E2E8F0;border-radius:16px;border:1px solid #1E293B}
+.lab-dark{background:#0B1220;color:#E2E8F0;border-radius:8px;border:1px solid #1E293B}
 .lab-dark .card{background:#111827;border-color:#334155;color:#E2E8F0;box-shadow:none}
 .lab-dark .input{background:#0F172A;border-color:#334155;color:#F1F5F9}
 .lab-dark .muted{color:#94A3B8}
@@ -147,4 +148,4 @@ td{padding:10px;border-bottom:1px solid var(--border)}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
-@media(max-width:768px){ .btn{padding:10px 14px;font-size:14px} }
+@media(max-width:768px){ .btn{padding:8px 12px;font-size:14px} }

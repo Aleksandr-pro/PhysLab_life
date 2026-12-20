@@ -42,7 +42,7 @@ export default function Student() {
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
         <div>
           <div className="muted small">Добрый день,</div>
-          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>{firstName}</h1>
+          <h1 style={{margin:"4px 0"}}>{firstName}</h1>
           <div className="muted small">Пространство ученика · {user?.login}</div>
         </div>
         {unread > 0 && <span className="chip chip-blue"><Bell size={14}/> Назначено: {unread}</span>}
@@ -72,7 +72,7 @@ export default function Student() {
           <div style={{display:"grid",gap:12}}>
             {items.map((it) => (
               <div key={it.id} className="card" style={{padding:16,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
-                <span style={{width:42,height:42,borderRadius:12,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
+                <span style={{width:42,height:42,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
                   {typeIcon(it.type)}
                 </span>
                 <div style={{flex:"1 1 220px",minWidth:0}}>

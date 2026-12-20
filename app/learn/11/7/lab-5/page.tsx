@@ -62,7 +62,7 @@ export default function Lab5Page() {
           <span className="chip chip-green"><FlaskConical size={13}/> Лабораторная №{lab.num}</span>
         </div>
         <h1 style={{margin:"12px 0 8",fontSize:24,letterSpacing:-.4,lineHeight:1.25}}>{lab.title}</h1>
-        <div style={{display:"flex",gap:8,alignItems:"flex-start",padding:"12px 14px",borderRadius:12,background:"var(--surface2)"}}>
+        <div style={{display:"flex",gap:8,alignItems:"flex-start",padding:"12px 14px",borderRadius:6,background:"var(--surface2)"}}>
           <Target size={18} color="#4F46E5" style={{flexShrink:0,marginTop:2}}/>
           <div className="small"><b>Цель:</b> {lab.goal}</div>
         </div>
@@ -165,7 +165,7 @@ export default function Lab5Page() {
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           {lab.report.map((r) => (<span key={r} className="chip" style={{padding:"8px 12px",fontSize:13}}>{r}</span>))}
         </div>
-        <div style={{display:"flex",gap:8,alignItems:"flex-start",marginTop:14,padding:"12px 14px",borderRadius:12,background:"#E0E7FF",border:"1px solid #C7D2FE"}}>
+        <div style={{display:"flex",gap:8,alignItems:"flex-start",marginTop:14,padding:"12px 14px",borderRadius:6,background:"#E0E7FF",border:"1px solid #C7D2FE"}}>
           <BookOpen size={17} color="#4F46E5" style={{flexShrink:0,marginTop:1}}/>
           <div className="small" style={{color:"#1E40AF"}}>{lab.note}</div>
         </div>
@@ -173,7 +173,7 @@ export default function Lab5Page() {
 
       {/* Нижняя панель прогресса */}
       <div className="sticky-actions">
-        <div style={{background:"var(--surface)",border:"1px solid var(--border)",borderRadius:16,padding:"10px 14px",display:"flex",gap:12,alignItems:"center",boxShadow:"0 10px 34px rgba(15,23,42,.16)"}}>
+        <div style={{background:"var(--surface)",border:"1px solid var(--border)",borderRadius:8,padding:"10px 14px",display:"flex",gap:12,alignItems:"center",boxShadow:"0 10px 34px rgba(15,23,42,.16)"}}>
           <div style={{flex:1,minWidth:0}}>
             <div className="small" style={{fontWeight:800,color: allDone ? "#16A34A" : "var(--text)"}}>
               {allDone ? "Все этапы отмечены" : `Выполнено ${doneCount} из ${total}`}

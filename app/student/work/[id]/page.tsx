@@ -155,7 +155,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
 
         <div className="card" style={{padding:20,marginTop:16}}>
           <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-            <span style={{width:44,height:44,borderRadius:12,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}>
+            <span style={{width:44,height:44,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}>
               {typeIcon(work.type)}
             </span>
             <div>
@@ -168,7 +168,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
           {stages.length > 0 && (
             <div style={{marginTop:16,display:"grid",gap:8}}>
               {stages.map((s, i) => (
-                <div key={s.id} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"10px 12px",borderRadius:12,background:"var(--surface)",border:"1px solid var(--border)"}}>
+                <div key={s.id} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"10px 12px",borderRadius:6,background:"var(--surface)",border:"1px solid var(--border)"}}>
                   <CheckCircle2 size={18} style={{color:"#16A34A",flexShrink:0,marginTop:2}}/>
                   <div><b className="small">Этап {i + 1}. {s.title}</b>{s.text && <div className="muted small">{s.text}</div>}</div>
                 </div>
@@ -236,7 +236,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
         </div>
         <div style={{padding:18}}>
         <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
-          <span style={{width:44,height:44,borderRadius:12,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
+          <span style={{width:44,height:44,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
             {typeIcon(work.type)}
           </span>
           <div style={{minWidth:0,flex:"1 1 200px"}}>
@@ -320,7 +320,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
           onChange={(e) => setPayload((p) => ({ ...p, report: e.target.value }))}
           placeholder={stages.length > 0 ? "Например: масса 27 г, объём 10 см³, плотность 2,7 г/см³…" : "Например: провёл измерение… вывод…"}
           rows={5}
-          style={{width:"100%",borderRadius:12,border:"1px solid var(--border)",background:"var(--surface)",color:"var(--text)",padding:"12px 14px",font:"inherit",resize:"vertical"}}
+          style={{width:"100%",borderRadius:6,border:"1px solid var(--border)",background:"var(--surface)",color:"var(--text)",padding:"12px 14px",font:"inherit",resize:"vertical"}}
         />
         <div className="muted small" style={{marginTop:6,minHeight:16}}>
           {saving ? "Сохранение…" : savedAt ? `Черновик сохранён в ${savedAt}` : ""}
@@ -330,7 +330,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
       {/* Нижняя панель действий */}
       <div style={{
         position:"sticky",bottom:12,marginTop:18,display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",
-        background:"var(--surface)",border:"1px solid var(--border)",borderRadius:16,padding:"12px 14px",
+        background:"var(--surface)",border:"1px solid var(--border)",borderRadius:8,padding:"12px 14px",
         boxShadow:"0 8px 30px rgba(0,0,0,.12)",
       }}>
         {stages.length > 0 ? (

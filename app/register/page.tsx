@@ -43,7 +43,7 @@ export default function RegisterPage() {
     <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 20, background: "var(--bg, #F5F7FB)" }}>
       <form onSubmit={submit} className="card" style={{ width: "100%", maxWidth: 480, padding: 28 }}>
         <Link href="/" className="display" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 22, marginBottom: 6 }}>
-          <span style={{ width: 40, height: 40, borderRadius: 12, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}>
+          <span style={{ width: 40, height: 40, borderRadius: 6, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}>
             <Atom size={22} />
           </span>
           Lab_platform

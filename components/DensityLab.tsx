@@ -44,7 +44,7 @@ export default function DensityLab(){
         <div className="progress" style={{marginTop:8,background:"#1E293B"}}><div style={{width:`${progress}%`}}/></div>
         <div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap"}}>
           {stages.map((s,i)=>(
-            <button key={s} onClick={()=>setStage(i)} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 9px",borderRadius:999,border:"1px solid #334155",background:i===stage?"#4F46E5":"#0F172A",color:"#fff",fontSize:12,fontWeight:700}}>
+            <button key={s} onClick={()=>setStage(i)} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 9px",borderRadius:4,border:"1px solid #334155",background:i===stage?"#4F46E5":"#0F172A",color:"#fff",fontSize:12,fontWeight:700}}>
               {i<=stage?<CheckCircle2 size={14}/>:<Circle size={14}/>} {i+1}. {s}
             </button>
           ))}
@@ -66,18 +66,18 @@ export default function DensityLab(){
         <label className="label">Материал / тело</label>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:14}}>
           {MATERIALS.map((m,i)=>(
-            <button key={m.name} onClick={()=>setMatIdx(i)} style={{padding:"9px 12px",borderRadius:12,border:"1px solid #334155",background:i===matIdx?"#4F46E5":"#0F172A",color:"#fff",fontWeight:700}}>{m.name}</button>
+            <button key={m.name} onClick={()=>setMatIdx(i)} style={{padding:"9px 12px",borderRadius:6,border:"1px solid #334155",background:i===matIdx?"#4F46E5":"#0F172A",color:"#fff",fontWeight:700}}>{m.name}</button>
           ))}
         </div>
         {/* Visual scene */}
-        <div style={{background:"linear-gradient(180deg,#0F172A,#1E293B)",borderRadius:16,padding:18,border:"1px solid #334155"}}>
+        <div style={{background:"linear-gradient(180deg,#0F172A,#1E293B)",borderRadius:8,padding:18,border:"1px solid #334155"}}>
           <div style={{display:"flex",justifyContent:"space-around",alignItems:"flex-end",gap:12}}>
             <div style={{textAlign:"center"}}>
               <Scale size={36} color="#EA580C"/>
-              <div style={{background:"#111827",border:"1px solid #334155",borderRadius:10,padding:"8px 12px",marginTop:8,fontWeight:800}}>{mass} г</div>
+              <div style={{background:"#111827",border:"1px solid #334155",borderRadius:6,padding:"8px 12px",marginTop:8,fontWeight:800}}>{mass} г</div>
               <div className="muted small">Весы</div>
             </div>
-            <div style={{width:110,height:110,borderRadius:14,background:mat.color,border:"3px solid #E2E8F0",display:"grid",placeItems:"center",color:"#111827",fontWeight:900,boxShadow:"0 10px 24px rgba(0,0,0,.35)"}}>{mat.name}</div>
+            <div style={{width:110,height:110,borderRadius:8,background:mat.color,border:"3px solid #E2E8F0",display:"grid",placeItems:"center",color:"#111827",fontWeight:900,boxShadow:"0 10px 24px rgba(0,0,0,.35)"}}>{mat.name}</div>
             <div style={{textAlign:"center"}}>
               <Beaker size={36} color="#38BDF8"/>
               <div style={{width:64,height:90,margin:"8px auto 0",border:"2px solid #38BDF8",borderRadius:"0 0 12px 12px",position:"relative",overflow:"hidden"}}>
@@ -93,7 +93,7 @@ export default function DensityLab(){
         </div>
         <div className="card" style={{padding:14,marginTop:14,background:"#0F172A"}}>
           <div className="muted small">Плотность (расчёт)</div>
-          <div style={{fontSize:30,fontWeight:900,color:"#EA580C"}}>ρ = {rho} кг/м³</div>
+          <div style={{fontSize:24,fontWeight:900,color:"#EA580C"}}>ρ = {rho} кг/м³</div>
           <div className="small">Эталон для {mat.name}: {mat.rho} кг/м³ · Отклонение: {error.toFixed(1)}%</div>
           <div style={{marginTop:10,display:"flex",gap:8,flexWrap:"wrap"}}>
             <button className="btn btn-cyan" onClick={addRow}><Plus size={18}/> Записать измерение</button>
@@ -129,7 +129,7 @@ export default function DensityLab(){
         {(tab==="analysis"||tab==="table") && (
         <section className="card" style={{padding:18}}>
           <h3 style={{marginTop:0}}>4 · Анализ и график m(V)</h3>
-          <svg viewBox="0 0 380 220" style={{width:"100%",background:"#0F172A",borderRadius:14,border:"1px solid #334155"}}>
+          <svg viewBox="0 0 380 220" style={{width:"100%",background:"#0F172A",borderRadius:8,border:"1px solid #334155"}}>
             <line x1="40" y1="200" x2="360" y2="200" stroke="#475569"/><line x1="40" y1="200" x2="40" y2="40" stroke="#475569"/>
             {points.length>1 && <polyline points={points.map(p=>{const c=toXY(p.x,p.y);return `${c.x},${c.y}`}).join(" ")} fill="none" stroke="#EA580C" strokeWidth="3"/>}
             {points.map((p,i)=>{const c=toXY(p.x,p.y);return <g key={i}><circle cx={c.x} cy={c.y} r="6" fill="#4F46E5" stroke="#fff" strokeWidth="2"/><text x={c.x} y={c.y-10} fill="#E2E8F0" fontSize="11" textAnchor="middle">{p.y}г</text></g>})}

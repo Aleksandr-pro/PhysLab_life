@@ -132,7 +132,7 @@ export default function Rooms() {
                 <input className="input" value={students.length} readOnly disabled />
               </div>
             </div>
-            <div className="card" style={{ padding: 12, marginTop: 12, background: "var(--surface2)" }}>
+            <div style={{ padding: "10px 0 0", marginTop: 12, borderTop: "1px solid var(--border)" }}>
               <div className="small"><b>Состав групп</b> — из реального списка класса {cls?.name || ""}: {students.length} уч. / {groupCount} групп → <b style={{ color: "#4F46E5" }}>{groups.map(g => g.length).join(" + ") || "—"}</b></div>
             </div>
             <button className="btn btn-primary" style={{ width: "100%", marginTop: 16 }} disabled={busy || !classId} onClick={createRoom}>
@@ -168,7 +168,7 @@ export default function Rooms() {
                 <h4 style={{ margin: "18px 0 8px" }}>Группы класса {cls?.name || ""}</h4>
                 <div style={{ display: "grid", gap: 8 }}>
                   {groups.map((g, i) => (
-                    <div key={i} className="card" style={{ padding: 12, background: "var(--surface2)" }}>
+                    <div key={i} style={{ padding: "8px 0", borderTop: "1px solid var(--border)" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                         <b>Группа {i + 1}</b>
                         <span className="small muted">{g.length} уч.</span>

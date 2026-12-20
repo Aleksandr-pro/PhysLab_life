@@ -9,7 +9,7 @@ export default function Home(){
   <div>
     <header style={{position:"sticky",top:0,zIndex:20,background:"rgba(255,255,255,.9)",backdropFilter:"blur(10px)",borderBottom:"1px solid var(--border)"}}>
       <div style={{maxWidth:1200,margin:"0 auto",padding:"14px 20px",display:"flex",alignItems:"center",gap:12}}>
-        <Link href="/" className="display" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:20}}><span style={{width:38,height:38,borderRadius:12,background:"#4F46E5",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={20}/></span>Lab_platform</Link>
+        <Link href="/" className="display" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:20}}><span style={{width:38,height:38,borderRadius:6,background:"#4F46E5",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={20}/></span>Lab_platform</Link>
         <nav className="hidden md:flex" style={{gap:18,marginLeft:24,fontWeight:600,fontSize:14}}>
           <Link href="/learn">Обучение</Link><Link href="/lab">Лаборатория</Link><Link href="/rooms">Занятия</Link><Link href="/teacher">Учителям</Link>
         </nav>
@@ -20,17 +20,17 @@ export default function Home(){
       </div>
     </header>
 
-    <section id="hero" style={{maxWidth:1200,margin:"0 auto",padding:"48px 20px 28px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(320px,100%),1fr))",gap:36,alignItems:"center"}}>
+    <section id="hero" style={{maxWidth:1200,margin:"0 auto",padding:"40px 20px 24px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(320px,100%),1fr))",gap:28,alignItems:"center"}}>
       <div>
-        <h1 style={{fontSize:"clamp(30px,4.6vw,50px)",lineHeight:1.06,letterSpacing:-1.2,margin:"0 0 16px"}}>Учи физику через эксперимент, а не переписывание</h1>
-        <p className="muted" style={{fontSize:16.5,lineHeight:1.6,maxWidth:560}}>Lab_platform объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду для учеников 5–11 классов и учителей физики, химии, биологии и географии.</p>
+        <h1 style={{fontSize:"clamp(26px,3.6vw,40px)",lineHeight:1.06,letterSpacing:-1.2,margin:"0 0 16px"}}>Учи физику через эксперимент, а не переписывание</h1>
+        <p className="muted" style={{fontSize:15.5,lineHeight:1.6,maxWidth:560}}>Lab_platform объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду для учеников 5–11 классов и учителей физики, химии, биологии и географии.</p>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:20}}>
           <Link href="/lab/density" className="btn btn-cyan"><Play size={17}/> Открыть лабораторию</Link>
           <Link href="/rooms" className="btn btn-ghost"><QrCode size={17}/> Создать занятие</Link>
         </div>
         <div style={{display:"flex",gap:24,marginTop:24,flexWrap:"wrap"}}>
           {[["5–11", "классы"], [String(LABS.length), "лабораторные работы в каталоге"], ["QR", "подключение без регистрации"]].map(([a, b]) => (
-            <div key={b}><div className="display" style={{fontSize:19,fontWeight:800}}>{a}</div><div className="muted small">{b}</div></div>
+            <div key={b}><div className="display" style={{fontSize:16,fontWeight:800}}>{a}</div><div className="muted small">{b}</div></div>
           ))}
         </div>
       </div>
@@ -58,39 +58,39 @@ export default function Home(){
       </div>
     </section>
 
-    <section id="spaces" style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px"}}>
+    <section id="spaces" style={{maxWidth:1200,margin:"0 auto",padding:"20px 20px"}}>
       <h2>Три пространства, одна система</h2>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginTop:16}}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:24,marginTop:16}}>
         {[
           {icon:GraduationCap,title:"Пространство ученика",desc:"Обучение, лабораторные, задания, результаты. Главный экран показывает, что делать сейчас.",href:"/student",cta:"Открыть кабинет ученика"},
           {icon:Briefcase,title:"Пространство учителя",desc:"Создание занятий, управление классами, проверка работ и аналитика процесса, а не только оценки.",href:"/teacher",cta:"Открыть панель учителя"},
           {icon:FlaskConical,title:"Научная лаборатория",desc:"Симуляции на физических законах: оборудование, измерения, таблицы, расчёты и графики.",href:"/lab",cta:"В лабораторию"},
         ].map(c=>(
-          <div key={c.title} className="card card-hover" style={{padding:22}}>
-            <span style={{width:46,height:46,borderRadius:14,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}><c.icon size={24}/></span>
-            <h3 style={{margin:"14px 0 8px"}}>{c.title}</h3><p className="muted small" style={{lineHeight:1.6}}>{c.desc}</p>
-            <Link href={c.href} style={{fontWeight:800,color:"#4F46E5",display:"inline-flex",gap:6,alignItems:"center",marginTop:8}}>{c.cta}</Link>
+          <div key={c.title}>
+            <span style={{width:34,height:34,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}><c.icon size={18}/></span>
+            <h3 style={{margin:"12px 0 6px"}}>{c.title}</h3><p className="muted small" style={{lineHeight:1.6,margin:0}}>{c.desc}</p>
+            <Link href={c.href} style={{fontWeight:700,color:"#4F46E5",display:"inline-flex",gap:6,alignItems:"center",marginTop:8,fontSize:14}}>{c.cta}</Link>
           </div>
         ))}
       </div>
     </section>
 
-    <section id="rooms" style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px"}}>
+    <section id="rooms" style={{maxWidth:1200,margin:"0 auto",padding:"20px 20px"}}>
       <h2>Занятие по принципу Kahoot: четыре шага</h2>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16,marginTop:16}}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24,marginTop:16}}>
         {[
           {icon:Briefcase,t:"1. Учитель создаёт занятие",d:"Выбирает свой класс и лабораторную работу, задаёт число групп и нажимает «Создать занятие»."},
           {icon:QrCode,t:"2. Комната и QR-код",d:"QR и короткий код ведут на страницу занятия. Ученик вводит имя, регистрация не нужна."},
           {icon:Users,t:"3. Группы и работа",d:"Список класса делится на группы равномерно, подключившиеся видны учителю в реальном времени."},
           {icon:BarChart3,t:"4. Работа и оценка",d:"Этапы лабораторной отмечаются по ходу, отчёт сохраняется, оценку 0–10 ставит учитель."},
         ].map(s=>(
-          <div key={s.t} className="card" style={{padding:20}}><s.icon size={24} color="#4F46E5"/><h3 style={{margin:"12px 0 8px",fontSize:17}}>{s.t}</h3><p className="muted small" style={{lineHeight:1.6}}>{s.d}</p></div>
+          <div key={s.t}><s.icon size={18} color="#4F46E5"/><h3 style={{margin:"10px 0 6px",fontSize:15}}>{s.t}</h3><p className="muted small" style={{lineHeight:1.6,margin:0}}>{s.d}</p></div>
         ))}
       </div>
       <div style={{textAlign:"center",marginTop:20}}><Link href="/rooms" className="btn btn-primary">Попробовать создание занятия</Link></div>
     </section>
 
-    <section id="structure" style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px"}}>
+    <section id="structure" style={{maxWidth:1200,margin:"0 auto",padding:"20px 20px"}}>
       <h2>Учебная структура 5–11 классов</h2>
       <p className="muted">Физика → Класс → Раздел → Тема → Теория · Формулы · Примеры · Задачи · Лабораторные · Тесты. Не зависит от одного учебника.</p>
       <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:14}}>
@@ -101,10 +101,10 @@ export default function Home(){
       </div>
     </section>
 
-    <section id="lab" style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px 48px"}}>
+    <section id="lab" style={{maxWidth:1200,margin:"0 auto",padding:"20px 20px 40px"}}>
       <h2>Каталог лабораторных</h2>
       <p className="muted">Работы с полным контентом: этапы, измерения, расчёт и вывод.</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginTop:16}}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:24,marginTop:16}}>
         {LABS.map(l=>(
           <Link key={l.id} href={l.href} className="card card-hover" style={{padding:20}}>
             <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip">№ {l.num} · {l.grade} класс</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-blue"}`}>{l.status==="ready"?"Интерактивная":"Руководство"}</span></div>

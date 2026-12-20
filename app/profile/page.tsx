@@ -49,7 +49,7 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="card" style={{ padding: 22 }}>
+        <div style={{ padding: "4px 2px" }}>
           <h3 style={{ marginTop: 0 }}>Доступ по роли</h3>
           <p className="muted small" style={{ marginTop: 0 }}>Навигация и права зависят от роли аккаунта — она указана выше и в подсайдере/нижнем меню.</p>
           <div style={{ display: "grid", gap: 8 }}>

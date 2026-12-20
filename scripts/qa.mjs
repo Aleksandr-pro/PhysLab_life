@@ -72,6 +72,11 @@ const SRC_FORBIDDEN = [
 for (const f of [...walk(join(ROOT, "app")), ...walk(join(ROOT, "components")), ...walk(join(ROOT, "lib"))]) {
   const text = readFileSync(f, "utf8");
   for (const [name, re] of SRC_FORBIDDEN) check(`src ${f.replace(ROOT + "/", "")}: нет «${name}»`, !re.test(text));
+  // «меньше округлостей»: инлайн-радиусы только <10px или круги (999)
+  for (const m of text.matchAll(/borderRadius:\s*(\d+)/g)) {
+    const n = Number(m[1]);
+    if (n >= 10 && n < 999) check(`src ${f.replace(ROOT + "/", "")}: радиус ${n} < 10`, false);
+  }
 }
 
 /* ---------- 4. CSS: анти-ИИ-правила и перекрытия ---------- */
@@ -81,6 +86,8 @@ check("CSS: нет linear-gradient (декоративный)", !/linear-gradien
 check("CSS: карточки не поднимаются на hover (translateY)", !/\.card-hover:hover\{[^}]*translateY/.test(css));
 check("CSS: фикс-бар на ПК не fixed (в min-width:768 — статичен)", !/@media\(min-width:768px\)\{[^}]*position:fixed/.test(css));
 check("CSS: фикс-бар учитывает safe-area", /bottom:calc\(76px \+ env\(safe-area-inset-bottom\)\)/.test(css));
+const bigRadii = [...css.matchAll(/border-radius:\s*(\d+)px/g)].map(m => Number(m[1])).filter(n => n >= 10 && n < 999);
+check("CSS: радиусы только <10px (без крупных скруглений)", bigRadii.length === 0, `найдены: ${bigRadii.join(", ")}`);
 const shell = readFileSync(join(ROOT, "components/Shell.tsx"), "utf8");
 check("Shell: контент учитывает safe-area снизу", /calc\(96px \+ env\(safe-area-inset-bottom\)\)/.test(shell));
 check("Shell: лого без градиента", !/linear-gradient/.test(shell));

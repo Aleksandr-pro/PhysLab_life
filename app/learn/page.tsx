@@ -16,7 +16,7 @@ export default function Learn() {
 
   return (
     <Shell role="student">
-      <h1 style={{fontSize:30,letterSpacing:-.5,margin:"4px 0"}}>Обучение</h1>
+      <h1 style={{margin:"4px 0"}}>Обучение</h1>
       <p className="muted">Физика → Класс → Глава → Тема. Реальный контент, без заглушек.</p>
 
       <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:14}}>
@@ -65,7 +65,7 @@ export default function Learn() {
                   return (
                     <button key={t.id} onClick={() => setTopicId(t.id)}
                       style={{
-                        textAlign:"left",padding:"12px 14px",borderRadius:12,
+                        textAlign:"left",padding:"12px 14px",borderRadius:6,
                         border:`1px solid ${active ? "#4F46E5" : "var(--border)"}`,
                         background: active ? "#E0E7FF" : "var(--surface)",
                         fontWeight:700,display:"flex",gap:10,alignItems:"center",
@@ -108,7 +108,7 @@ export default function Learn() {
                 {topic.formulas && topic.formulas.length > 0 && (
                   <div style={{display:"grid",gap:10,marginTop:14}}>
                     {topic.formulas.map((f) => (
-                      <div key={f.expr} className="card" style={{padding:14,background:"var(--surface2)"}}>
+                      <div key={f.expr} style={{padding:"10px 0",borderTop:"1px solid var(--border)"}}>
                         <div style={{fontSize:19,fontWeight:900,color:"#4F46E5",fontFamily:"ui-monospace,monospace"}}>{f.expr}</div>
                         <div className="small muted" style={{marginTop:5}}>{f.note}</div>
                       </div>
