@@ -7,6 +7,7 @@ export interface Env {
 }
 
 type RoomHub = import("./room-hub").RoomHub;
+import { ensureSchema } from "./schema";
 import { handlePlatform } from "./platform";
 const json = (data: unknown, status = 200, origin = "*") => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,authorization", "vary": "Origin" } });
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), n => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32]).join("");
@@ -18,6 +19,8 @@ export default {
     const headers = { "access-control-allow-origin": env.ALLOWED_ORIGIN || "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,authorization", "vary": "Origin" };
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     const url = new URL(request.url);
+    // Прод-БД пустая: схема создаётся при первом запросе (см. schema.ts)
+    await ensureSchema(env.DB);
     if (url.pathname === "/health") return reply({ ok: true, service: "physica-api", timestamp: new Date().toISOString() });
     if (url.pathname === "/ws") {
       const roomCode = (url.searchParams.get("code") || "").toUpperCase();

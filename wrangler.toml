@@ -1,0 +1,27 @@
+# Корневой конфиг для деплоя по умолчанию — именно его использует Workers Builds,
+# когда Deploy command = `npx wrangler deploy` (без правки настроек проекта).
+# Локальная разработка и cf:*-скрипты используют workers/api/wrangler.toml.
+name = "physlab-life"
+main = "workers/api/index.ts"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat"]
+# Не удалять переменные, заданные в дашборде (ADMIN_BOOTSTRAP_SECRET и т.п.)
+keep_vars = true
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://physica-steel.vercel.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lab_plat"
+database_id = "8c5c49d0-3b39-46d3-a039-394d20d172a1"
+migrations_dir = "workers/api/migrations"
+
+[[durable_objects.bindings]]
+name = "ROOM_HUB"
+class_name = "RoomHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomHub"]
