@@ -33,11 +33,11 @@ export default function DensityLab(){
   const stages=["Цель и теория","Оборудование","Измерения","Расчёты","Анализ и вывод"];
 
   return (
-  <div className="lab-dark" style={{padding:20}}>
+  <div className="lab-dark" style={{padding:16}}>
     <div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"center",justifyContent:"space-between"}}>
       <div>
         <div className="chip chip-blue">ЛАБОРАТОРНАЯ РАБОТА № 3 · 7 класс · Механика · Интерактивная</div>
-        <h2 style={{margin:"10px 0 4px",fontSize:26}}>Определение плотности вещества</h2>
+        <h2 style={{margin:"10px 0 4px"}}>Определение плотности вещества</h2>
         <div className="muted small">Цель: научиться определять плотность вещества по массе и объёму: ρ = m / V</div>
       </div>
       <div style={{minWidth:200,flex:1,maxWidth:320}}>
@@ -67,7 +67,7 @@ export default function DensityLab(){
 
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:16,marginTop:14}}>
       {/* Workspace */}
-      <section className="card" style={{padding:18}}>
+      <section className="card" style={{padding:16}}>
         <h3 style={{marginTop:0}}>1 · Рабочая область эксперимента</h3>
         <label className="label">Материал / тело</label>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:14}}>
@@ -76,14 +76,14 @@ export default function DensityLab(){
           ))}
         </div>
         {/* Visual scene */}
-        <div style={{background:"linear-gradient(180deg,#0F172A,#1E293B)",borderRadius:8,padding:18,border:"1px solid #334155"}}>
+        <div style={{background:"linear-gradient(180deg,#0F172A,#1E293B)",borderRadius:6,padding:16,border:"1px solid #334155"}}>
           <div style={{display:"flex",justifyContent:"space-around",alignItems:"flex-end",gap:12}}>
             <div style={{textAlign:"center"}}>
               <Scale size={36} color="#EA580C"/>
               <div style={{background:"#111827",border:"1px solid #334155",borderRadius:6,padding:"8px 12px",marginTop:8,fontWeight:800}}>{mass} г</div>
               <div className="muted small">Весы</div>
             </div>
-            <div style={{width:110,height:110,borderRadius:8,background:mat.color,border:"3px solid #E2E8F0",display:"grid",placeItems:"center",color:"#111827",fontWeight:900,boxShadow:"0 10px 24px rgba(0,0,0,.35)"}}>{mat.name}</div>
+            <div style={{width:110,height:110,borderRadius:6,background:mat.color,border:"3px solid #E2E8F0",display:"grid",placeItems:"center",color:"#111827",fontWeight:900,boxShadow:"0 10px 24px rgba(0,0,0,.35)"}}>{mat.name}</div>
             <div style={{textAlign:"center"}}>
               <Beaker size={36} color="#38BDF8"/>
               <div style={{width:64,height:90,margin:"8px auto 0",border:"2px solid #38BDF8",borderRadius:"0 0 12px 12px",position:"relative",overflow:"hidden"}}>
@@ -111,7 +111,7 @@ export default function DensityLab(){
       {/* Right panels - tabbed on mobile, stacked on desktop via grid */}
       <div style={{display:"grid",gap:16}}>
         {(tab==="theory"||tab==="measure") && (
-        <section className="card" style={{padding:18}}>
+        <section className="card" style={{padding:16}}>
           <h3 style={{marginTop:0}}>2 · Панель измерений и теория</h3>
           <p className="small">Плотность показывает, какая масса приходится на единицу объёма. Измеряем массу весами, объём — мензуркой (по вытесненной воде), затем делим.</p>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginTop:12}}>
@@ -123,7 +123,7 @@ export default function DensityLab(){
         </section>)}
 
         {(tab==="table"||tab==="measure") && (
-        <section className="card" style={{padding:18}}>
+        <section className="card" style={{padding:16}}>
           <h3 style={{marginTop:0}}>3 · Таблица результатов</h3>
           <div style={{overflowX:"auto"}}><table>
             <thead><tr><th>№</th><th>m, г</th><th>V, см³</th><th>ρ, кг/м³</th></tr></thead>
@@ -133,9 +133,9 @@ export default function DensityLab(){
         </section>)}
 
         {(tab==="analysis"||tab==="table") && (
-        <section className="card" style={{padding:18}}>
+        <section className="card" style={{padding:16}}>
           <h3 style={{marginTop:0}}>4 · Анализ и график m(V)</h3>
-          <svg viewBox="0 0 380 220" style={{width:"100%",background:"#0F172A",borderRadius:8,border:"1px solid #334155"}}>
+          <svg viewBox="0 0 380 220" style={{width:"100%",background:"#0F172A",borderRadius:6,border:"1px solid #334155"}}>
             <line x1="40" y1="200" x2="360" y2="200" stroke="#475569"/><line x1="40" y1="200" x2="40" y2="40" stroke="#475569"/>
             {points.length>1 && <polyline points={points.map(p=>{const c=toXY(p.x,p.y);return `${c.x},${c.y}`}).join(" ")} fill="none" stroke="#EA580C" strokeWidth="3"/>}
             {points.map((p,i)=>{const c=toXY(p.x,p.y);return <g key={i}><circle cx={c.x} cy={c.y} r="6" fill="#4F46E5" stroke="#fff" strokeWidth="2"/><text x={c.x} y={c.y-10} fill="#E2E8F0" fontSize="11" textAnchor="middle">{p.y}г</text></g>})}

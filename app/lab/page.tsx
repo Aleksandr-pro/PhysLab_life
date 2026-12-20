@@ -9,7 +9,7 @@ export default function LabCatalog(){
     <p className="muted">Лабораторные работы 5–11 классов: интерактивные симуляции и методические руководства для опытов с реальным оборудованием.</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16,marginTop:18}}>
       {LABS.map(l=>(
-        <div key={l.id} className="card card-hover" style={{padding:20}}>
+        <div key={l.id} className="card card-hover" style={{padding:16}}>
           <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip chip-blue">№ {l.num}</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-blue"}`}>{l.status==="ready"?"Интерактивная":"Руководство"}</span></div>
           <h3 style={{margin:"12px 0 6px"}}>{l.title}</h3>
           <p className="muted small" style={{lineHeight:1.6}}>{l.desc}</p>
@@ -21,7 +21,7 @@ export default function LabCatalog(){
         </div>
       ))}
     </div>
-    <div className="card" style={{padding:20,marginTop:16,display:"flex",gap:12,alignItems:"center"}}>
+    <div className="card" style={{padding:16,marginTop:16,display:"flex",gap:12,alignItems:"center"}}>
       <FlaskConical size={28} color="#4F46E5"/>
       <p className="small" style={{margin:0}}>Рабочий экран лаборатории: <b>область эксперимента</b> (весы, мензурка, динамометр, амперметр, линзы) · <b>панель измерений</b> · <b>таблица результатов</b> · <b>графики и анализ</b>. На телефоне — эксперимент в центре, снизу выдвижная панель «Теория / Измерения / Таблица / Анализ».</p>
     </div>

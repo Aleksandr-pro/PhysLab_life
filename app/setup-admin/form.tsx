@@ -49,8 +49,8 @@ export default function SetupForm({ preset }: { preset: Preset }) {
   const ready = secret && login && password && fullName;
 
   return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 20, background: "var(--bg, #F5F7FB)" }}>
-      <form onSubmit={submit} className="card" style={{ width: "100%", maxWidth: 440, padding: 28 }}>
+    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding:16, background: "var(--bg, #F5F7FB)" }}>
+      <form onSubmit={submit} className="card" style={{ width: "100%", maxWidth: 440, padding: 24 }}>
         <div className="display" style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 20, marginBottom: 6 }}>
           <span style={{ width: 40, height: 40, borderRadius: 6, background: "#4F46E5", display: "grid", placeItems: "center", color: "#fff" }}>
             <ShieldCheck size={22} />

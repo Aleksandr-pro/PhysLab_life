@@ -46,7 +46,7 @@ export default function TeacherPage() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
         <div>
           <div className="muted small">Кабинет учителя</div>
-          <h1 style={{ margin: "4px 0", fontSize: 30, letterSpacing: -0.5 }}>Добрый день, {firstName}</h1>
+          <h1 style={{ margin: "4px 0" }}>Добрый день, {firstName}</h1>
           <div className="muted small">
             {SUBJECT_RU[user.subject || "physics"]} · {classes.length > 0 ? `${classes.length} класс(ов)` : "классов пока нет"}
           </div>
@@ -58,7 +58,7 @@ export default function TeacherPage() {
       </div>
 
       {showCreate && (
-        <form onSubmit={createClass} className="card" style={{ padding: 20, marginTop: 16 }}>
+        <form onSubmit={createClass} className="card" style={{ padding:16, marginTop: 16 }}>
           <h3 style={{ marginTop: 0 }}>Новый класс</h3>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
             <div style={{ flex: "1 1 200px" }}>
@@ -89,7 +89,7 @@ export default function TeacherPage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: 16, marginTop: 14 }}>
         {classes.map((c) => (
-          <Link key={c.id} href={`/teacher/class/${c.id}`} className="card card-hover" style={{ padding: 20, display: "block", textDecoration: "none", color: "inherit" }}>
+          <Link key={c.id} href={`/teacher/class/${c.id}`} className="card card-hover" style={{ padding:16, display: "block", textDecoration: "none", color: "inherit" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: -0.5 }}>{c.name}</div>
               <span className="chip chip-blue">{SUBJECT_RU[c.subject] || c.subject}</span>
@@ -105,7 +105,7 @@ export default function TeacherPage() {
         ))}
       </div>
 
-      <div className="card" style={{ padding: 18, marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+      <div className="card" style={{ padding:16, marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <GraduationCap size={20} color="#4F46E5" />
         <span className="small" style={{ flex: 1, minWidth: 200 }}>Живые занятия с QR-кодом и группами — в разделе «Занятия».</span>
         <Link href="/rooms" className="btn btn-ghost">Открыть занятия</Link>

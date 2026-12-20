@@ -233,7 +233,7 @@ export default function ClassPage() {
       </Link>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginTop: 8 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 30, letterSpacing: -0.5 }}>
+          <h1 style={{ margin: 0 }}>
             {cls.name} <span className="chip chip-blue" style={{ verticalAlign: "middle" }}>{SUBJECT_RU[cls.subject] || cls.subject}</span>
           </h1>
           <div className="muted small" style={{ marginTop: 6 }}>
@@ -276,7 +276,7 @@ export default function ClassPage() {
           </div>
 
           {bulkOpen && (
-            <form onSubmit={addBulk} className="card" style={{ padding: 20, marginTop: 14 }}>
+            <form onSubmit={addBulk} className="card" style={{ padding:16, marginTop: 14 }}>
               <h3 style={{ marginTop: 0 }}>Новые ученики</h3>
               <p className="muted small" style={{ marginTop: -6 }}>По одной фамилии и имени в строке. Логины и пароль система сгенерирует сама.</p>
               <textarea value={bulkNames} onChange={(e) => setBulkNames(e.target.value)} rows={6}
@@ -296,7 +296,7 @@ export default function ClassPage() {
           </form>
 
           {creds && creds.length > 0 && (
-            <div className="card" style={{ padding: 20, marginTop: 16, borderColor: "#86EFAC" }}>
+            <div className="card" style={{ padding:16, marginTop: 16, borderColor: "#86EFAC" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                 <h3 style={{ margin: 0 }}>Доступы выданы — отправьте ученикам</h3>
                 <div style={{ display: "flex", gap: 8 }}>
@@ -330,7 +330,7 @@ export default function ClassPage() {
             </div>
           )}
 
-          <div className="card" style={{ padding: 20, marginTop: 16 }}>
+          <div className="card" style={{ padding:16, marginTop: 16 }}>
             <h3 style={{ marginTop: 0 }}>Ученики класса ({detail.students.length})</h3>
             {detail.students.length === 0 ? (
               <div className="muted small">Пока нет учеников — добавьте список ФИО выше.</div>
@@ -361,7 +361,7 @@ export default function ClassPage() {
 
           {/* Панель сдач и оценок по ученику */}
           {openStudent && (
-            <div className="card" style={{ padding: 20, marginTop: 14 }}>
+            <div className="card" style={{ padding:16, marginTop: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <h3 style={{ margin: 0 }}>Сдачи и оценки · {openStudent.fullName}</h3>
                 <button className="btn btn-ghost" onClick={() => { setOpenStudent(null); setSubItems(null); }}>
@@ -437,7 +437,7 @@ export default function ClassPage() {
           )}
 
           {detail.sections.map((s) => (
-            <div key={s.id} className="card" style={{ padding: 20, marginTop: 14 }}>
+            <div key={s.id} className="card" style={{ padding:16, marginTop: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                 <h3 style={{ margin: 0 }}>{s.title}</h3>
                 <button className="btn btn-ghost" style={{ padding: 6, color: "#DC2626" }}
@@ -512,7 +512,7 @@ export default function ClassPage() {
               </p>
             </div>
           ) : (
-            <div className="card" style={{ padding: 20 }}>
+            <div className="card" style={{ padding:16 }}>
               <div style={{ overflowX: "auto" }}>
                 <table>
                   <thead>
