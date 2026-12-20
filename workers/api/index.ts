@@ -2,9 +2,12 @@ export interface Env {
   DB: D1Database;
   ROOM_HUB: DurableObjectNamespace<RoomHub>;
   ALLOWED_ORIGIN?: string;
+  /** Секрет создания первого администратора (POST /admin/bootstrap). */
+  ADMIN_BOOTSTRAP_SECRET?: string;
 }
 
 type RoomHub = import("./room-hub").RoomHub;
+import { handlePlatform } from "./platform";
 const json = (data: unknown, status = 200, origin = "*") => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,authorization", "vary": "Origin" } });
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), n => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[n % 32]).join("");
 const token = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2, "0")).join("");
@@ -23,6 +26,10 @@ export default {
       if (!room) return reply({ error: "Room not found or closed" }, 404);
       return env.ROOM_HUB.get(env.ROOM_HUB.idFromName(roomCode)).fetch(request);
     }
+    // Платформа: auth, классы, ученики (см. platform.ts, миграция 0002)
+    const platformResponse = await handlePlatform(request, env, url);
+    if (platformResponse) return platformResponse;
+
     const roomMatch = url.pathname.match(/^\/rooms\/([A-Z0-9]{6})$/i);
     const joinMatch = url.pathname.match(/^\/rooms\/([A-Z0-9]{6})\/join$/i);
     if (request.method === "POST" && url.pathname === "/rooms") {

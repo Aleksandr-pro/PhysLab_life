@@ -9,7 +9,7 @@ export class RoomHub extends DurableObject {
   private current: State = { revision: 0, labId: "density", values: {}, updatedAt: new Date(0).toISOString() };
 
   constructor(ctx: DurableObjectState, env: unknown) {
-    super(ctx, env);
+    super(ctx, env as any);
     this.ctx.blockConcurrencyWhile(async () => {
       this.current = await this.ctx.storage.get<State>("state") ?? this.current;
       for (const socket of this.ctx.getWebSockets()) this.sockets.add(socket);
