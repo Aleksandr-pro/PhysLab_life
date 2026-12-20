@@ -73,8 +73,8 @@ export default function Results() {
               <span style={{
                 width:56,height:56,borderRadius:999,flexShrink:0,display:"grid",placeItems:"center",
                 fontSize:22,fontWeight:900,
-                background:g.score>=8?"#F0FDF4":g.score>=5?"#EFF6FF":"#FEF2F2",
-                color:g.score>=8?"#16A34A":g.score>=5?"#2563EB":"#DC2626",
+                background:g.score>=8?"#F0FDF4":g.score>=5?"#E0E7FF":"#FEF2F2",
+                color:g.score>=8?"#16A34A":g.score>=5?"#4F46E5":"#DC2626",
               }}>
                 {g.score}
               </span>

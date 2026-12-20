@@ -65,7 +65,7 @@ export default function Rooms(){
         <select className="input">{LABS.map(l=>(<option key={l.id}>№{l.num} · {l.title}</option>))}</select>
         <label className="label" style={{marginTop:12}}>Режим работы</label>
         <div style={{display:"flex",gap:8}}>
-          {(["group","individual"] as const).map(m=>(<button key={m} onClick={()=>setMode(m)} className="btn" style={{flex:1,background:mode===m?"#2563EB":"var(--surface2)",color:mode===m?"#fff":"var(--text)"}}>{m==="group"?"Групповой":"Индивидуальный"}</button>))}
+          {(["group","individual"] as const).map(m=>(<button key={m} onClick={()=>setMode(m)} className="btn" style={{flex:1,background:mode===m?"#4F46E5":"var(--surface2)",color:mode===m?"#fff":"var(--text)"}}>{m==="group"?"Групповой":"Индивидуальный"}</button>))}
         </div>
         {mode==="group" && <>
           <label className="label" style={{marginTop:12}}>Способ распределения</label>
@@ -77,7 +77,7 @@ export default function Rooms(){
             <div><label className="label">Подключилось учеников</label><input type="number" min={1} max={40} className="input" value={studentCount} onChange={e=>setStudentCount(+e.target.value||1)}/></div>
           </div>
           <div className="card" style={{padding:12,marginTop:12,background:"var(--surface2)"}}>
-            <div className="small"><b>Автораспределение:</b> {studentCount} учеников / {groupCount} групп → <b style={{color:"#2563EB"}}>{sizes.join(" + ")}</b></div>
+            <div className="small"><b>Автораспределение:</b> {studentCount} учеников / {groupCount} групп → <b style={{color:"#4F46E5"}}>{sizes.join(" + ")}</b></div>
             <div className="small muted">Система учитывает реальное число подключённых, а не предполагаемое. Пример: 23 и 4 → 6+6+6+5.</div>
           </div>
         </>}
@@ -93,7 +93,7 @@ export default function Rooms(){
           <QrCode value={`https://physica.example/join/${code}`} size={170}/>
           <div>
             <div className="muted small">Короткий код комнаты</div>
-            <div style={{fontSize:36,fontWeight:900,letterSpacing:3,color:"#2563EB"}}>{code}</div>
+            <div style={{fontSize:36,fontWeight:900,letterSpacing:3,color:"#4F46E5"}}>{code}</div>
             <div className="small">Подключено: <b>{joined.length}</b> · Режим: {mode==="group"?"групповой":"индивидуальный"}</div>
             <button className="btn btn-ghost" style={{marginTop:10}} onClick={()=>setCode(roomCode())}><RefreshCw size={16}/> Новый код</button>
           </div>
@@ -132,7 +132,7 @@ export default function Rooms(){
         <div><label className="label">Имя ученика</label><input className="input" placeholder="Например, Айдар" value={name} onChange={e=>setName(e.target.value)}/></div>
         <div style={{display:"flex",alignItems:"flex-end"}}><button className="btn btn-primary" style={{width:"100%"}} disabled={busy||!name.trim()||!joinCode.trim()} onClick={joinRoom}><Users size={16}/> Подключиться</button></div>
       </div>
-      {session && <div className="chip chip-green" style={{marginTop:12}}>Подключено! Идентификатор сессии: <b>{session}</b> · Сохраните его для возврата в рабочую область. <Link href="/lab/density" style={{fontWeight:800,color:"#2563EB"}}>Перейти в лабораторию →</Link></div>}
+      {session && <div className="chip chip-green" style={{marginTop:12}}>Подключено! Идентификатор сессии: <b>{session}</b> · Сохраните его для возврата в рабочую область. <Link href="/lab/density" style={{fontWeight:800,color:"#4F46E5"}}>Перейти в лабораторию →</Link></div>}
       <div style={{overflowX:"auto",marginTop:16}}><table>
         <thead><tr><th>Способ распределения</th><th>Принцип</th></tr></thead>
         <tbody>{[["Автоматический","Система равномерно делит учеников"],["Самостоятельный","Ученики выбирают группу"],["Учительский","Учитель назначает группы"],["Смешанный","Ученики выбирают, оставшихся распределяет система"]].map(r=>(<tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td></tr>))}</tbody>

@@ -123,7 +123,7 @@ export default function Admin() {
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:12,marginTop:16}}>
         {statCards.map((s) => (
           <div key={s.label} className="card" style={{padding:16}}>
-            <s.icon size={19} color="#2563EB"/>
+            <s.icon size={19} color="#4F46E5"/>
             <div style={{fontSize:26,fontWeight:900,marginTop:8}}>{stats ? s.value : "…"}</div>
             <div className="muted small">{s.label}</div>
           </div>
@@ -132,7 +132,7 @@ export default function Admin() {
 
       {/* Пригласительные коды */}
       <div className="card" style={{padding:20,marginTop:16}}>
-        <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><Ticket size={19} color="#2563EB"/> Пригласительные коды для учителей</h3>
+        <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><Ticket size={19} color="#4F46E5"/> Пригласительные коды для учителей</h3>
         <p className="muted small" style={{marginTop:-4}}>
           Регистрация учителя возможна только по коду. Код одноразовый: после регистрации он становится «использованным».
         </p>
@@ -194,7 +194,7 @@ export default function Admin() {
 
       {/* Пользователи */}
       <div className="card" style={{padding:20,marginTop:16}}>
-        <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><UserCog size={19} color="#2563EB"/> Пользователи и роли</h3>
+        <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><UserCog size={19} color="#4F46E5"/> Пользователи и роли</h3>
         <div style={{overflowX:"auto",marginTop:10}}>
           <table>
             <thead><tr><th>ФИО</th><th>Логин</th><th>Роль</th><th>Предмет / класс</th><th>Статус</th></tr></thead>

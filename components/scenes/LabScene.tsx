@@ -27,8 +27,8 @@ function useMaterials() {
     const metalDark = new THREE.MeshStandardMaterial({ color: "#475569", roughness: 0.45, metalness: 0.7 });
     const ceramic = new THREE.MeshStandardMaterial({ color: "#F1F5F9", roughness: 0.5, metalness: 0.05 });
     const nucleus = new THREE.MeshStandardMaterial({ color: "#F97316", emissive: "#EA580C", emissiveIntensity: 0.55, roughness: 0.3 });
-    const ringBlue = new THREE.MeshStandardMaterial({ color: "#2563EB", roughness: 0.25, metalness: 0.6 });
-    const ringCyan = new THREE.MeshStandardMaterial({ color: "#06B6D4", roughness: 0.25, metalness: 0.6 });
+    const ringBlue = new THREE.MeshStandardMaterial({ color: "#4F46E5", roughness: 0.25, metalness: 0.6 });
+    const ringCyan = new THREE.MeshStandardMaterial({ color: "#EA580C", roughness: 0.25, metalness: 0.6 });
     const electron = new THREE.MeshStandardMaterial({ color: "#38BDF8", emissive: "#0EA5E9", emissiveIntensity: 0.8, roughness: 0.2 });
     return { wood, woodDark, glass, liquid, liquidAmber, metal, metalDark, ceramic, nucleus, ringBlue, ringCyan, electron };
   }, []);

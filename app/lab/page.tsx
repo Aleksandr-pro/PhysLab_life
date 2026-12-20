@@ -22,7 +22,7 @@ export default function LabCatalog(){
       ))}
     </div>
     <div className="card" style={{padding:20,marginTop:16,display:"flex",gap:12,alignItems:"center"}}>
-      <FlaskConical size={28} color="#2563EB"/>
+      <FlaskConical size={28} color="#4F46E5"/>
       <p className="small" style={{margin:0}}>Рабочий экран лаборатории: <b>область эксперимента</b> (весы, мензурка, динамометр, амперметр, линзы) · <b>панель измерений</b> · <b>таблица результатов</b> · <b>графики и анализ</b>. На телефоне — эксперимент в центре, снизу выдвижная панель «Теория / Измерения / Таблица / Анализ».</p>
     </div>
   </Shell>);

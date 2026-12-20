@@ -44,7 +44,7 @@ export default function DensityLab(){
         <div className="progress" style={{marginTop:8,background:"#1E293B"}}><div style={{width:`${progress}%`}}/></div>
         <div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap"}}>
           {stages.map((s,i)=>(
-            <button key={s} onClick={()=>setStage(i)} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 9px",borderRadius:999,border:"1px solid #334155",background:i===stage?"#2563EB":"#0F172A",color:"#fff",fontSize:12,fontWeight:700}}>
+            <button key={s} onClick={()=>setStage(i)} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 9px",borderRadius:999,border:"1px solid #334155",background:i===stage?"#4F46E5":"#0F172A",color:"#fff",fontSize:12,fontWeight:700}}>
               {i<=stage?<CheckCircle2 size={14}/>:<Circle size={14}/>} {i+1}. {s}
             </button>
           ))}
@@ -55,7 +55,7 @@ export default function DensityLab(){
     {/* Mobile tabs */}
     <div style={{display:"flex",gap:8,marginTop:18,overflowX:"auto",paddingBottom:4}}>
       {(["theory","measure","table","analysis"] as const).map(t=>(
-        <button key={t} onClick={()=>setTab(t)} className="btn" style={{padding:"9px 14px",background:tab===t?"#06B6D4":"#1E293B",color:"#fff",whiteSpace:"nowrap"}}>{t==="theory"?"Теория":t==="measure"?"Измерения":t==="table"?"Таблица":"Анализ"}</button>
+        <button key={t} onClick={()=>setTab(t)} className="btn" style={{padding:"9px 14px",background:tab===t?"#EA580C":"#1E293B",color:"#fff",whiteSpace:"nowrap"}}>{t==="theory"?"Теория":t==="measure"?"Измерения":t==="table"?"Таблица":"Анализ"}</button>
       ))}
     </div>
 
@@ -66,14 +66,14 @@ export default function DensityLab(){
         <label className="label">Материал / тело</label>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:14}}>
           {MATERIALS.map((m,i)=>(
-            <button key={m.name} onClick={()=>setMatIdx(i)} style={{padding:"9px 12px",borderRadius:12,border:"1px solid #334155",background:i===matIdx?"#2563EB":"#0F172A",color:"#fff",fontWeight:700}}>{m.name}</button>
+            <button key={m.name} onClick={()=>setMatIdx(i)} style={{padding:"9px 12px",borderRadius:12,border:"1px solid #334155",background:i===matIdx?"#4F46E5":"#0F172A",color:"#fff",fontWeight:700}}>{m.name}</button>
           ))}
         </div>
         {/* Visual scene */}
         <div style={{background:"linear-gradient(180deg,#0F172A,#1E293B)",borderRadius:16,padding:18,border:"1px solid #334155"}}>
           <div style={{display:"flex",justifyContent:"space-around",alignItems:"flex-end",gap:12}}>
             <div style={{textAlign:"center"}}>
-              <Scale size={36} color="#06B6D4"/>
+              <Scale size={36} color="#EA580C"/>
               <div style={{background:"#111827",border:"1px solid #334155",borderRadius:10,padding:"8px 12px",marginTop:8,fontWeight:800}}>{mass} г</div>
               <div className="muted small">Весы</div>
             </div>
@@ -93,7 +93,7 @@ export default function DensityLab(){
         </div>
         <div className="card" style={{padding:14,marginTop:14,background:"#0F172A"}}>
           <div className="muted small">Плотность (расчёт)</div>
-          <div style={{fontSize:30,fontWeight:900,color:"#06B6D4"}}>ρ = {rho} кг/м³</div>
+          <div style={{fontSize:30,fontWeight:900,color:"#EA580C"}}>ρ = {rho} кг/м³</div>
           <div className="small">Эталон для {mat.name}: {mat.rho} кг/м³ · Отклонение: {error.toFixed(1)}%</div>
           <div style={{marginTop:10,display:"flex",gap:8,flexWrap:"wrap"}}>
             <button className="btn btn-cyan" onClick={addRow}><Plus size={18}/> Записать измерение</button>
@@ -111,7 +111,7 @@ export default function DensityLab(){
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginTop:12}}>
             <div className="card" style={{padding:12,background:"#0F172A"}}><div className="muted small">m</div><b>{mass} г</b></div>
             <div className="card" style={{padding:12,background:"#0F172A"}}><div className="muted small">V</div><b>{vol} см³</b></div>
-            <div className="card" style={{padding:12,background:"#0F172A"}}><div className="muted small">ρ</div><b style={{color:"#06B6D4"}}>{rho} кг/м³</b></div>
+            <div className="card" style={{padding:12,background:"#0F172A"}}><div className="muted small">ρ</div><b style={{color:"#EA580C"}}>{rho} кг/м³</b></div>
           </div>
           <div style={{display:"flex",gap:8,marginTop:12,alignItems:"flex-start"}}><Lightbulb size={18} color="#F59E0B"/><p className="small" style={{margin:0}}>Подсказка помощника: измените объём при той же массе — плотность изменится обратно пропорционально. Попробуйте 2–3 разных объёма и запишите в таблицу.</p></div>
         </section>)}
@@ -131,8 +131,8 @@ export default function DensityLab(){
           <h3 style={{marginTop:0}}>4 · Анализ и график m(V)</h3>
           <svg viewBox="0 0 380 220" style={{width:"100%",background:"#0F172A",borderRadius:14,border:"1px solid #334155"}}>
             <line x1="40" y1="200" x2="360" y2="200" stroke="#475569"/><line x1="40" y1="200" x2="40" y2="40" stroke="#475569"/>
-            {points.length>1 && <polyline points={points.map(p=>{const c=toXY(p.x,p.y);return `${c.x},${c.y}`}).join(" ")} fill="none" stroke="#06B6D4" strokeWidth="3"/>}
-            {points.map((p,i)=>{const c=toXY(p.x,p.y);return <g key={i}><circle cx={c.x} cy={c.y} r="6" fill="#2563EB" stroke="#fff" strokeWidth="2"/><text x={c.x} y={c.y-10} fill="#E2E8F0" fontSize="11" textAnchor="middle">{p.y}г</text></g>})}
+            {points.length>1 && <polyline points={points.map(p=>{const c=toXY(p.x,p.y);return `${c.x},${c.y}`}).join(" ")} fill="none" stroke="#EA580C" strokeWidth="3"/>}
+            {points.map((p,i)=>{const c=toXY(p.x,p.y);return <g key={i}><circle cx={c.x} cy={c.y} r="6" fill="#4F46E5" stroke="#fff" strokeWidth="2"/><text x={c.x} y={c.y-10} fill="#E2E8F0" fontSize="11" textAnchor="middle">{p.y}г</text></g>})}
             <text x="200" y="216" fill="#94A3B8" fontSize="12" textAnchor="middle">V, см³ →</text>
             <text x="14" y="120" fill="#94A3B8" fontSize="12" transform="rotate(-90 14 120)" textAnchor="middle">m, г</text>
           </svg>

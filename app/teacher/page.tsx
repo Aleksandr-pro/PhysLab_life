@@ -106,7 +106,7 @@ export default function TeacherPage() {
       </div>
 
       <div className="card" style={{ padding: 18, marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-        <GraduationCap size={20} color="#2563EB" />
+        <GraduationCap size={20} color="#4F46E5" />
         <span className="small" style={{ flex: 1, minWidth: 200 }}>Живые занятия с QR-кодом и группами — в разделе «Занятия».</span>
         <Link href="/rooms" className="btn btn-ghost">Открыть занятия</Link>
       </div>

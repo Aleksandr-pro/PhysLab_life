@@ -1,56 +1,151 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   Lab_platform · Design tokens
+   Источник истины: design-system/lab_platform/MASTER.md (skill ui-ux-pro-max)
+   Направление: Claymorphism — индиго #4F46E5 + оранжевый акцент #EA580C,
+   «глиняные» карточки (двойная тень, скругления 16–24px), chunky-кнопки.
+   Шрифты: Nunito (заголовки) + Manrope (текст), self-hosted @fontsource.
+   Слой 1: primitive → Слой 2: semantic (legacy-имена --blue/--cyan) → компоненты.
+   ========================================================================== */
 :root{
-  --blue:#2563EB; --cyan:#06B6D4; --bg:#F5F7FB; --dark:#111827;
+  /* — primitive — */
+  --indigo-100:#E0E7FF; --indigo-200:#C7D2FE; --indigo-400:#818CF8;
+  --indigo-600:#4F46E5; --indigo-700:#4338CA; --indigo-900:#312E81;
+  --orange-100:#FFEDD5; --orange-200:#FED7AA; --orange-500:#F97316;
+  --orange-600:#EA580C; --orange-700:#C2410C;
+  --ink-900:#1E1B4B; --slate-600:#475569;
   --green:#16A34A; --amber:#F59E0B; --red:#EF4444;
-  --surface:#FFFFFF; --surface2:#EEF2F7; --text:#111827; --muted:#64748B; --border:#E2E8F0;
+
+  /* — semantic (имена, которые используют все страницы) — */
+  --blue:var(--indigo-600);        /* primary */
+  --cyan:var(--orange-600);        /* legacy-имя → оранжевый акцент (CTA) */
+  --bg:#EEF2FF;
+  --dark:var(--ink-900);
+  --surface:#FFFFFF; --surface2:#EBEEF8;
+  --text:var(--ink-900); --muted:var(--slate-600); --border:var(--indigo-200);
+
+  /* — шрифты — */
+  --font-display:"Nunito Variable",Nunito,ui-rounded,system-ui,sans-serif;
+  --font-body:"Manrope Variable",Manrope,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
+  /* — claymorphism — */
+  --radius-card:22px; --radius-btn:16px;
+  --clay-card:inset -3px -3px 8px rgba(30,27,75,.05), inset 3px 3px 8px rgba(255,255,255,.9), 0 6px 16px rgba(30,27,75,.08);
+  --clay-card-hover:inset -3px -3px 8px rgba(30,27,75,.05), inset 3px 3px 8px rgba(255,255,255,.95), 0 14px 30px rgba(30,27,75,.14);
+  --press:180ms ease-out;
 }
+
+/* — тёмная тема (вторичная; clay-тени приглушаем) — */
 [data-theme="dark"]{
-  --bg:#0B1220; --surface:#111827; --surface2:#1E293B; --text:#F1F5F9; --muted:#94A3B8; --border:#1E293B;
+  --bg:#0B1220; --surface:#111827; --surface2:#1E293B; --text:#F1F5F9; --muted:#94A3B8; --border:#334155;
+  --clay-card:inset -3px -3px 8px rgba(0,0,0,.25), inset 3px 3px 8px rgba(255,255,255,.04), 0 6px 16px rgba(0,0,0,.35);
+  --clay-card-hover:inset -3px -3px 8px rgba(0,0,0,.25), inset 3px 3px 8px rgba(255,255,255,.05), 0 14px 30px rgba(0,0,0,.45);
 }
-/* Тёмная тема: чипы и акцентные поверхности */
 [data-theme="dark"] .chip{background:#1E293B;color:#94A3B8;border-color:#334155}
-[data-theme="dark"] .chip-blue{background:rgba(37,99,235,.16);color:#60A5FA;border-color:rgba(96,165,250,.35)}
+[data-theme="dark"] .chip-blue{background:rgba(99,102,241,.18);color:#A5B4FC;border-color:rgba(165,180,252,.35)}
 [data-theme="dark"] .chip-green{background:rgba(22,163,74,.16);color:#4ADE80;border-color:rgba(74,222,128,.35)}
 [data-theme="dark"] .chip-amber{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(251,191,36,.35)}
-[data-theme="dark"] .card-hover:hover{border-color:#475569}
-[data-theme="dark"] .btn-ghost:hover{border-color:#60A5FA;color:#60A5FA}
-::selection{background:rgba(37,99,235,.18)}
-/* Липкая полоса прогресса этапов (под мобильным хедером) */
+[data-theme="dark"] .card-hover:hover{border-color:#64748B}
+[data-theme="dark"] .btn-ghost:hover{border-color:#818CF8;color:#A5B4FC}
+
+::selection{background:rgba(79,70,229,.18)}
+
+/* — липкие панели (адаптив под хедер/мобильную навигацию) — */
 .sticky-steps{position:sticky;top:62px;z-index:15}
 @media(min-width:768px){.sticky-steps{top:12px}}
-/* Липкая нижняя панель действий (над мобильной навигацией) */
 .sticky-actions{position:fixed;left:12px;right:12px;bottom:78px;z-index:25}
 @media(min-width:768px){.sticky-actions{left:auto;right:24px;bottom:24px;width:430px}}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-.card-hover{transition:.2s} .card-hover:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(15,23,42,.10);border-color:#CBD5E1}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:12px 20px;font-weight:700;border:1px solid transparent;transition:.2s;justify-content:center}
-.btn-primary{background:var(--blue);color:#fff} .btn-primary:hover{background:#1D4ED8}
-.btn-cyan{background:var(--cyan);color:#fff} .btn-cyan:hover{background:#0891B2}
-.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)} .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
-.btn-dark{background:var(--dark);color:#fff}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
-.chip-blue{background:#EFF6FF;color:#2563EB;border-color:#DBEAFE}
-.chip-green{background:#F0FDF4;color:#16A34A;border-color:#DCFCE7}
-.chip-amber{background:#FFFBEB;color:#D97706;border-color:#FEF3C7}
-.input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none}
-.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+
+/* — типографика: заголовки — Nunito (rounded, 800+) — */
+h1,h2,h3,h4,h5,h6,.display{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.15;
+}
+h1{font-size:clamp(28px,5vw,44px)}
+h2{font-size:clamp(22px,3.5vw,30px)}
+
+/* — карточки: claymorphism — */
+.card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--clay-card);
+}
+.card-hover{transition:transform var(--press),box-shadow var(--press),border-color var(--press)}
+.card-hover:hover{transform:translateY(-3px);box-shadow:var(--clay-card-hover);border-color:var(--indigo-400)}
+
+/* — кнопки: chunky + soft press — */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  border-radius:var(--radius-btn);padding:12px 20px;min-height:44px;
+  font-family:var(--font-display);font-weight:800;
+  border:2px solid transparent;transition:transform var(--press),box-shadow var(--press),background var(--press),border-color var(--press),color var(--press);
+}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--indigo-700)}
+.btn-primary:hover{background:var(--indigo-700)}
+.btn-primary:active{box-shadow:0 1px 0 var(--indigo-700)}
+.btn-cyan{background:var(--cyan);color:#fff;box-shadow:0 4px 0 var(--orange-700)}
+.btn-cyan:hover{background:var(--orange-700)}
+.btn-cyan:active{box-shadow:0 1px 0 var(--orange-700)}
+.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:0 4px 0 rgba(30,27,75,.06)}
+.btn-ghost:hover{border-color:var(--indigo-600);color:var(--indigo-600)}
+.btn-ghost:active{box-shadow:0 1px 0 rgba(30,27,75,.06)}
+.btn-dark{background:var(--dark);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.btn-dark:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+
+/* — чипы — */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;background:var(--surface2);color:var(--muted);
+  border:2px solid var(--border);
+}
+.chip-blue{background:var(--indigo-100);color:var(--indigo-700);border-color:var(--indigo-200)}
+.chip-green{background:#F0FDF4;color:#15803D;border-color:#DCFCE7}
+.chip-amber{background:#FFFBEB;color:#B45309;border-color:#FEF3C7}
+
+/* — формы — */
+.input{
+  width:100%;padding:12px 14px;border-radius:var(--radius-btn);
+  border:2px solid var(--border);background:var(--surface);color:var(--text);outline:none;
+  transition:border-color var(--press),box-shadow var(--press);
+}
+.input:focus{border-color:var(--indigo-600);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
 .label{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
-.progress{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
-.progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+
+/* — прогресс — */
+.progress{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;border:2px solid var(--border)}
+.progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--indigo-600),var(--indigo-400))}
+
 .muted{color:var(--muted)} .small{font-size:13px}
-.lab-dark{background:#0B1220;color:#E2E8F0;border-radius:24px;border:1px solid #1E293B}
-.lab-dark .card{background:#111827;border-color:#1E293B;color:#E2E8F0}
+
+/* — тёмная «лаборатория» (3D/симуляции) — */
+.lab-dark{background:#0B1220;color:#E2E8F0;border-radius:24px;border:2px solid #1E293B}
+.lab-dark .card{background:#111827;border-color:#334155;color:#E2E8F0;box-shadow:inset -3px -3px 8px rgba(0,0,0,.3),inset 3px 3px 8px rgba(255,255,255,.03)}
 .lab-dark .input{background:#0F172A;border-color:#334155;color:#F1F5F9}
 .lab-dark .muted{color:#94A3B8}
+
 input[type=range]{width:100%;accent-color:var(--cyan);height:32px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;padding:10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border)}
+th{text-align:left;padding:10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--border)}
 td{padding:10px;border-bottom:1px solid var(--border)}
+
+/* — доступность: видимый фокус + reduced motion — */
+:focus-visible{outline:3px solid var(--indigo-600);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .card-hover:hover{transform:none}
+}
+
 @media(max-width:768px){ .btn{padding:11px 16px} }
