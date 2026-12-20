@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Atom, FlaskConical, GraduationCap, Briefcase, QrCode, Play, ArrowRight, CheckCircle2, Sparkles, BarChart3, Users } from "lucide-react";
-import { LABS, CURRICULUM } from "@/lib/data";
+import { LABS, GRADES } from "@/lib/data";
+import { contentForGrade } from "@/lib/content/physics-11";
 import SceneBand from "@/components/scenes/SceneBand";
 
 export default function Home(){
@@ -94,12 +95,15 @@ export default function Home(){
       <h2 style={{fontSize:30,letterSpacing:-.5}}>Учебная структура 5–11 классов</h2>
       <p className="muted">Физика → Класс → Раздел → Тема → Теория · Формулы · Примеры · Задачи · Лабораторные · Тесты. Не зависит от одного учебника.</p>
       <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:14}}>
-        {CURRICULUM.map(g=>(<Link key={g.grade} href="/learn" className="chip chip-blue" style={{padding:"10px 16px",fontSize:14}}>{g.grade} класс · {g.sections.length} раздела</Link>))}
+        {GRADES.map(g=>{
+          const c=contentForGrade(g);
+          return <Link key={g} href="/learn" className="chip chip-blue" style={{padding:"10px 16px",fontSize:14}}>{c?`${g} класс · ${c.chapters[0].num} глава`:`${g} класс`}</Link>;
+        })}
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginTop:20}}>
         {LABS.map(l=>(
-          <Link key={l.id} href={l.status==="ready"?"/lab/density":"/lab"} className="card card-hover" style={{padding:20}}>
-            <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip">№ {l.num} · {l.grade} класс</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-amber"}`}>{l.status==="ready"?"Интерактивная":"Скоро"}</span></div>
+          <Link key={l.id} href={l.href} className="card card-hover" style={{padding:20}}>
+            <div style={{display:"flex",justifyContent:"space-between"}}><span className="chip">№ {l.num} · {l.grade} класс</span><span className={`chip ${l.status==="ready"?"chip-green":"chip-blue"}`}>{l.status==="ready"?"Интерактивная":"Руководство"}</span></div>
             <h3 style={{margin:"12px 0 6px"}}>{l.title}</h3><p className="muted small">{l.desc}</p>
             <div className="small" style={{marginTop:10,display:"flex",gap:6,alignItems:"center"}}><CheckCircle2 size={14} color="#16A34A"/> {l.section} · {l.duration}</div>
           </Link>
