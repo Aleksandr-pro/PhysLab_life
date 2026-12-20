@@ -149,10 +149,10 @@ Cloudflare Worker (workers/api): REST + WebSocket
 
 **Cloudflare (API)**
 1. D1 база `lab_plat` создана ✅ (биндинг `DB`) → UUID в переменную `PHYSICA_D1_DATABASE_ID` (Build variable; фолбэки `D1_DATABASE_ID`/`DB`).
-2. Workers Builds → новый проект из этого репо: root `/`, build `echo …`, deploy `npm run cf:migrate:remote && npm run cf:deploy:github` (см. `docs/CLOUDFLARE.md`).
+2. Workers Builds → проект из этого репо: root `/`, имя `physlab-life`. **Дефолтные команды работают как есть** (`npm run build` + `npx wrangler deploy` через корневой `wrangler.toml`); явные команды (`echo …` / `npm run cf:migrate:remote && npm run cf:deploy:github`) — опциональны (см. `docs/CLOUDFLARE.md`).
 3. Secrets/vars Worker'а: `ALLOWED_ORIGIN` = точный домен Vercel, `ADMIN_BOOTSTRAP_SECRET` = случайная строка (локально — `workers/api/.dev.vars`, уже в .gitignore).
 4. После первого деплоя: `curl -X POST https://<worker>/admin/bootstrap` с секретом и логином/паролем админа (создаётся ровно один раз); админ выдаёт пригласительные коды учителям (`POST /admin/invites`).
-5. Применение миграций: deploy-команда уже запускает `cf:migrate:remote` (0001–0003 подтянутся).
+5. Применение миграций: схема создаётся автоматически при первом запросе (`workers/api/schema.ts`, из миграций 0001–0003) — отдельный шаг не нужен.
 
 **Локальная разработка** (два терминала):
 ```bash
