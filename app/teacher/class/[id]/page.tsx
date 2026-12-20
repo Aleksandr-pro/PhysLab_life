@@ -8,11 +8,16 @@ import { api, SUBJECT_RU, WORK_TYPE_RU, ApiUser } from "@/lib/api";
 import { useUser } from "@/lib/useUser";
 import {
   ArrowLeft, Plus, Users, Layers, Send, Trash2, KeyRound, Copy, Check,
-  MessageCircle, BookOpen, AlertCircle, X,
+  MessageCircle, BookOpen, AlertCircle, X, ClipboardCheck,
 } from "lucide-react";
 
 type Credential = { fullName: string; login: string; password: string };
 type Student = { id: string; fullName: string; login: string; isActive: number };
+type SubItem = {
+  assignmentId: string; title: string; type: string; sectionTitle: string; dueAt: string | null;
+  submissionId: string | null; status: string | null; submittedAt: string | null;
+  score: number | null; comment: string | null;
+};
 type Work = { id: string; sectionId: string; type: string; title: string; description: string | null; labId: string | null };
 type Section = { id: string; title: string; works: Work[] };
 type Detail = {
@@ -58,9 +63,15 @@ export default function ClassPage() {
   const [creds, setCreds] = useState<Credential[] | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // grading (students tab)
+  const [openStudent, setOpenStudent] = useState<Student | null>(null);
+  const [subItems, setSubItems] = useState<SubItem[] | null>(null);
+  const [gradeForm, setGradeForm] = useState<Record<string, { score: string; comment: string }>>({});
+  const [gradeBusy, setGradeBusy] = useState(false);
+
   // sections tab
   const [newSection, setNewSection] = useState("");
-  const [workForms, setWorkForms] = useState<Record<string, { title: string; type: string; description: string }>>({});
+  const [workForms, setWorkForms] = useState<Record<string, { title: string; type: string; description: string; stages: string }>>({});
 
   const load = useCallback(async () => {
     try {
@@ -123,6 +134,50 @@ export default function ClassPage() {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  /* ---- сдачи и оценки ---- */
+  async function loadSubs(s: Student) {
+    const d = await guard(() => api<{ items: SubItem[] }>(`/classes/${classId}/students/${s.id}/submissions`));
+    if (d) {
+      setSubItems(d.items);
+      const form: Record<string, { score: string; comment: string }> = {};
+      d.items.forEach((it) => {
+        form[it.assignmentId] = { score: it.score !== null ? String(it.score) : "", comment: it.comment || "" };
+      });
+      setGradeForm(form);
+    }
+  }
+  function toggleStudentPanel(s: Student) {
+    if (openStudent?.id === s.id) {
+      setOpenStudent(null);
+      setSubItems(null);
+      return;
+    }
+    setOpenStudent(s);
+    setSubItems(null);
+    loadSubs(s);
+  }
+  async function saveGrade(it: SubItem) {
+    if (!it.submissionId) return;
+    const f = gradeForm[it.assignmentId];
+    const score = Number(f?.score);
+    if (!Number.isInteger(score) || score < 0 || score > 10) {
+      setError("Оценка должна быть целым числом от 0 до 10");
+      return;
+    }
+    setGradeBusy(true);
+    const ok = await guard(() =>
+      api(`/submissions/${it.submissionId}/grade`, { method: "POST", body: { score, comment: f?.comment || null } }),
+    );
+    setGradeBusy(false);
+    if (ok && openStudent) await loadSubs(openStudent);
+  }
+  async function removeGrade(it: SubItem) {
+    if (!it.submissionId) return;
+    if (!confirm(`Снять оценку с «${it.title}»?`)) return;
+    const ok = await guard(() => api(`/submissions/${it.submissionId}/grade`, { method: "DELETE" }));
+    if (ok && openStudent) await loadSubs(openStudent);
+  }
+
   /* ---- разделы / работы ---- */
   async function addSection(e: React.FormEvent) {
     e.preventDefault();
@@ -138,9 +193,18 @@ export default function ClassPage() {
   async function addWork(sectionId: string) {
     const f = workForms[sectionId];
     if (!f?.title.trim()) return;
-    const ok = await guard(() => api(`/sections/${sectionId}/works`, { method: "POST", body: f }));
+    const stages = (f.stages || "").split("\n").map((s) => s.trim()).filter(Boolean);
+    const content = stages.length
+      ? { stages: stages.map((t, i) => ({ id: `s${i + 1}`, title: t })) }
+      : {};
+    const ok = await guard(() =>
+      api(`/sections/${sectionId}/works`, {
+        method: "POST",
+        body: { title: f.title, type: f.type, description: f.description, content },
+      }),
+    );
     if (ok) {
-      setWorkForms((m) => ({ ...m, [sectionId]: { title: "", type: "practical", description: "" } }));
+      setWorkForms((m) => ({ ...m, [sectionId]: { title: "", type: "practical", description: "", stages: "" } }));
       await load();
     }
   }
@@ -276,12 +340,14 @@ export default function ClassPage() {
                   <thead><tr><th>#</th><th>ФИО</th><th>Логин</th><th>Статус</th><th></th></tr></thead>
                   <tbody>
                     {detail.students.map((s, i) => (
-                      <tr key={s.id}>
+                      <tr key={s.id} style={openStudent?.id === s.id ? { background: "#EFF6FF" } : undefined}>
                         <td className="muted">{i + 1}</td>
                         <td><b>{s.fullName}</b></td>
                         <td style={{ fontFamily: "monospace" }}>{s.login}</td>
                         <td>{s.isActive ? <span className="chip chip-green">Активен</span> : <span className="chip">Отключён</span>}</td>
                         <td style={{ textAlign: "right" }}>
+                          <button className="btn btn-ghost" style={{ padding: 6 }} title="Сдачи и оценки"
+                            onClick={() => toggleStudentPanel(s)}><ClipboardCheck size={15} /></button>
                           <button className="btn btn-ghost" style={{ padding: 6 }} title="Перевыпустить пароль"
                             onClick={() => resetPassword(s)}><KeyRound size={15} /></button>
                         </td>
@@ -292,6 +358,64 @@ export default function ClassPage() {
               </div>
             )}
           </div>
+
+          {/* Панель сдач и оценок по ученику */}
+          {openStudent && (
+            <div className="card" style={{ padding: 20, marginTop: 14 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <h3 style={{ margin: 0 }}>Сдачи и оценки · {openStudent.fullName}</h3>
+                <button className="btn btn-ghost" onClick={() => { setOpenStudent(null); setSubItems(null); }}>
+                  <X size={15} /> Закрыть
+                </button>
+              </div>
+              {subItems === null && <div className="muted small" style={{ marginTop: 12 }}>Загрузка…</div>}
+              {subItems?.length === 0 && (
+                <div className="muted small" style={{ marginTop: 12 }}>Ученику пока ничего не назначено.</div>
+              )}
+              {subItems && subItems.length > 0 && (
+                <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
+                  {subItems.map((it) => (
+                    <div key={it.assignmentId}
+                      style={{ padding: "12px 14px", border: "1px solid var(--border)", borderRadius: 12, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                      <div style={{ flex: "1 1 230px", minWidth: 0 }}>
+                        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                          <b className="small">{it.title}</b>
+                          {it.score !== null && <span className="chip chip-blue">Оценено: {it.score}</span>}
+                        </div>
+                        <div className="muted small">{it.sectionTitle} · {WORK_TYPE_RU[it.type] || it.type}</div>
+                        <div className="muted small">
+                          {it.status === "submitted"
+                            ? `Сдано ${it.submittedAt ? new Date(it.submittedAt).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}`
+                            : it.status === "draft" ? "Черновик — не отправлен" : "Не сдано"}
+                        </div>
+                      </div>
+                      {it.status === "submitted" ? (
+                        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", flex: "1 1 300px" }}>
+                          <input type="number" min={0} max={10} placeholder="0–10"
+                            value={gradeForm[it.assignmentId]?.score ?? ""}
+                            onChange={(e) => setGradeForm((m) => ({ ...m, [it.assignmentId]: { score: e.target.value, comment: m[it.assignmentId]?.comment || "" } }))}
+                            style={{ width: 76, textAlign: "center" }} />
+                          <input placeholder="Комментарий"
+                            value={gradeForm[it.assignmentId]?.comment ?? ""}
+                            onChange={(e) => setGradeForm((m) => ({ ...m, [it.assignmentId]: { score: m[it.assignmentId]?.score || "", comment: e.target.value } }))}
+                            style={{ flex: "1 1 140px", minWidth: 120 }} />
+                          <button className="btn btn-primary" disabled={gradeBusy} onClick={() => saveGrade(it)}>
+                            {it.score !== null ? "Изменить" : "Оценить"}
+                          </button>
+                          {it.score !== null && (
+                            <button className="btn btn-ghost" style={{ color: "#DC2626", padding: 8 }}
+                              onClick={() => removeGrade(it)} title="Снять оценку"><Trash2 size={15} /></button>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="chip">Ожидает сдачи</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -349,11 +473,11 @@ export default function ClassPage() {
               <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
                 <input
                   value={workForms[s.id]?.title || ""}
-                  onChange={(e) => setWorkForms((m) => ({ ...m, [s.id]: { title: e.target.value, type: m[s.id]?.type || "practical", description: m[s.id]?.description || "" } }))}
+                  onChange={(e) => setWorkForms((m) => ({ ...m, [s.id]: { title: e.target.value, type: m[s.id]?.type || "practical", description: m[s.id]?.description || "", stages: m[s.id]?.stages || "" } }))}
                   placeholder="Название работы" style={{ flex: "1 1 200px" }} />
                 <select
                   value={workForms[s.id]?.type || "practical"}
-                  onChange={(e) => setWorkForms((m) => ({ ...m, [s.id]: { title: m[s.id]?.title || "", type: e.target.value, description: m[s.id]?.description || "" } }))}
+                  onChange={(e) => setWorkForms((m) => ({ ...m, [s.id]: { title: m[s.id]?.title || "", type: e.target.value, description: m[s.id]?.description || "", stages: m[s.id]?.stages || "" } }))}
                   style={{ width: "auto" }}>
                   <option value="practical">Практическая</option>
                   <option value="lab">Лабораторная</option>
@@ -362,6 +486,15 @@ export default function ClassPage() {
                 <button className="btn btn-ghost" onClick={() => addWork(s.id)} disabled={!workForms[s.id]?.title?.trim()}>
                   <Plus size={16} /> Добавить работу
                 </button>
+                <textarea
+                  value={workForms[s.id]?.stages || ""}
+                  onChange={(e) => setWorkForms((m) => ({ ...m, [s.id]: { title: m[s.id]?.title || "", type: m[s.id]?.type || "practical", description: m[s.id]?.description || "", stages: e.target.value } }))}
+                  rows={3}
+                  placeholder={"Этапы работы — по одному в строке (необязательно):\nИзмерить массу образца\nОпределить объём\nРассчитать плотность и сделать вывод"}
+                  style={{ flex: "1 1 100%", marginTop: 8, fontFamily: "inherit" }} />
+                <div className="muted small" style={{ flex: "1 1 100%" }}>
+                  Ученик отмечает этапы — при выполнении всех работа отправится автоматически. Без этапов ученик пришлёт отчёт вручную.
+                </div>
               </div>
             </div>
           ))}

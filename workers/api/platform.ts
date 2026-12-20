@@ -541,18 +541,22 @@ export async function handlePlatform(request: Request, env: PlatformEnv, url: UR
     if (!sec) return reply({ error: "Раздел не найден" }, 404, origin);
     if (auth.user.role === "teacher" && sec.owner_id !== auth.user.id)
       return reply({ error: "Нет доступа" }, 403, origin);
-    const b = await body<{ type?: string; title?: string; description?: string; labId?: string }>();
+    const b = await body<{ type?: string; title?: string; description?: string; labId?: string; content?: unknown }>();
     const type = ["practical", "lab", "visualization"].includes(b?.type || "") ? b!.type! : "practical";
     const title = b?.title?.trim().slice(0, 160);
     if (!title) return reply({ error: "Укажите название работы" }, 400, origin);
+    const content =
+      b?.content && typeof b.content === "object" && !Array.isArray(b.content)
+        ? JSON.stringify(b.content).slice(0, 20000)
+        : "{}";
     const pos = await env.DB.prepare("SELECT COALESCE(MAX(position), -1) + 1 AS p FROM works WHERE section_id = ?")
       .bind(sec.id)
       .first<{ p: number }>();
     const id = crypto.randomUUID();
     await env.DB.prepare(
-      "INSERT INTO works (id, section_id, type, title, description, lab_id, position, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO works (id, section_id, type, title, description, lab_id, content, position, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
-      .bind(id, sec.id, type, title, (b?.description || "").slice(0, 2000) || null, (b?.labId || "").slice(0, 50) || null, pos?.p ?? 0, auth.user.id)
+      .bind(id, sec.id, type, title, (b?.description || "").slice(0, 2000) || null, (b?.labId || "").slice(0, 50) || null, content, pos?.p ?? 0, auth.user.id)
       .run();
     return reply({ work: { id, sectionId: sec.id, type, title } }, 201, origin);
   }
@@ -708,6 +712,274 @@ export async function handlePlatform(request: Request, env: PlatformEnv, url: UR
       .bind(auth.user.id, auth.user.id, auth.user.class_id)
       .all();
     return reply({ assignments: rows.results }, 200, origin);
+  }
+
+  /* ===== Слой 2: рабочее пространство ученика, сдачи и оценки ===== */
+
+  // Ученик: работа с контентом (этапы) для рабочего пространства
+  const studentAssignmentMatch = path.match(/^\/student\/assignments\/([0-9a-f-]{36})$/);
+  if (studentAssignmentMatch && method === "GET") {
+    const auth = await requireUser(env, request, "student");
+    if ("error" in auth) return auth.error;
+    const id = studentAssignmentMatch[1];
+    const a = await env.DB.prepare(
+      `SELECT a.*, w.title, w.type, w.description, w.lab_id, w.content, s.title AS section_title
+       FROM assignments a
+       JOIN works w ON w.id = a.work_id
+       JOIN sections s ON s.id = w.section_id
+       WHERE a.id = ?`,
+    )
+      .bind(id)
+      .first<any>();
+    if (!a) return reply({ error: "Назначение не найдено" }, 404, origin);
+    if (a.class_id !== auth.user.class_id) return reply({ error: "Нет доступа" }, 403, origin);
+    const sub = await env.DB.prepare(
+      "SELECT * FROM submissions WHERE assignment_id = ? AND student_id = ?",
+    )
+      .bind(id, auth.user.id)
+      .first<any>();
+    const grade = sub
+      ? await env.DB.prepare("SELECT score, comment FROM grades WHERE submission_id = ?")
+          .bind(sub.id)
+          .first<any>()
+      : null;
+    const read = await env.DB.prepare(
+      "SELECT 1 AS r FROM assignment_reads WHERE assignment_id = ? AND student_id = ?",
+    )
+      .bind(id, auth.user.id)
+      .first<any>();
+    return reply(
+      {
+        assignment: { id: a.id, note: a.note, dueAt: a.due_at, assignedAt: a.assigned_at },
+        work: {
+          title: a.title,
+          type: a.type,
+          description: a.description,
+          labId: a.lab_id,
+          sectionTitle: a.section_title,
+          content: JSON.parse(a.content || "{}"),
+        },
+        submission: sub
+          ? {
+              id: sub.id,
+              status: sub.status,
+              payload: JSON.parse(sub.payload || "{}"),
+              submittedAt: sub.submitted_at,
+            }
+          : null,
+        grade: grade || null,
+        readFlag: read ? 1 : 0,
+      },
+      200,
+      origin,
+    );
+  }
+
+  // Ученик: автосейв черновика / автоотправка по завершении этапов
+  if (path === "/submissions" && method === "POST") {
+    const auth = await requireUser(env, request, "student");
+    if ("error" in auth) return auth.error;
+    const b = await body<{
+      assignmentId?: string;
+      payload?: Record<string, unknown>;
+      submit?: boolean;
+    }>();
+    const assignmentId = String(b?.assignmentId || "");
+    const payload = b?.payload;
+    const submit = !!b?.submit;
+    if (!assignmentId || typeof payload !== "object" || payload === null) {
+      return reply({ error: "assignmentId и payload обязательны" }, 400, origin);
+    }
+    const a = await env.DB.prepare("SELECT id, class_id FROM assignments WHERE id = ?")
+      .bind(assignmentId)
+      .first<any>();
+    if (!a) return reply({ error: "Назначение не найдено" }, 404, origin);
+    if (a.class_id !== auth.user.class_id) return reply({ error: "Нет доступа" }, 403, origin);
+    const now = new Date().toISOString();
+    const existing = await env.DB.prepare(
+      "SELECT id, status FROM submissions WHERE assignment_id = ? AND student_id = ?",
+    )
+      .bind(assignmentId, auth.user.id)
+      .first<any>();
+    if (existing) {
+      if (existing.status === "submitted")
+        return reply({ error: "Работа уже отправлена" }, 409, origin);
+      await env.DB.prepare(
+        `UPDATE submissions
+         SET payload = ?, status = ?,
+             submitted_at = CASE WHEN ? = 1 THEN ? ELSE submitted_at END,
+             updated_at = ?
+         WHERE id = ?`,
+      )
+        .bind(
+          JSON.stringify(payload),
+          submit ? "submitted" : "draft",
+          submit ? 1 : 0,
+          now,
+          now,
+          existing.id,
+        )
+        .run();
+      return reply({ id: existing.id, status: submit ? "submitted" : "draft" }, 200, origin);
+    }
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      `INSERT INTO submissions (id, assignment_id, student_id, status, payload, submitted_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(
+        id,
+        assignmentId,
+        auth.user.id,
+        submit ? "submitted" : "draft",
+        JSON.stringify(payload),
+        submit ? now : null,
+        now,
+      )
+      .run();
+    return reply({ id, status: submit ? "submitted" : "draft" }, 201, origin);
+  }
+
+  // Ученик: свои оценки
+  if (path === "/student/grades" && method === "GET") {
+    const auth = await requireUser(env, request, "student");
+    if ("error" in auth) return auth.error;
+    const rows = await env.DB.prepare(
+      `SELECT g.score, g.comment, g.created_at AS gradedAt, w.title, w.type,
+              s.title AS section_title, sub.submitted_at
+       FROM grades g
+       JOIN submissions sub ON sub.id = g.submission_id
+       JOIN assignments a ON a.id = sub.assignment_id
+       JOIN works w ON w.id = a.work_id
+       JOIN sections s ON s.id = w.section_id
+       WHERE sub.student_id = ?
+       ORDER BY g.created_at DESC`,
+    )
+      .bind(auth.user.id)
+      .all();
+    return reply(
+      {
+        grades: rows.results.map((r: any) => ({
+          score: r.score,
+          comment: r.comment,
+          gradedAt: r.gradedAt,
+          title: r.title,
+          type: r.type,
+          sectionTitle: r.section_title,
+          submittedAt: r.submitted_at,
+        })),
+      },
+      200,
+      origin,
+    );
+  }
+
+  // Учитель/админ: все работы одного ученика класса (для выставления оценок)
+  const studentSubsMatch = path.match(
+    /^\/classes\/([0-9a-f-]{36})\/students\/([0-9a-f-]{36})\/submissions$/,
+  );
+  if (studentSubsMatch && method === "GET") {
+    const auth = await requireUser(env, request, "teacher", "admin");
+    if ("error" in auth) return auth.error;
+    const [, clsId, studentId] = studentSubsMatch;
+    const cls = await env.DB.prepare("SELECT id, owner_id FROM classes WHERE id = ?")
+      .bind(clsId)
+      .first<any>();
+    if (!cls) return reply({ error: "Класс не найден" }, 404, origin);
+    if (auth.user.role === "teacher" && cls.owner_id !== auth.user.id)
+      return reply({ error: "Нет доступа" }, 403, origin);
+    const rows = await env.DB.prepare(
+      `SELECT a.id AS assignment_id, w.title, w.type, s.title AS section_title, a.due_at,
+              sub.id AS submission_id, sub.status, sub.payload, sub.submitted_at,
+              g.score, g.comment
+       FROM assignments a
+       JOIN works w ON w.id = a.work_id
+       JOIN sections s ON s.id = w.section_id
+       LEFT JOIN submissions sub ON sub.assignment_id = a.id AND sub.student_id = ?
+       LEFT JOIN grades g ON g.submission_id = sub.id
+       WHERE a.class_id = ?
+       ORDER BY a.assigned_at DESC`,
+    )
+      .bind(studentId, clsId)
+      .all();
+    return reply(
+      {
+        items: rows.results.map((r: any) => ({
+          assignmentId: r.assignment_id,
+          title: r.title,
+          type: r.type,
+          sectionTitle: r.section_title,
+          dueAt: r.due_at,
+          submissionId: r.submission_id,
+          status: r.status || null,
+          payload: r.payload ? JSON.parse(r.payload) : null,
+          submittedAt: r.submitted_at,
+          score: r.score ?? null,
+          comment: r.comment ?? null,
+        })),
+      },
+      200,
+      origin,
+    );
+  }
+
+  // Оценка 0..10 (учитель-владелец класса или админ); только для сданной работы
+  const gradeMatch = path.match(/^\/submissions\/([0-9a-f-]{36})\/grade$/);
+  if (gradeMatch && method === "POST") {
+    const auth = await requireUser(env, request, "teacher", "admin");
+    if ("error" in auth) return auth.error;
+    const sub = await env.DB.prepare(
+      `SELECT sub.id, sub.status, a.class_id
+       FROM submissions sub JOIN assignments a ON a.id = sub.assignment_id
+       WHERE sub.id = ?`,
+    )
+      .bind(gradeMatch[1])
+      .first<any>();
+    if (!sub) return reply({ error: "Сдача не найдена" }, 404, origin);
+    const cls = await env.DB.prepare("SELECT owner_id FROM classes WHERE id = ?")
+      .bind(sub.class_id)
+      .first<any>();
+    if (auth.user.role === "teacher" && cls?.owner_id !== auth.user.id)
+      return reply({ error: "Нет доступа" }, 403, origin);
+    if (sub.status !== "submitted")
+      return reply({ error: "Работа ещё не сдана" }, 400, origin);
+    const b = await body<{ score?: number; comment?: string }>();
+    const score = Number(b?.score);
+    if (!Number.isInteger(score) || score < 0 || score > 10)
+      return reply({ error: "Оценка должна быть целым числом 0..10" }, 400, origin);
+    const comment = typeof b?.comment === "string" ? b.comment.slice(0, 500) : null;
+    const now = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO grades (submission_id, score, comment, teacher_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(submission_id) DO UPDATE SET
+         score = excluded.score, comment = excluded.comment,
+         teacher_id = excluded.teacher_id, updated_at = excluded.updated_at`,
+    )
+      .bind(gradeMatch[1], score, comment, auth.user.id, now, now)
+      .run();
+    return reply({ ok: true, score }, 200, origin);
+  }
+
+  // Снять оценку
+  if (gradeMatch && method === "DELETE") {
+    const auth = await requireUser(env, request, "teacher", "admin");
+    if ("error" in auth) return auth.error;
+    const sub = await env.DB.prepare(
+      `SELECT sub.id, a.class_id
+       FROM submissions sub JOIN assignments a ON a.id = sub.assignment_id
+       WHERE sub.id = ?`,
+    )
+      .bind(gradeMatch[1])
+      .first<any>();
+    if (!sub) return reply({ error: "Сдача не найдена" }, 404, origin);
+    const cls = await env.DB.prepare("SELECT owner_id FROM classes WHERE id = ?")
+      .bind(sub.class_id)
+      .first<any>();
+    if (auth.user.role === "teacher" && cls?.owner_id !== auth.user.id)
+      return reply({ error: "Нет доступа" }, 403, origin);
+    await env.DB.prepare("DELETE FROM grades WHERE submission_id = ?").bind(gradeMatch[1]).run();
+    return reply({ ok: true }, 200, origin);
   }
 
   return null;

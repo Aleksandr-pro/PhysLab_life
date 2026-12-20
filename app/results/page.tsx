@@ -1,42 +1,96 @@
+"use client";
 import Shell from "@/components/Shell";
-import { BarChart3, FileText, Award, AlertCircle } from "lucide-react";
-export default function Results(){
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Award, CheckCircle2, TrendingUp, ArrowRight } from "lucide-react";
+import { api, WORK_TYPE_RU } from "@/lib/api";
+import { useUser } from "@/lib/useUser";
+
+type Grade = {
+  score: number; comment: string | null; gradedAt: string;
+  title: string; type: string; sectionTitle: string; submittedAt: string | null;
+};
+
+export default function Results() {
+  const { user } = useUser();
+  const [grades, setGrades] = useState<Grade[] | null>(null);
+
+  useEffect(() => {
+    if (user?.role !== "student") return;
+    api<{ grades: Grade[] }>("/student/grades")
+      .then((d) => setGrades(d.grades))
+      .catch(() => setGrades([]));
+  }, [user]);
+
+  if (!user) return <Shell role="student"><div className="muted">Загрузка…</div></Shell>;
+
+  /* Учитель/админ: оценки смотрятся в кабинете класса */
+  if (user.role !== "student") {
+    return (
+      <Shell role="teacher">
+        <h1 style={{marginTop:0}}>Результаты</h1>
+        <div className="card" style={{padding:24}}>
+          <p className="muted" style={{marginTop:0}}>
+            Оценки учеников — в кабинете класса: открой класс, вкладка «Ученики», выбери ученика.
+          </p>
+          <Link href="/teacher" className="btn btn-primary">К моим классам <ArrowRight size={16}/></Link>
+        </div>
+      </Shell>
+    );
+  }
+
+  const avg = grades && grades.length
+    ? (grades.reduce((s, g) => s + g.score, 0) / grades.length).toFixed(1)
+    : null;
+
   return (
-  <Shell role="student">
-    <h1 style={{fontSize:30,letterSpacing:-.5,margin:"4px 0"}}>Результаты и аналитика</h1>
-    <p className="muted">Учитель видит не только оценку, но и процесс: этапы, измерения, расчёты, ошибки и затруднения.</p>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12,marginTop:16}}>
-      {[["Средняя оценка","4,6"],["Лабораторных сдано","7"],["Тестов пройдено","12"],["Достижений","5"]].map(([k,v])=>(
-        <div key={k} className="card" style={{padding:18}}><div className="muted small">{k}</div><div style={{fontSize:26,fontWeight:900,color:"#2563EB"}}>{v}</div></div>
-      ))}
-    </div>
-
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:16,marginTop:16}}>
-      <div className="card" style={{padding:20}}>
-        <h3 style={{marginTop:0}}><FileText size={18}/> Отчёт лабораторной №3</h3>
-        <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{["Название и номер","Цель","Оборудование","Теория","Ход работы","Таблица","Расчёты","Графики","Погрешности","Вывод"].map(x=>(<span key={x} className="chip chip-green">{x}</span>))}</div>
-        <div style={{overflowX:"auto",marginTop:14}}><table>
-          <thead><tr><th>№</th><th>m, г</th><th>V, см³</th><th>ρ, кг/м³</th><th>Оценка</th></tr></thead>
-          <tbody><tr><td>1</td><td>270</td><td>100</td><td>2700</td><td><b>5</b></td></tr><tr><td>2</td><td>540</td><td>200</td><td>2700</td><td><b>5</b></td></tr></tbody>
-        </table></div>
-        <p className="small muted">Вывод: плотность алюминия 2700 кг/м³ совпадает с табличной.</p>
+    <Shell role="student">
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
+        <div>
+          <div className="muted small">Твои оценки</div>
+          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>Результаты</h1>
+        </div>
+        {avg && (
+          <span className="chip chip-blue"><TrendingUp size={14}/> Средний балл: {avg}</span>
+        )}
       </div>
 
-      <div className="card" style={{padding:20}}>
-        <h3 style={{marginTop:0}}><BarChart3 size={18}/> Аналитика процесса (для учителя)</h3>
-        {[
-          ["Этапы выполнено","5 / 5",100],["Измерений сделано","6",85],["Расчётов проведено","4",70],["Ошибок","1 (исправлена)",30],
-        ].map(([k,v,p]:any)=>(
-          <div key={k} style={{marginBottom:14}}><div style={{display:"flex",justifyContent:"space-between"}} className="small"><span>{k}</span><b>{v}</b></div><div className="progress" style={{marginTop:6}}><div style={{width:`${p}%`}}/></div></div>
-        ))}
-        <div style={{display:"flex",gap:8,alignItems:"flex-start",background:"#FFFBEB",border:"1px solid #FEF3C7",borderRadius:12,padding:12}}><AlertCircle size={18} color="#D97706"/><p className="small" style={{margin:0}}>Затруднение: перевод см³ → м³. Рекомендация: повторить единицы объёма перед следующей работой.</p></div>
-      </div>
-    </div>
+      {grades === null && <div className="muted" style={{marginTop:24}}>Загрузка…</div>}
 
-    <div className="card" style={{padding:20,marginTop:16}}>
-      <h3 style={{marginTop:0}}><Award size={18}/> Мотивация без чрезмерной геймификации</h3>
-      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{["Первые шаги в лаборатории","Точность измерений","Командная работа","Серия 6 дней","Мастер плотности"].map(x=>(<span key={x} className="chip chip-blue">{x}</span>))}</div>
-      <p className="muted small" style={{marginTop:10}}>Достижения, прогресс, личные цели и серии занятий — в поддержку обучения, а не вместо него.</p>
-    </div>
-  </Shell>);
+      {grades !== null && grades.length === 0 && (
+        <div className="card" style={{padding:28,marginTop:20,textAlign:"center"}}>
+          <Award size={36} className="muted" style={{margin:"0 auto 10"}}/>
+          <h3 style={{margin:"0 0 6"}}>Оценок пока нет</h3>
+          <p className="muted small" style={{margin:"0 0 14"}}>Сдай первую работу — и результат появится здесь.</p>
+          <Link href="/student" className="btn btn-primary">К назначениям</Link>
+        </div>
+      )}
+
+      {grades !== null && grades.length > 0 && (
+        <div style={{display:"grid",gap:12,marginTop:18}}>
+          {grades.map((g, i) => (
+            <div key={i} className="card" style={{padding:16,display:"flex",gap:16,alignItems:"center",flexWrap:"wrap"}}>
+              <span style={{
+                width:56,height:56,borderRadius:999,flexShrink:0,display:"grid",placeItems:"center",
+                fontSize:22,fontWeight:900,
+                background:g.score>=8?"#F0FDF4":g.score>=5?"#EFF6FF":"#FEF2F2",
+                color:g.score>=8?"#16A34A":g.score>=5?"#2563EB":"#DC2626",
+              }}>
+                {g.score}
+              </span>
+              <div style={{flex:"1 1 220px",minWidth:0}}>
+                <b>{g.title}</b>
+                <div className="muted small" style={{marginTop:3}}>
+                  {g.sectionTitle} · {WORK_TYPE_RU[g.type] || g.type}
+                  {g.submittedAt && ` · сдано ${new Date(g.submittedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}`}
+                </div>
+                {g.comment && <div className="small" style={{marginTop:5,display:"flex",gap:6,alignItems:"flex-start"}}><CheckCircle2 size={14} style={{color:"#16A34A",flexShrink:0,marginTop:2}}/>{g.comment}</div>}
+              </div>
+              <span className="muted small">{new Date(g.gradedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </Shell>
+  );
 }
