@@ -24,6 +24,12 @@ npm run dev
 ## Технологии
 Frontend: Next.js 15 + React 19 + TypeScript + Tailwind CSS 4, развёртывается на Vercel. API backend: отдельный Cloudflare Worker, D1 и Durable Objects (WebSocket-состояние комнат). См. `docs/CLOUDFLARE.md`.
 
+## Школьная платформа (этап 0)
+План основы — роли, модель данных, API, деплой: **`docs/FOUNDATION.md`**.
+Схема БД: `workers/api/migrations/0002_platform.sql` (users/classes/sections/works/assignments/submissions/grades/sessions).
+API: `workers/api/platform.ts` (регистрация учителя, вход, классы, массовое создание учеников с автологинами/паролями из ФИО — `shared/credentials.ts`).
+AI-скиллы агента (дизайн + 3D): `skills/README.md`.
+
 ## Локальный API
 Требуются два терминала:
 ```bash

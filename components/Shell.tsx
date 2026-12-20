@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Atom, Home, FlaskConical, BookOpen, BarChart3, User, LayoutDashboard, Users, Moon, Sun, Bell, GraduationCap, Briefcase } from "lucide-react";
+import { Atom, Home, FlaskConical, BookOpen, BarChart3, User, LayoutDashboard, Users, Moon, Sun, GraduationCap, Briefcase, LogOut } from "lucide-react";
+import { useUser } from "@/lib/useUser";
+import { SUBJECT_RU } from "@/lib/api";
 
 const NAV = [
   {href:"/student", label:"Главная", icon:Home},
@@ -21,7 +23,13 @@ const TEACHER_NAV = [
 
 export default function Shell({children, role="student"}:{children:React.ReactNode; role?:"student"|"teacher"}){
   const path = usePathname();
+  const { user, logout } = useUser();
   const [dark,setDark]=useState(false);
+  const displayName = user?.fullName || (role==="teacher"?"Учитель":"Ученик");
+  const initials = displayName.split(" ").slice(0,2).map(p=>p[0]||"").join("").toUpperCase();
+  const subtitle = user
+    ? (user.role==="admin"?"Администратор":user.role==="teacher"?`Учитель · ${SUBJECT_RU[user.subject||"physics"]}`:"Ученик")
+    : "Не вошли в аккаунт";
   useEffect(()=>{ document.documentElement.dataset.theme = dark?"dark":"light"; },[dark]);
   const nav = role==="teacher"?TEACHER_NAV:NAV;
   const isActive=(h:string)=> path===h || path.startsWith(h+"/");
@@ -30,7 +38,7 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
     {/* Desktop sidebar */}
     <aside className="hidden md:flex" style={{width:260,flexShrink:0,flexDirection:"column",background:"var(--surface)",borderRight:"1px solid var(--border)",padding:20,position:"sticky",top:0,height:"100vh"}}>
       <Link href="/" style={{display:"flex",alignItems:"center",gap:10,fontWeight:900,fontSize:22,letterSpacing:-.5}}>
-        <span style={{width:40,height:40,borderRadius:12,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={22}/></span> PHYSICA
+        <span style={{width:40,height:40,borderRadius:12,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={22}/></span> Lab_platform
       </Link>
       <div className="chip chip-blue" style={{marginTop:14,alignSelf:"flex-start"}}>{role==="teacher"?"Пространство учителя":"Пространство ученика"}</div>
       <nav style={{marginTop:22,display:"grid",gap:6}}>
@@ -44,9 +52,9 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
         <Link href={role==="teacher"?"/student":"/teacher"} className="btn btn-ghost" style={{width:"100%"}}>{role==="teacher"?<><GraduationCap size={18}/> Режим ученика</>:<><Briefcase size={18}/> Режим учителя</>}</Link>
         <button className="btn btn-ghost" onClick={()=>setDark(!dark)} style={{width:"100%"}}>{dark?<Sun size={18}/>:<Moon size={18}/>} {dark?"Светлая тема":"Тёмная тема"}</button>
         <div className="card" style={{padding:14,display:"flex",gap:10,alignItems:"center"}}>
-          <div style={{width:40,height:40,borderRadius:999,background:"#2563EB",color:"#fff",display:"grid",placeItems:"center",fontWeight:800}}>{role==="teacher"?"АК":"А"}</div>
-          <div><div style={{fontWeight:800,fontSize:14}}>{role==="teacher"?"Анна Ковалёва":"Айдар К."}</div><div className="muted small">{role==="teacher"?"Учитель физики · 7 «А»":"7 «А» класс"}</div></div>
-          <Bell size={18} className="muted" style={{marginLeft:"auto"}}/>
+          <div style={{width:40,height:40,borderRadius:999,background:"#2563EB",color:"#fff",display:"grid",placeItems:"center",fontWeight:800}}>{initials}</div>
+          <div style={{minWidth:0}}><div style={{fontWeight:800,fontSize:14,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{displayName}</div><div className="muted small">{subtitle}</div></div>
+          <button onClick={logout} title="Выйти" style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--muted)",padding:4}}><LogOut size={18}/></button>
         </div>
       </div>
     </aside>
@@ -55,7 +63,7 @@ export default function Shell({children, role="student"}:{children:React.ReactNo
       {/* Mobile topbar */}
       <header className="md:hidden" style={{position:"sticky",top:0,zIndex:20,background:"var(--surface)",borderBottom:"1px solid var(--border)",padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
         <span style={{width:34,height:34,borderRadius:10,background:"linear-gradient(135deg,#2563EB,#06B6D4)",display:"grid",placeItems:"center",color:"#fff"}}><Atom size={18}/></span>
-        <b>PHYSICA</b><span className="chip chip-blue" style={{marginLeft:4}}>{role==="teacher"?"Учитель":"Ученик"}</span>
+        <b>Lab_platform</b><span className="chip chip-blue" style={{marginLeft:4}}>{role==="teacher"?"Учитель":"Ученик"}</span>
         <button onClick={()=>setDark(!dark)} className="btn btn-ghost" style={{marginLeft:"auto",padding:8}}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button>
         <Link href={role==="teacher"?"/student":"/teacher"} className="btn btn-ghost" style={{padding:8}}>{role==="teacher"?<GraduationCap size={18}/>:<Briefcase size={18}/>}</Link>
       </header>
