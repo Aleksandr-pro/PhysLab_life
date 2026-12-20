@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceConfig = join(root, "workers/api/wrangler.toml");
 const placeholder = "REPLACE_WITH_D1_DATABASE_ID";
-const databaseId = process.env.PHYSICA_D1_DATABASE_ID;
+// UUID базы: основное имя переменной + фолбэки (в дашборде можно назвать её DB)
+const databaseId =
+  process.env.PHYSICA_D1_DATABASE_ID || process.env.D1_DATABASE_ID || process.env.DB;
 const args = process.argv.slice(2);
 
 if (!args.length) {
@@ -15,7 +17,10 @@ if (!args.length) {
   process.exit(2);
 }
 if (!databaseId || !/^[a-f0-9-]{16,}$/i.test(databaseId)) {
-  console.error("Set PHYSICA_D1_DATABASE_ID to the D1 database UUID in the Cloudflare Workers build environment.");
+  console.error(
+    "Set PHYSICA_D1_DATABASE_ID (or D1_DATABASE_ID / DB) to the D1 database UUID in the Cloudflare Workers build environment. " +
+      "UUID: Cloudflare dashboard → D1 → lab_plat → Overview.",
+  );
   process.exit(2);
 }
 

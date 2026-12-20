@@ -27,7 +27,7 @@ In Cloudflare Workers Builds, create a Worker project from this repository with:
 
 The build process installs root dependencies; the deploy script invokes Wrangler with `workers/api/wrangler.toml` and injects the D1 ID into a temporary config file that it removes afterward. This keeps the ID out of Git. This project must not use `npm run build` / Next.js auto-migration; Vercel owns the frontend build. If the Cloudflare project currently has Worker name `physlab-life`, create/reconfigure it as `physica-api` and point deploy command to the API config above.
 
-Create the D1 database `physica-db` in Cloudflare first and copy its database UUID into `PHYSICA_D1_DATABASE_ID`. Wrangler login/Cloudflare Build authorization must allow deploying the Worker and applying D1 migrations. `npm run cf:create-db` remains available for a locally authenticated Wrangler session.
+Create the D1 database first and copy its database UUID into `PHYSICA_D1_DATABASE_ID` (the deploy script also accepts `D1_DATABASE_ID` or `DB` as fallback names). The current database is named **`lab_plat`** with binding **`DB`**. Wrangler login/Cloudflare Build authorization must allow deploying the Worker and applying D1 migrations. `npm run cf:create-db` remains available for a locally authenticated Wrangler session.
 
 In Vercel, set `PHYSICA_API_ORIGIN` to the Worker URL (for example `https://physica-api.<account-subdomain>.workers.dev`) for the Production, Preview, and Development environments as appropriate. The `/api/*` rewrite then proxies browser calls to the Worker while the browser stays on the Vercel origin.
 
