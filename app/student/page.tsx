@@ -2,7 +2,7 @@
 import Shell from "@/components/Shell";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PenLine, FlaskConical, Eye, Clock, CheckCircle2, Bell, Play, BookOpen, ArrowRight } from "lucide-react";
+import { PenLine, FlaskConical, Eye, Clock, CheckCircle2, Bell, Play, BookOpen } from "lucide-react";
 import { api, WORK_TYPE_RU } from "@/lib/api";
 import { useUser } from "@/lib/useUser";
 
@@ -42,7 +42,7 @@ export default function Student() {
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
         <div>
           <div className="muted small">Добрый день,</div>
-          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>{firstName} 👋</h1>
+          <h1 style={{margin:"4px 0",fontSize:30,letterSpacing:-.5}}>{firstName}</h1>
           <div className="muted small">Пространство ученика · {user?.login}</div>
         </div>
         {unread > 0 && <span className="chip chip-blue"><Bell size={14}/> Назначено: {unread}</span>}
@@ -87,7 +87,7 @@ export default function Student() {
                   {it.dueAt && <div className="muted small" style={{display:"flex",gap:5,alignItems:"center",marginTop:3}}><Clock size={13}/> Сдать до {fmtDate(it.dueAt)}</div>}
                 </div>
                 <Link href={`/student/work/${it.id}`} className="btn btn-primary" style={{flexShrink:0}}>
-                  {it.submissionStatus === "submitted" ? "Открыть" : "Начать"} <ArrowRight size={16}/>
+                  {it.submissionStatus === "submitted" ? "Открыть" : "Начать"}
                 </Link>
               </div>
             ))}

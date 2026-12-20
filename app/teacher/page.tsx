@@ -46,7 +46,7 @@ export default function TeacherPage() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
         <div>
           <div className="muted small">Кабинет учителя</div>
-          <h1 style={{ margin: "4px 0", fontSize: 30, letterSpacing: -0.5 }}>Добрый день, {firstName} 👋</h1>
+          <h1 style={{ margin: "4px 0", fontSize: 30, letterSpacing: -0.5 }}>Добрый день, {firstName}</h1>
           <div className="muted small">
             {SUBJECT_RU[user.subject || "physics"]} · {classes.length > 0 ? `${classes.length} класс(ов)` : "классов пока нет"}
           </div>

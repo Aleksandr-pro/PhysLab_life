@@ -1,7 +1,7 @@
 import Shell from "@/components/Shell";
 import Link from "next/link";
 import { LABS } from "@/lib/data";
-import { FlaskConical, ArrowRight, Clock } from "lucide-react";
+import { FlaskConical, Clock } from "lucide-react";
 export default function LabCatalog(){
   return (
   <Shell role="student">
@@ -16,7 +16,7 @@ export default function LabCatalog(){
           <div className="small" style={{marginTop:10}}>{l.grade} класс · {l.section} · <Clock size={13}/> {l.duration}</div>
           <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:12}}>{l.stages.map(s=>(<span key={s} className="chip">{s}</span>))}</div>
           <Link href={l.href} className={l.status==="ready"?"btn btn-primary":"btn btn-ghost"} style={{width:"100%",marginTop:16}}>
-            {l.status==="ready"?"Открыть лабораторию":"Открыть руководство"} <ArrowRight size={16}/>
+            {l.status==="ready"?"Открыть лабораторию":"Открыть руководство"}
           </Link>
         </div>
       ))}

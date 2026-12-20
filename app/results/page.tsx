@@ -2,7 +2,7 @@
 import Shell from "@/components/Shell";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Award, CheckCircle2, TrendingUp, ArrowRight } from "lucide-react";
+import { Award, CheckCircle2, TrendingUp } from "lucide-react";
 import { api, WORK_TYPE_RU } from "@/lib/api";
 import { useUser } from "@/lib/useUser";
 
@@ -33,7 +33,7 @@ export default function Results() {
           <p className="muted" style={{marginTop:0}}>
             Оценки учеников — в кабинете класса: открой класс, вкладка «Ученики», выбери ученика.
           </p>
-          <Link href="/teacher" className="btn btn-primary">К моим классам <ArrowRight size={16}/></Link>
+          <Link href="/teacher" className="btn btn-primary">К моим классам</Link>
         </div>
       </Shell>
     );

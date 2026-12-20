@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Atom, FlaskConical, GraduationCap, Briefcase, QrCode, Play, ArrowRight, CheckCircle2, Sparkles, BarChart3, Users } from "lucide-react";
+import { Atom, FlaskConical, GraduationCap, Briefcase, QrCode, Play, CheckCircle2, BarChart3, Users } from "lucide-react";
 import { LABS, GRADES } from "@/lib/data";
 import { contentForGrade } from "@/lib/content/physics-11";
 import SceneBand from "@/components/scenes/SceneBand";
@@ -15,24 +15,22 @@ export default function Home(){
         </nav>
         <div style={{marginLeft:"auto",display:"flex",gap:8}}>
           <Link href="/student" className="btn btn-ghost">Войти как ученик</Link>
-          <Link href="/teacher" className="btn btn-primary">Для учителя <ArrowRight size={16}/></Link>
+          <Link href="/teacher" className="btn btn-primary">Для учителя</Link>
         </div>
       </div>
     </header>
 
-    <section style={{position:"relative",maxWidth:1200,margin:"0 auto",padding:"56px 20px 32px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:32,alignItems:"center"}}>
-      <div aria-hidden style={{position:"absolute",inset:"-40px 0 auto",height:420,pointerEvents:"none",background:"radial-gradient(560px 280px at 12% 10%, rgba(99,102,241,.16), transparent 70%), radial-gradient(480px 260px at 88% 30%, rgba(249,115,22,.14), transparent 70%)"}}/>
-      <div style={{position:"relative"}}>
-        <span className="chip chip-blue"><Sparkles size={14}/> Интерактивная образовательная платформа по физике</span>
-        <h1 style={{fontSize:"clamp(36px,6vw,64px)",lineHeight:1.02,letterSpacing:-1.5,margin:"18px 0"}}>Учи физику<br/>через <span style={{color:"#EA580C"}}>эксперимент</span>,<br/>а не переписывание.</h1>
-        <p className="muted" style={{fontSize:18,lineHeight:1.6}}>Lab_platform объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду — для учеников 5–11 классов и учителей физики, химии, биологии и географии.</p>
-        <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:22}}>
-          <Link href="/lab/density" className="btn btn-cyan" style={{padding:"14px 22px"}}><Play size={18}/> Открыть лабораторию</Link>
-          <Link href="/rooms" className="btn btn-ghost" style={{padding:"14px 22px"}}><QrCode size={18}/> Создать занятие</Link>
+    <section style={{maxWidth:1200,margin:"0 auto",padding:"48px 20px 28px",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:36,alignItems:"center"}}>
+      <div>
+        <h1 style={{fontSize:"clamp(30px,4.6vw,50px)",lineHeight:1.06,letterSpacing:-1.2,margin:"0 0 16px"}}>Учи физику через эксперимент, а не переписывание</h1>
+        <p className="muted" style={{fontSize:16.5,lineHeight:1.6,maxWidth:560}}>Lab_platform объединяет теорию, виртуальные лаборатории, практические задания и живые занятия по QR-коду — для учеников 5–11 классов и учителей физики, химии, биологии и географии.</p>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:20}}>
+          <Link href="/lab/density" className="btn btn-cyan"><Play size={17}/> Открыть лабораторию</Link>
+          <Link href="/rooms" className="btn btn-ghost"><QrCode size={17}/> Создать занятие</Link>
         </div>
-        <div style={{display:"flex",gap:22,marginTop:28,flexWrap:"wrap"}}>
+        <div style={{display:"flex",gap:24,marginTop:24,flexWrap:"wrap"}}>
           {[["5–11","классы"],["5","лабораторий в каталоге"],["23 → 6+6+6+5","автогруппы"],["QR","подключение за 10 сек"]].map(([a,b])=>(
-            <div key={b}><div className="display" style={{fontSize:24,fontWeight:900,color:"#4F46E5"}}>{a}</div><div className="muted small">{b}</div></div>
+            <div key={b}><div className="display" style={{fontSize:19,fontWeight:800}}>{a}</div><div className="muted small">{b}</div></div>
           ))}
         </div>
       </div>
@@ -55,13 +53,13 @@ export default function Home(){
         </div>
         <div className="progress" style={{marginTop:16,background:"#1E293B"}}><div style={{width:"40%"}}/></div>
         <div className="small" style={{marginTop:8}}>Выполнено 2 из 5 этапов · 40%</div>
-        <Link href="/lab/density" className="btn btn-cyan" style={{width:"100%",marginTop:14}}>Продолжить эксперимент <ArrowRight size={16}/></Link>
+        <Link href="/lab/density" className="btn btn-cyan" style={{width:"100%",marginTop:14}}>Продолжить эксперимент</Link>
         </div>
       </div>
     </section>
 
     <section style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px"}}>
-      <h2 style={{fontSize:30,letterSpacing:-.5}}>Три пространства — одна система</h2>
+      <h2>Три пространства — одна система</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,marginTop:16}}>
         {[
           {icon:GraduationCap,title:"Пространство ученика",desc:"Обучение, лабораторные, задания, результаты. Главный экран показывает, что делать сейчас.",href:"/student",cta:"Открыть кабинет ученика"},
@@ -71,14 +69,14 @@ export default function Home(){
           <div key={c.title} className="card card-hover" style={{padding:22}}>
             <span style={{width:46,height:46,borderRadius:14,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}><c.icon size={24}/></span>
             <h3 style={{margin:"14px 0 8px"}}>{c.title}</h3><p className="muted small" style={{lineHeight:1.6}}>{c.desc}</p>
-            <Link href={c.href} style={{fontWeight:800,color:"#4F46E5",display:"inline-flex",gap:6,alignItems:"center",marginTop:8}}>{c.cta} <ArrowRight size={16}/></Link>
+            <Link href={c.href} style={{fontWeight:800,color:"#4F46E5",display:"inline-flex",gap:6,alignItems:"center",marginTop:8}}>{c.cta}</Link>
           </div>
         ))}
       </div>
     </section>
 
     <section style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px"}}>
-      <h2 style={{fontSize:30,letterSpacing:-.5}}>Занятие по принципу Kahoot — за несколько шагов</h2>
+      <h2>Занятие по принципу Kahoot — за несколько шагов</h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16,marginTop:16}}>
         {[
           {icon:Briefcase,t:"1. Учитель создаёт занятие",d:"Класс → тип → лабораторная → режим (индивидуальный/групповой) → «Создать занятие»."},
@@ -89,11 +87,11 @@ export default function Home(){
           <div key={s.t} className="card" style={{padding:20}}><s.icon size={24} color="#4F46E5"/><h3 style={{margin:"12px 0 8px",fontSize:17}}>{s.t}</h3><p className="muted small" style={{lineHeight:1.6}}>{s.d}</p></div>
         ))}
       </div>
-      <div style={{textAlign:"center",marginTop:20}}><Link href="/rooms" className="btn btn-primary">Попробовать создание занятия <ArrowRight size={16}/></Link></div>
+      <div style={{textAlign:"center",marginTop:20}}><Link href="/rooms" className="btn btn-primary">Попробовать создание занятия</Link></div>
     </section>
 
     <section style={{maxWidth:1200,margin:"0 auto",padding:"24px 20px 48px"}}>
-      <h2 style={{fontSize:30,letterSpacing:-.5}}>Учебная структура 5–11 классов</h2>
+      <h2>Учебная структура 5–11 классов</h2>
       <p className="muted">Физика → Класс → Раздел → Тема → Теория · Формулы · Примеры · Задачи · Лабораторные · Тесты. Не зависит от одного учебника.</p>
       <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:14}}>
         {GRADES.map(g=>{

@@ -176,7 +176,7 @@ export default function Lab5Page() {
         <div style={{background:"var(--surface)",border:"1px solid var(--border)",borderRadius:16,padding:"10px 14px",display:"flex",gap:12,alignItems:"center",boxShadow:"0 10px 34px rgba(15,23,42,.16)"}}>
           <div style={{flex:1,minWidth:0}}>
             <div className="small" style={{fontWeight:800,color: allDone ? "#16A34A" : "var(--text)"}}>
-              {allDone ? "Все этапы отмечены ✓" : `Выполнено ${doneCount} из ${total}`}
+              {allDone ? "Все этапы отмечены" : `Выполнено ${doneCount} из ${total}`}
             </div>
             <div className="progress" style={{marginTop:6,height:6}}>
               <div style={{width:`${pct}%`}}/>
