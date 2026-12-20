@@ -131,7 +131,7 @@ export default function Admin() {
       </div>
 
       {/* Пригласительные коды */}
-      <div className="card" style={{padding:20,marginTop:16}}>
+      <div className="card" style={{padding:16,marginTop:16}}>
         <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><Ticket size={19} color="#4F46E5"/> Пригласительные коды для учителей</h3>
         <p className="muted small" style={{marginTop:-4}}>
           Регистрация учителя возможна только по коду. Код одноразовый: после регистрации он становится «использованным».
@@ -193,7 +193,7 @@ export default function Admin() {
       </div>
 
       {/* Пользователи */}
-      <div className="card" style={{padding:20,marginTop:16}}>
+      <div className="card" style={{padding:16,marginTop:16}}>
         <h3 style={{marginTop:0,display:"flex",gap:8,alignItems:"center"}}><UserCog size={19} color="#4F46E5"/> Пользователи и роли</h3>
         <div style={{overflowX:"auto",marginTop:10}}>
           <table>

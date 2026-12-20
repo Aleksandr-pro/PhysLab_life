@@ -79,13 +79,13 @@ export default function Lab5Page() {
       </Link>
 
       {/* Шапка работы */}
-      <div className="card" style={{padding:18,marginTop:10}}>
+      <div className="card" style={{padding:16,marginTop:10}}>
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           <span className="chip chip-blue">11 класс</span>
           <span className="chip">Глава {chapter.num} · {chapter.title}</span>
           <span className="chip chip-green"><FlaskConical size={13}/> Лабораторная №{lab.num}</span>
         </div>
-        <h1 style={{margin:"12px 0 8",fontSize:24,letterSpacing:-.4,lineHeight:1.25}}>{lab.title}</h1>
+        <h1 style={{margin:"12px 0 8",lineHeight:1.3}}>{lab.title}</h1>
         <div style={{display:"flex",gap:8,alignItems:"flex-start",padding:"12px 14px",borderRadius:6,background:"var(--surface2)"}}>
           <Target size={18} color="#4F46E5" style={{flexShrink:0,marginTop:2}}/>
           <div className="small"><b>Цель:</b> {lab.goal}</div>
@@ -108,7 +108,7 @@ export default function Lab5Page() {
       </div>
 
       {/* Оборудование */}
-      <div className="card" style={{padding:18,marginTop:14}}>
+      <div className="card" style={{padding:16,marginTop:14}}>
         <b style={{display:"flex",gap:8,alignItems:"center",fontSize:15}}><FlaskConical size={17} color="#EA580C"/> Оборудование</b>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}>
           {lab.equipment.map((e) => (<span key={e} className="chip" style={{padding:"8px 12px",fontSize:13}}>{e}</span>))}
@@ -128,7 +128,7 @@ export default function Lab5Page() {
       </div>
 
       {/* Ход работы */}
-      <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
+      <h2 style={{margin:"26px 0 12",display:"flex",gap:8,alignItems:"center"}}>
         <ListChecks size={19} color="#4F46E5"/> Ход работы
       </h2>
       <div style={{display:"grid",gap:10}}>
@@ -161,7 +161,7 @@ export default function Lab5Page() {
       </div>
 
       {/* Формулы */}
-      <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
+      <h2 style={{margin:"26px 0 12",display:"flex",gap:8,alignItems:"center"}}>
         <Sigma size={19} color="#4F46E5"/> Формулы
       </h2>
       <div style={{display:"grid",gap:10}}>
@@ -181,7 +181,7 @@ export default function Lab5Page() {
       </div>
 
       {/* Дополнительные задания */}
-      <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
+      <h2 style={{margin:"26px 0 12",display:"flex",gap:8,alignItems:"center"}}>
         <Lightbulb size={19} color="#F59E0B"/> Дополнительные задания
       </h2>
       <div style={{display:"grid",gap:10}}>
@@ -194,7 +194,7 @@ export default function Lab5Page() {
       </div>
 
       {/* Отчёт */}
-      <h2 style={{margin:"22px 0 10",fontSize:19,display:"flex",gap:8,alignItems:"center"}}>
+      <h2 style={{margin:"26px 0 12",display:"flex",gap:8,alignItems:"center"}}>
         <ClipboardList size={19} color="#4F46E5"/> Структура отчёта
       </h2>
       <div className="card" style={{padding:16}}>
@@ -209,7 +209,7 @@ export default function Lab5Page() {
 
       {/* Нижняя панель прогресса */}
       <div className="sticky-actions">
-        <div style={{background:"var(--surface)",border:"1px solid var(--border)",borderRadius:8,padding:"10px 14px",display:"flex",gap:12,alignItems:"center",boxShadow:"0 10px 34px rgba(15,23,42,.16)"}}>
+        <div style={{background:"var(--surface)",border:"1px solid var(--border)",borderRadius:6,padding:"10px 14px",display:"flex",gap:12,alignItems:"center",boxShadow:"0 10px 34px rgba(15,23,42,.16)"}}>
           <div style={{flex:1,minWidth:0}}>
             <div className="small" style={{fontWeight:800,color: allDone ? "#16A34A" : "var(--text)"}}>
               {allDone ? "Все этапы отмечены" : `Выполнено ${doneCount} из ${total}`}

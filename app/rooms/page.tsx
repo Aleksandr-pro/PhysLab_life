@@ -101,9 +101,9 @@ export default function Rooms() {
       <h1>Занятия и комнаты</h1>
       <p className="muted">Создайте занятие по своему реальному классу: ученики подключаются по QR-коду и короткому коду, состав групп собирается из списка класса.</p>
 
-      {!classes.length && !error && <div className="card" style={{ padding: 20, marginTop: 16 }}>Загрузка классов…</div>}
+      {!classes.length && !error && <div className="card" style={{ padding:16, marginTop: 16 }}>Загрузка классов…</div>}
       {!classes.length && error && (
-        <div className="card" style={{ padding: 20, marginTop: 16 }}>
+        <div className="card" style={{ padding:16, marginTop: 16 }}>
           <b>Классы не загрузились:</b> {error}
           <div className="small muted" style={{ marginTop: 6 }}>Нужен вход учителя — <Link href="/login" style={{ color: "#4F46E5", fontWeight: 700 }}>войти</Link>. Классы создаются в <Link href="/teacher" style={{ color: "#4F46E5", fontWeight: 700 }}>кабинете учителя</Link>.</div>
         </div>
@@ -112,7 +112,7 @@ export default function Rooms() {
       {!!classes.length && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", gap: 16, marginTop: 18 }}>
           {/* Create — только реальные поля */}
-          <div className="card" style={{ padding: 20 }}>
+          <div className="card" style={{ padding:16 }}>
             <h3 style={{ marginTop: 0 }}>1 · Создание занятия</h3>
             <label className="label">Класс</label>
             <select className="input" value={classId} onChange={e => setClassId(e.target.value)}>
@@ -143,7 +143,7 @@ export default function Rooms() {
           </div>
 
           {/* QR / live — реальный код и реальные участники */}
-          <div className="card" style={{ padding: 20 }}>
+          <div className="card" style={{ padding:16 }}>
             <h3 style={{ marginTop: 0 }}>2 · Комната для подключения</h3>
             {!room ? (
               <div className="muted small">Комната ещё не создана — после создания здесь появится QR-код и список подключившихся.</div>
@@ -186,7 +186,7 @@ export default function Rooms() {
       )}
 
       {/* Student join — реальное подключение */}
-      <div className="card" style={{ padding: 20, marginTop: 16 }}>
+      <div className="card" style={{ padding:16, marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}><LogIn size={18} /> Подключение ученика</h3>
         <p className="muted small">Ученик открывает эту страницу, вводит код комнаты и имя — подключение без регистрации.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(200px,100%),1fr))", gap: 10, marginTop: 12 }}>

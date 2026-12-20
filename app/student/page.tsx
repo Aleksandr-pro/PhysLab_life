@@ -61,14 +61,14 @@ export default function Student() {
       {items && items.length > 0 && (
         <>
           {unread > 0 && (
-            <div className="lab-dark" style={{padding:18,marginTop:18,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
+            <div className="lab-dark" style={{padding:16,marginTop:18,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
               <span className="chip chip-blue"><Bell size={14}/> Вам назначено</span>
               <b style={{fontSize:17}}>{unread} {unread === 1 ? "новая работа" : unread < 5 ? "новые работы" : "новых работ"}</b>
               <span className="muted small">Откройте работу — и она сразу начнётся</span>
             </div>
           )}
 
-          <h2 style={{margin:"26px 0 10",fontSize:18}}>Назначения</h2>
+          <h2 style={{margin:"26px 0 10"}}>Назначения</h2>
           <div style={{display:"grid",gap:12}}>
             {items.map((it) => (
               <div key={it.id} className="card" style={{padding:16,display:"flex",gap:14,alignItems:"center",flexWrap:"wrap"}}>
@@ -96,13 +96,13 @@ export default function Student() {
       )}
 
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16,marginTop:24}}>
-        <div className="card" style={{padding:20}}>
+        <div className="card" style={{padding:16}}>
           <div className="muted small">Практика</div>
           <h3 style={{margin:"8px 0"}}>Виртуальная лаборатория</h3>
           <p className="muted small">Проводи опыты в 3D-сцене: измеряй, считай, делай выводы.</p>
           <Link href="/lab" className="btn btn-cyan" style={{width:"100%",marginTop:12}}><Play size={16}/> Открыть лабораторию</Link>
         </div>
-        <div className="card" style={{padding:20}}>
+        <div className="card" style={{padding:16}}>
           <div className="muted small">Теория</div>
           <h3 style={{margin:"8px 0"}}>Обучение</h3>
           <p className="muted small">Конспекты, формулы и разборы по темам раздела.</p>

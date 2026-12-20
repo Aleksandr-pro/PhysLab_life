@@ -153,13 +153,13 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
           </div>
         )}
 
-        <div className="card" style={{padding:20,marginTop:16}}>
+        <div className="card" style={{padding:16,marginTop:16}}>
           <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
             <span style={{width:44,height:44,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center"}}>
               {typeIcon(work.type)}
             </span>
             <div>
-              <h2 style={{margin:0,fontSize:19}}>{work.title}</h2>
+              <h2 style={{margin:0}}>{work.title}</h2>
               <div className="muted small">{work.sectionTitle} · {WORK_TYPE_RU[work.type]}</div>
             </div>
             <span className="chip chip-green" style={{marginLeft:"auto"}}><CheckCircle2 size={13}/> Сдано</span>
@@ -198,7 +198,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
             </div>
           </div>
         ) : (
-          <div className="card" style={{padding:18,marginTop:16}}>
+          <div className="card" style={{padding:16,marginTop:16}}>
             <div className="muted small">Оценки пока нет — она появится здесь и в разделе «Результаты».</div>
           </div>
         )}
@@ -234,14 +234,14 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
             </span>
           </div>
         </div>
-        <div style={{padding:18}}>
+        <div style={{padding:16}}>
         <div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}>
           <span style={{width:44,height:44,borderRadius:6,background:"#E0E7FF",color:"#4F46E5",display:"grid",placeItems:"center",flexShrink:0}}>
             {typeIcon(work.type)}
           </span>
           <div style={{minWidth:0,flex:"1 1 200px"}}>
             <div className="muted small">{work.sectionTitle} · {WORK_TYPE_RU[work.type]}</div>
-            <h2 style={{margin:"2px 0 0",fontSize:20}}>{work.title}</h2>
+            <h2 style={{margin:"2px 0 0"}}>{work.title}</h2>
           </div>
           <span className="chip chip-amber">В работе</span>
         </div>
@@ -308,7 +308,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
       )}
 
       {/* Отчёт — либо без этапов, либо дополнение */}
-      <div className="card" style={{padding:18,marginTop:16}}>
+      <div className="card" style={{padding:16,marginTop:16}}>
         <b>{stages.length > 0 ? "Отчёт (необязательно)" : "Отчёт по работе"}</b>
         <p className="muted small" style={{margin:"6px 0 10"}}>
           {stages.length > 0
@@ -330,7 +330,7 @@ export default function StudentWork({ params }: { params: Promise<{ id: string }
       {/* Нижняя панель действий */}
       <div style={{
         position:"sticky",bottom:12,marginTop:18,display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",
-        background:"var(--surface)",border:"1px solid var(--border)",borderRadius:8,padding:"12px 14px",
+        background:"var(--surface)",border:"1px solid var(--border)",borderRadius:6,padding:"12px 14px",
         boxShadow:"0 8px 30px rgba(0,0,0,.12)",
       }}>
         {stages.length > 0 ? (

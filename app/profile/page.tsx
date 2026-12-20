@@ -16,7 +16,7 @@ export default function Profile() {
   const { user, loading, logout } = useUser();
   const router = useRouter();
   useEffect(() => { if (!loading && !user) router.replace("/login"); }, [loading, user, router]);
-  if (!user) return <Shell role="student"><div className="card" style={{ padding: 20 }}>{loading ? "Загрузка…" : "Переход к входу…"}</div></Shell>;
+  if (!user) return <Shell role="student"><div className="card" style={{ padding:16 }}>{loading ? "Загрузка…" : "Переход к входу…"}</div></Shell>;
 
   const initials = user.fullName.split(" ").slice(0, 2).map(p => p[0] || "").join("").toUpperCase();
   const CabIcon = ROLE_ICON[user.role];
@@ -25,7 +25,7 @@ export default function Profile() {
     <Shell role={user.role === "admin" ? "admin" : user.role}>
       <h1>Профиль</h1>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 16, marginTop: 16 }}>
-        <div className="card" style={{ padding: 22 }}>
+        <div className="card" style={{ padding:16 }}>
           <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
             <div style={{ width: 64, height: 64, borderRadius: 999, background: "#4F46E5", color: "#fff", display: "grid", placeItems: "center", fontSize: 24, fontWeight: 900 }}>{initials}</div>
             <div>

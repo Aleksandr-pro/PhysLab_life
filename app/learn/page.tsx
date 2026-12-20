@@ -56,9 +56,9 @@ export default function Learn() {
       {content && chapter && (
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:16,marginTop:16}}>
           <div style={{display:"grid",gap:16,alignContent:"start"}}>
-            <div className="card" style={{padding:20}}>
+            <div className="card" style={{padding:16}}>
               <span className="chip chip-blue"><BookOpen size={14}/> Глава {chapter.num}</span>
-              <h2 style={{margin:"10px 0 14",fontSize:22}}>{chapter.title}</h2>
+              <h2 style={{margin:"10px 0 14"}}>{chapter.title}</h2>
               <div style={{display:"grid",gap:8}}>
                 {chapter.theory.map((t, i) => {
                   const active = topic?.id === t.id;
@@ -80,7 +80,7 @@ export default function Learn() {
               </div>
             </div>
 
-            <div className="card" style={{padding:20}}>
+            <div className="card" style={{padding:16}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
                 <span className="chip chip-green"><FlaskConical size={14}/> Лабораторная работа №{chapter.labs[0]?.num}</span>
                 <span className="muted small">11 класс</span>
@@ -97,9 +97,9 @@ export default function Learn() {
 
           <div style={{display:"grid",gap:16,alignContent:"start"}}>
             {topic && (
-              <div className="card" style={{padding:20}}>
+              <div className="card" style={{padding:16}}>
                 <span className="chip chip-blue"><BookOpen size={14}/> Тема</span>
-                <h2 style={{margin:"10px 0",fontSize:22}}>{topic.title}</h2>
+                <h2 style={{margin:"10px 0"}}>{topic.title}</h2>
                 <div style={{display:"grid",gap:10}}>
                   {topic.paragraphs.map((p, i) => (
                     <p key={i} className="small" style={{margin:0,lineHeight:1.7}}>{p}</p>
@@ -118,7 +118,7 @@ export default function Learn() {
               </div>
             )}
 
-            <div className="card" style={{padding:20}}>
+            <div className="card" style={{padding:16}}>
               <span className="chip"><Sigma size={14}/> Справочник формул</span>
               <div style={{display:"grid",gap:12,marginTop:12}}>
                 {FORMULAS.map((f) => (
@@ -132,7 +132,7 @@ export default function Learn() {
             </div>
 
             {gradeLabs.length > 0 && (
-              <div className="card" style={{padding:20}}>
+              <div className="card" style={{padding:16}}>
                 <h3 style={{marginTop:0}}>Лабораторные работы класса</h3>
                 {gradeLabs.map((l) => (
                   <Link key={l.id} href={l.href}
