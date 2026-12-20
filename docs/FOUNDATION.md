@@ -145,7 +145,7 @@ Cloudflare Worker (workers/api): REST + WebSocket
 
 **Vercel (фронт)**
 1. Import repo → Framework: Next.js.
-2. Env: `PHYSICA_API_ORIGIN=https://physica-api.<account>.workers.dev` (Production/Preview/Development).
+2. Env: `PHYSICA_API_ORIGIN=https://physlab-life.<account>.workers.dev` (Production/Preview/Development).
 
 **Cloudflare (API)**
 1. D1 база `lab_plat` создана ✅ (биндинг `DB`) → UUID в переменную `PHYSICA_D1_DATABASE_ID` (Build variable; фолбэки `D1_DATABASE_ID`/`DB`).

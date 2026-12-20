@@ -7,9 +7,13 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceConfig = join(root, "workers/api/wrangler.toml");
 const placeholder = "REPLACE_WITH_D1_DATABASE_ID";
-// UUID базы: основное имя переменной + фолбэки (в дашборде можно назвать её DB)
+// UUID базы: переменная имеет приоритет; последний фолбэк — известный UUID базы lab_plat
+// (accountId-based идентификатор, не секрет; при пересоздании базы задайте PHYSICA_D1_DATABASE_ID)
 const databaseId =
-  process.env.PHYSICA_D1_DATABASE_ID || process.env.D1_DATABASE_ID || process.env.DB;
+  process.env.PHYSICA_D1_DATABASE_ID ||
+  process.env.D1_DATABASE_ID ||
+  process.env.DB ||
+  "8c5c49d0-3b39-46d3-a039-394d20d172a1";
 const args = process.argv.slice(2);
 
 if (!args.length) {
