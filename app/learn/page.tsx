@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { GRADES, FORMULAS, LABS } from "@/lib/data";
 import { contentForGrade } from "@/lib/content/physics-11";
 import Link from "next/link";
-import { BookOpen, Sigma, FlaskConical, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { BookOpen, Sigma, FlaskConical, CheckCircle2 } from "lucide-react";
 
 export default function Learn() {
   const [grade, setGrade] = useState(11);
@@ -42,13 +42,13 @@ export default function Learn() {
 
       {!content && (
         <div className="card" style={{padding:28,marginTop:20,textAlign:"center"}}>
-          <Sparkles size={34} className="muted" style={{margin:"0 auto 10"}}/>
+          <BookOpen size={30} className="muted" style={{margin:"0 auto 10"}}/>
           <h3 style={{margin:"0 0 6"}}>{grade} класс — контент готовится</h3>
           <p className="muted small" style={{margin:"0 auto 16",maxWidth:420,lineHeight:1.6}}>
             Мы добавляем разделы постепенно и только реальные. Первый готовый класс — <b>11 класс, глава 7 «Явление преломления света»</b> с лабораторной работой №5.
           </p>
           <button className="btn btn-primary" onClick={() => { setGrade(11); setTopicId("t1"); }}>
-            Открыть 11 класс <ArrowRight size={16}/>
+            Открыть 11 класс
           </button>
         </div>
       )}
@@ -90,7 +90,7 @@ export default function Learn() {
                 Сборка цепи, чертёж по точкам A, B, C, D, E, F, расчёт n = AE / DC по трём углам падения.
               </p>
               <Link href={`/learn/11/7/${chapter.labs[0]?.id}`} className="btn btn-primary" style={{width:"100%"}}>
-                Открыть работу <ArrowRight size={16}/>
+                Открыть работу
               </Link>
             </div>
           </div>

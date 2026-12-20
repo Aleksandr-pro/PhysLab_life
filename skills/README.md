@@ -47,6 +47,9 @@
 | `brand` | Айдентика, голос бренда, гайдлайны | там же |
 | `banner-design` | Баннеры 22 стилей (social/ads/web/print) | там же |
 | `slides` | HTML-презентации | там же |
+| `frontend-design` | **Главный taste-скилл**: эстетическое направление, анти-ИИ-рассказы, типографика | anthropics/skills (official) |
+| `web-design-guidelines` | Аудит перед публикацией: 100 правил Vercel Web Interface Guidelines | vercel-labs/agent-skills |
+| `taste-skill` | Анти-slop движок стиля: дисперсия/плотность/движение, гайды по layout и craft | Leonxlnx/taste-skill (★120k+) |
 | `3d-website-architect` | Премиум 3D-сайты: Three.js, R3F, GSAP, 13-шаговый процесс | deveshpunjabi/3d-website-skill |
 | `scaffold-3d-site` | Каркас 3D-сайта | skinnye/3d-web-pack |
 | `scroll-3d-scene` | 3D-сцены на скролле | там же |
@@ -54,7 +57,9 @@
 | `add-postprocessing` | Пост-обработка (bloom и пр.) | там же |
 
 ## Когда что применять в этом проекте
-- **Дизайн/оформление платформы** → `ui-ux-pro-max`, `design-system`, `ui-styling`, `brand`
+- **Дизайн/оформление платформы** → сначала `frontend-design` (направление и анти-ИИ-правила),
+  затем `taste-skill` (движок стиля) + `ui-ux-pro-max` (данные: палитры/пары шрифтов),
+  перед публикацией — `web-design-guidelines` (аудит). Дополнительно: `design-system`, `ui-styling`, `brand`
 - **3D в рабочем пространстве ученика** → `3d-website-architect`, `scaffold-3d-site`, `scroll-3d-scene`, `add-postprocessing`, `optimize-3d-assets`
 - **Проектирование API/схемы/разделов** → `domain-modeling`, `codebase-design`
 - **Реализация фич** → `implement` + `tdd`, затем `code-review`
