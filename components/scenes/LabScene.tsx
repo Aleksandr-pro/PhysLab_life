@@ -89,11 +89,13 @@ function Beaker({ m, position = [0, 0, 0] as [number, number, number] }: { m: Ma
 }
 
 /* ---------- Весы рычажные ---------- */
-function Balance({ m, position = [0, 0, 0] as [number, number, number] }: { m: Mats; position?: [number, number, number] }) {
+function Balance({ m, position = [0, 0, 0] as [number, number, number], loadColor = "#CBD5E1", loadScale = 0 }: { m: Mats; position?: [number, number, number]; loadColor?: string; loadScale?: number }) {
   const beam = useRef<THREE.Group>(null);
+  const tilt = Math.min(0.06, Math.max(0, loadScale) * 0.05);
   useFrame((s) => {
-    if (beam.current) beam.current.rotation.z = Math.sin(s.clock.elapsedTime * 1.1) * 0.035;
+    if (beam.current) beam.current.rotation.z = Math.sin(s.clock.elapsedTime * 1.1) * 0.035 + tilt;
   });
+  const loadSize = 0.16 + 0.4 * Math.min(1, Math.max(0, loadScale));
   return (
     <group position={position} scale={0.92}>
       <RoundedBox args={[1.5, 0.16, 0.8]} radius={0.05} smoothness={3} position={[0, 0.08, 0]} material={m.metalDark} />
@@ -110,6 +112,12 @@ function Balance({ m, position = [0, 0, 0] as [number, number, number] }: { m: M
             <mesh position={[0, -0.47, 0]} material={m.metal}>
               <cylinderGeometry args={[0.3, 0.26, 0.05, 22]} />
             </mesh>
+            {s === -1 && loadScale > 0.02 && (
+              <mesh position={[0, -0.445 + loadSize / 2, 0]}>
+                <boxGeometry args={[loadSize, loadSize, loadSize]} />
+                <meshStandardMaterial color={loadColor} roughness={0.5} />
+              </mesh>
+            )}
           </group>
         ))}
       </group>
@@ -207,7 +215,7 @@ function Tools({ m }: { m: Mats }) {
 }
 
 /* ---------- Сцена ---------- */
-function SceneContents({ variant, reduced }: { variant: SceneVariant; reduced: boolean }) {
+function SceneContents({ variant, reduced, loadColor, loadScale }: { variant: SceneVariant; reduced: boolean; loadColor?: string; loadScale?: number }) {
   const m = useMaterials();
   const spin = useRef<THREE.Group>(null);
   useFrame((s) => {
@@ -228,7 +236,7 @@ function SceneContents({ variant, reduced }: { variant: SceneVariant; reduced: b
           <>
             <Flask m={m} position={[-1.5, 0, 0.3]} />
             <Beaker m={m} position={[-0.2, 0, -0.6]} />
-            <Balance m={m} position={[1.4, 0, -0.2]} />
+            <Balance m={m} position={[1.4, 0, -0.2]} loadColor={loadColor} loadScale={loadScale} />
             <Tools m={m} />
           </>
         )}
@@ -258,10 +266,14 @@ export default function LabScene({
   variant = "lab",
   style,
   className,
+  loadColor,
+  loadScale,
 }: {
   variant?: SceneVariant;
   style?: React.CSSProperties;
   className?: string;
+  loadColor?: string;
+  loadScale?: number;
 }) {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -279,7 +291,7 @@ export default function LabScene({
         camera={{ position: [0, 2.1, 6.2], fov: 38 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
-        <SceneContents variant={variant} reduced={reduced} />
+        <SceneContents variant={variant} reduced={reduced} loadColor={loadColor} loadScale={loadScale} />
       </Canvas>
     </div>
   );

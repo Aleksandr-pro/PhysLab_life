@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import SceneBand from "@/components/scenes/SceneBand";
 import { MATERIALS } from "@/lib/data";
 import { Scale, Beaker, Plus, Trash2, CheckCircle2, Circle, Download, Lightbulb } from "lucide-react";
 
@@ -50,6 +51,11 @@ export default function DensityLab(){
           ))}
         </div>
       </div>
+    </div>
+
+    {/* Реальная модель: весы с образцом и посуда — груз растёт с объёмом */}
+    <div style={{height:"clamp(210px,34vw,290px)",marginTop:16,borderRadius:6,overflow:"hidden",border:"1px solid #334155"}}>
+      <SceneBand variant="lab" loadColor={mat.color} loadScale={Math.min(1, Math.max(0, vol/300))}/>
     </div>
 
     {/* Mobile tabs */}

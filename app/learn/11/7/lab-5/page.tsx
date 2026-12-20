@@ -2,12 +2,35 @@
 
 import Shell from "@/components/Shell";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft, FlaskConical, Target, ListChecks, Sigma,
-  CheckCircle2, Circle, RotateCcw, BookOpen, Lightbulb, ClipboardList,
+  CheckCircle2, Circle, RotateCcw, BookOpen, Lightbulb, ClipboardList, Box,
 } from "lucide-react";
 import { contentForGrade } from "@/lib/content/physics-11";
+
+const RefractScene = dynamic(() => import("@/components/scenes/RefractScene"), {
+  ssr: false,
+  loading: () => <div style={{ width: "100%", height: "100%", background: "#0B1220" }} />,
+});
+
+/** Подпись к модели под текущий отмеченный этап */
+const SCENE_CAPTIONS: Record<number, string> = {
+  0: "Отметьте этапы — модель соберёт опыт по шагам.",
+  1: "Собрана цепь: батарея аккумуляторов, лампочка на подставке и ключ.",
+  2: "Перед лампочкой экран с щелью, под ним лист белой бумаги.",
+  3: "Цепь замкнута — через щель на бумаге идёт чёткая полоска света.",
+  4: "Стеклянная пластинка лежит поперёк полоски под углом к лучу.",
+  5: "Контур пластинки и точки A, B, F обведены карандашом.",
+  6: "Пластинка снята, цепь разомкнута — чертёж остался на бумаге.",
+  7: "Проведена окружность радиусом AB с центром в точке B.",
+  8: "Преломлённый луч B–F продлён до точки C на окружности.",
+  9: "В точке B восстановлен перпендикуляр к пластинке — нормаль N.",
+  10: "Из A и C опущены перпендикуляры AE и DC — измеряйте линейкой.",
+  11: "Считаете n = AE / DC — все вычисления в тетради.",
+  12: "Три угла падения: результаты должны совпасть в пределах погрешности.",
+};
 
 const STORAGE_KEY = "labplatform.phys11.lab5.done";
 
@@ -45,6 +68,7 @@ export default function Lab5Page() {
 
   const total = lab.stages.length;
   const doneCount = lab.stages.filter((s) => done.has(s.id)).length;
+  const phase = hydrated ? Math.max(0, ...[...done].map((id) => Number(id.slice(1)) || 0)) : 0;
   const allDone = doneCount === total;
   const pct = Math.round((doneCount / total) * 100);
 
@@ -89,6 +113,18 @@ export default function Lab5Page() {
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}>
           {lab.equipment.map((e) => (<span key={e} className="chip" style={{padding:"8px 12px",fontSize:13}}>{e}</span>))}
         </div>
+      </div>
+
+      {/* Визуальная модель опыта — реальные объекты, поэтапно */}
+      <div className="card" style={{ padding: 14, marginTop: 14 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <b style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}><Box size={17} color="#4F46E5"/> Визуальная модель опыта</b>
+          <span className="chip chip-blue">обновляется по этапам</span>
+        </div>
+        <div style={{ height: "clamp(240px, 44vw, 340px)", marginTop: 10, borderRadius: 6, overflow: "hidden", border: "1px solid var(--border)" }}>
+          <RefractScene phase={phase}/>
+        </div>
+        <p className="muted small" style={{ margin: "8px 0 0" }}>{hydrated ? (SCENE_CAPTIONS[Math.min(phase, 12)] ?? SCENE_CAPTIONS[0]) : "…"}</p>
       </div>
 
       {/* Ход работы */}
