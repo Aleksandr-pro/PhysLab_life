@@ -35,13 +35,13 @@ export const classStudents = async (classId: number) => {
   return list.sort((a, b) => a.fullName.localeCompare(b.fullName, "ru"));
 };
 
-export const toWorkInfo = (a: typeof assignments.$inferSelect): WorkInfo => ({
+export const toWorkInfo = async (a: typeof assignments.$inferSelect): Promise<WorkInfo> => ({
   id: a.id,
   title: a.title,
   workType: a.workType,
   mapRegion: a.mapRegion,
   mapTheme: a.mapTheme,
-  relief: reliefReady(a.mapRegion),
+  relief: await reliefReady(a.mapRegion),
   showLabels: a.showLabels,
   instructions: a.instructions,
   tasks: a.tasks,

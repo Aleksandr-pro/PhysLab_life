@@ -1,19 +1,17 @@
-// Сквозной тест по HTTP против настоящего PostgreSQL и собранного сайта.
-// Нужны: запущенная база (npm run db:local), сборка (npm run build).
-// Что делает: чистая база geophys_e2e → схема → сервер на :3100 → сценарий → остановка сервера.
-import { execFileSync, spawn } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+// Сквозной тест по HTTP против собранного сайта Cloudflare (OpenNext) и локальной D1.
+// Нужна сборка (npm run build). Что делает: чистое состояние D1 → wrangler dev на :3100 → сценарий → остановка.
+import { spawn } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { join } from "node:path";
 import assert from "node:assert/strict";
-import pg from "pg";
+import { DatabaseSync } from "node:sqlite";
 
 const PORT = Number(process.env.E2E_PORT || 3100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const ADMIN = { login: "admin", password: "adminpass2026" };
-const PG_ADMIN_URL = process.env.E2E_PG || "postgresql://postgres:postgres@127.0.0.1:5432/postgres";
-const DB_NAME = "geophys_e2e";
-const DB_URL = PG_ADMIN_URL.replace(/\/[^/]*$/, `/${DB_NAME}`);
+const STATE = ".wrangler/e2e-state";
 
-if (!existsSync(".next/BUILD_ID")) {
+if (!existsSync(".open-next/worker.js")) {
   console.error("Нет сборки. Сначала: npm run build");
   process.exit(1);
 }
@@ -31,42 +29,55 @@ const check = (name, fn) => {
   }
 };
 
-/* ---------- база ---------- */
-async function resetDatabase() {
-  const c = new pg.Client({ connectionString: PG_ADMIN_URL });
-  await c.connect();
-  await c.query(`DROP DATABASE IF EXISTS ${DB_NAME} WITH (FORCE)`);
-  await c.query(`CREATE DATABASE ${DB_NAME}`);
-  await c.end();
-  execFileSync("npx", ["drizzle-kit", "push", "--force"], {
-    env: { ...process.env, DATABASE_URL: DB_URL },
-    stdio: "ignore",
-  });
+/* ---------- база (локальная D1 = SQLite-файл в состоянии wrangler) ---------- */
+function findD1File(dir) {
+  if (!existsSync(dir)) return null;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) {
+      const found = findD1File(p);
+      if (found) return found;
+    } else if (name.endsWith(".sqlite")) {
+      return p;
+    }
+  }
+  return null;
 }
 
-async function sql(text, params = []) {
-  const c = new pg.Client({ connectionString: DB_URL });
-  await c.connect();
+function resetDatabase() {
+  rmSync(STATE, { recursive: true, force: true });
+}
+
+function sql(text, params = []) {
+  const file = findD1File(join(STATE, "v3", "d1"));
+  if (!file) throw new Error("Файл локальной D1 не найден");
+  const db = new DatabaseSync(file, { readOnly: true });
   try {
-    return (await c.query(text, params)).rows;
+    return db.prepare(text).all(...params);
   } finally {
-    await c.end();
+    db.close();
   }
 }
 
 /* ---------- сервер ---------- */
 function startServer() {
-  const child = spawn("npx", ["next", "start", "-H", "127.0.0.1", "-p", String(PORT)], {
-    detached: true, // отдельная группа: остановка убивает и npx, и сам сервер
-    env: {
-      ...process.env,
-      DATABASE_URL: DB_URL,
-      ADMIN_LOGIN: ADMIN.login,
-      ADMIN_PASSWORD: ADMIN.password,
-      ADMIN_NAME: "Администратор теста",
+  const child = spawn(
+    "npx",
+    [
+      "wrangler", "dev",
+      "--ip", "127.0.0.1",
+      "--port", String(PORT),
+      "--persist-to", STATE,
+      "--var", `ADMIN_LOGIN:${ADMIN.login}`,
+      "--var", `ADMIN_PASSWORD:${ADMIN.password}`,
+      "--var", "ADMIN_NAME:Администратор теста",
+    ],
+    {
+      detached: true, // отдельная группа: остановка убивает и npx, и сам сервер
+      env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },
+      stdio: ["ignore", "pipe", "pipe"],
     },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  );
   let log = "";
   child.stdout.on("data", (d) => (log += d));
   child.stderr.on("data", (d) => (log += d));
@@ -75,7 +86,7 @@ function startServer() {
 }
 
 async function waitReady() {
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 240; i++) {
     try {
       const r = await fetch(`${BASE}/api/health`);
       if (r.ok) return;
@@ -84,11 +95,11 @@ async function waitReady() {
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error("Сервер не поднялся за 60 секунд");
+  throw new Error("Сервер не поднялся за 120 секунд");
 }
 
 /* ---------- вызов серверных действий (протокол Next Server Actions) ---------- */
-const manifest = JSON.parse(readFileSync(".next/server/server-reference-manifest.json", "utf8"));
+const manifest = JSON.parse(readFileSync(".open-next/server-functions/default/.next/server/server-reference-manifest.json", "utf8"));
 const ACTION = Object.fromEntries(Object.entries(manifest.node).map(([id, v]) => [v.exportedName, id]));
 
 function encodeArgs(args) {
@@ -201,8 +212,8 @@ async function scenario() {
     assert.ok(rules(teacher.password), `пароль не по правилам: ${teacher.password}`);
   });
 
-  const [cls] = await sql("select id from classes where grade = 7 and letter = 'А'");
-  const [tRow] = await sql("select id from users where login = $1", [teacher.login]);
+  const [cls] = await sql("select id from gp_classes where grade = 7 and letter = 'А'");
+  const [tRow] = await sql("select id from gp_users where login = ?", [teacher.login]);
   const linked = await action("setClassTeachers", [null, form({ classId: cls.id, teacher: tRow.id })], adminCookie);
   check("учитель привязан к классу", () => assert.equal(linked.result?.ok, "Сохранено"));
 
@@ -287,7 +298,7 @@ async function scenario() {
   check("после сдачи работа не меняется", () => assert.match(again.result?.error ?? "", /уже отправлена/));
 
   console.log("Проверка и оценка учителем");
-  const [sub] = await sql("select s.id, s.status from submissions s join users u on u.id = s.student_id where u.login = $1", [students[0].login]);
+  const [sub] = await sql("select s.id, s.status from gp_submissions s join gp_users u on u.id = s.student_id where u.login = ?", [students[0].login]);
   check("в базе работа со статусом «submitted»", () => assert.equal(sub.status, "submitted"));
   const pending = await page("/teacher/check", teacherCookie);
   check("работа видна в очереди проверки", () => assert.equal(pending.status, 200));
@@ -295,7 +306,7 @@ async function scenario() {
   check("оценка вне диапазона 1–10 отклоняется", () => assert.equal(badGrade.result?.error, "Выберите оценку от 1 до 10"));
   const graded = await action("reviewSubmission", [{ submissionId: sub.id, action: "grade", grade: 9, comment: "Хорошая работа" }], teacherCookie);
   check("учитель ставит оценку 9", () => assert.deepEqual(graded.result, {}));
-  const [after] = await sql("select status, grade from submissions where id = $1", [sub.id]);
+  const [after] = await sql("select status, grade from gp_submissions where id = ?", [sub.id]);
   check("в базе оценка 9 и статус «graded»", () => {
     assert.equal(after.status, "graded");
     assert.equal(after.grade, 9);
@@ -336,7 +347,7 @@ async function scenario() {
 
 /* ---------- запуск ---------- */
 console.log("Готовлю чистую базу и сервер");
-await resetDatabase();
+resetDatabase();
 const server = startServer();
 let code = 0;
 try {

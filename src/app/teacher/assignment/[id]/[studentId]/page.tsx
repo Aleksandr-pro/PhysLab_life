@@ -45,7 +45,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
   return (
     <Workspace
       key={current.id}
-      work={toWorkInfo(a)}
+      work={await toWorkInfo(a)}
       initial={current.data}
       editable={false}
       status={current.status}
