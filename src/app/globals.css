@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.light-surface {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --sunken: #eeeeeb;
+  --text: #191b1a;
+  --muted: #646a68;
+  --line: #e0e1dd;
+  --line-strong: #c3c6c0;
+  --accent: #1f4f5c;
+  --accent-hover: #173d47;
+  --on-accent: #ffffff;
+  --accent-soft: #e5edee;
+  --danger: #9d3131;
+  --ok: #2c6a46;
+  --warn: #875712;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #131515;
+  --surface: #1a1d1d;
+  --sunken: #222626;
+  --text: #e6e8e6;
+  --muted: #959c9a;
+  --line: #2b3030;
+  --line-strong: #404747;
+  --accent: #8dbac4;
+  --accent-hover: #a6cbd3;
+  --on-accent: #0e1a1d;
+  --accent-soft: #213034;
+  --danger: #e08c85;
+  --ok: #84c29e;
+  --warn: #d8ac62;
+  color-scheme: dark;
+}
+
+/* Рабочая область карты всегда светлая, даже в тёмной теме */
+.dark .light-surface {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --sunken: #eeeeeb;
+  --text: #191b1a;
+  --muted: #646a68;
+  --line: #e0e1dd;
+  --line-strong: #c3c6c0;
+  --accent: #1f4f5c;
+  --accent-hover: #173d47;
+  --on-accent: #ffffff;
+  --accent-soft: #e5edee;
+  --danger: #9d3131;
+  color-scheme: light;
+  color: var(--text);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: "Golos Text Variable", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  button:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.375rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--sunken);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-danger {
+    color: var(--danger);
+  }
+  .btn-sm {
+    min-height: 2rem;
+    padding: 0 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .btn-icon {
+    width: 2.375rem;
+    padding: 0;
+  }
+  .input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+  }
+  @media (min-width: 768px) {
+    .input {
+      font-size: 0.875rem;
+    }
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .choice {
+    display: block;
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .choice:has(:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .choice:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .data-table {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+  }
+  .data-table th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding: 0.6rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 0.65rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table tr:last-child td {
+    border-bottom: 0;
+  }
+}

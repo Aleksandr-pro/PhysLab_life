@@ -1,12 +1,11 @@
 node_modules/
 .next/
 out/
+.env
 .env*.local
 *.log
 .DS_Store
-.wrangler/
-.dev.vars
-workers/api/.dev.vars
-workers/api/.wrangler-generated-*.toml
 *.tsbuildinfo
-__pycache__/
+next-env.d.ts
+google_drive/
+.pgdata/
