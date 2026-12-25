@@ -22,7 +22,7 @@ export default async function EditAssignment({ params }: { params: Promise<{ id:
   return (
     <AppShell user={user}>
       <PageHeader title="Изменить задание" />
-      <AssignmentForm classes={await teacherClassList(user.id)} cancelHref={`/teacher/assignment/${a.id}`} reliefMissing={missingReliefNames()} initial={{ ...a, tasks: a.tasks.join("\n") }} />
+      <AssignmentForm classes={await teacherClassList(user.id)} cancelHref={`/teacher/assignment/${a.id}`} reliefMissing={await missingReliefNames()} initial={{ ...a, tasks: a.tasks.join("\n") }} />
     </AppShell>
   );
 }

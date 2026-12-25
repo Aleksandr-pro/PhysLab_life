@@ -31,7 +31,7 @@ export default async function WorkPage({ params }: { params: Promise<{ id: strin
   return (
     <Workspace
       key={a.id}
-      work={toWorkInfo(a)}
+      work={await toWorkInfo(a)}
       initial={s?.data ?? emptyData()}
       editable={status === "new" || status === "draft" || status === "returned"}
       status={status}

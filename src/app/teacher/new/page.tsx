@@ -23,7 +23,7 @@ export default async function NewAssignment({ searchParams }: { searchParams: Pr
       <AssignmentForm
         classes={classes}
         cancelHref="/teacher"
-        reliefMissing={missingReliefNames()}
+        reliefMissing={await missingReliefNames()}
         initial={{ title: "", workType: "homework", mapRegion: "kz", mapTheme: "physical", showLabels: false, instructions: "", tasks: "", assignedDate: date, dueDate: addDays(date, 7) }}
       />
     </AppShell>

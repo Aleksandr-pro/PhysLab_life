@@ -8,4 +8,7 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 google_drive/
-.pgdata/
+.wrangler/
+.open-next/
+.dev.vars
+.drizzle-out/

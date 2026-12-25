@@ -1,40 +1,50 @@
-import { boolean, date, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, unique } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { index, integer, primaryKey, sqliteTable, text, unique } from "drizzle-orm/sqlite-core";
 import type { SubmissionData } from "@/lib/map-types";
 
-export const classes = pgTable(
-  "classes",
+// Таблицы имеют префикс gp_: база D1 может уже содержать таблицы прежнего приложения.
+// Все даты хранятся как миллисекунды Unix (integer), булевы — 0/1.
+
+const nowMs = sql`(unixepoch() * 1000)`;
+
+export const classes = sqliteTable(
+  "gp_classes",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     grade: integer("grade").notNull(),
     letter: text("letter").notNull(),
   },
-  (t) => [unique().on(t.grade, t.letter)],
+  (t) => [unique("gp_classes_grade_letter_uq").on(t.grade, t.letter)],
 );
 
-export const users = pgTable(
-  "users",
+export const users = sqliteTable(
+  "gp_users",
   {
-    id: serial("id").primaryKey(),
-    login: text("login").notNull().unique(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    login: text("login").notNull().unique("gp_users_login_uq"),
     passwordHash: text("password_hash").notNull(),
     role: text("role", { enum: ["admin", "teacher", "student"] }).notNull(),
     fullName: text("full_name").notNull(),
     classId: integer("class_id").references(() => classes.id, { onDelete: "set null" }),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(nowMs),
   },
-  (t) => [index("users_class_idx").on(t.classId)],
+  (t) => [index("gp_users_class_idx").on(t.classId)],
 );
 
-export const sessions = pgTable("sessions", {
-  id: text("id").primaryKey(),
-  userId: integer("user_id")
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-});
+export const sessions = sqliteTable(
+  "gp_sessions",
+  {
+    id: text("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("gp_sessions_user_idx").on(t.userId)],
+);
 
-export const teacherClasses = pgTable(
-  "teacher_classes",
+export const teacherClasses = sqliteTable(
+  "gp_teacher_classes",
   {
     teacherId: integer("teacher_id")
       .notNull()
@@ -46,10 +56,10 @@ export const teacherClasses = pgTable(
   (t) => [primaryKey({ columns: [t.teacherId, t.classId] })],
 );
 
-export const assignments = pgTable(
-  "assignments",
+export const assignments = sqliteTable(
+  "gp_assignments",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     teacherId: integer("teacher_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
@@ -61,20 +71,20 @@ export const assignments = pgTable(
     workType: text("work_type", { enum: ["homework", "practical", "lab"] }).notNull(),
     mapRegion: text("map_region", { enum: ["world", "kz"] }).notNull(),
     mapTheme: text("map_theme", { enum: ["contour", "physical", "political", "climate", "zones", "economic"] }).notNull(),
-    showLabels: boolean("show_labels").notNull().default(false),
+    showLabels: integer("show_labels", { mode: "boolean" }).notNull().default(false),
     instructions: text("instructions").notNull().default(""),
-    tasks: jsonb("tasks").$type<string[]>().notNull().default([]),
-    assignedDate: date("assigned_date", { mode: "string" }).notNull(),
-    dueDate: date("due_date", { mode: "string" }).notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    tasks: text("tasks", { mode: "json" }).$type<string[]>().notNull().default([]),
+    assignedDate: text("assigned_date").notNull(),
+    dueDate: text("due_date").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(nowMs),
   },
-  (t) => [index("assignments_class_date_idx").on(t.classId, t.assignedDate)],
+  (t) => [index("gp_assignments_class_date_idx").on(t.classId, t.assignedDate)],
 );
 
-export const submissions = pgTable(
-  "submissions",
+export const submissions = sqliteTable(
+  "gp_submissions",
   {
-    id: serial("id").primaryKey(),
+    id: integer("id").primaryKey({ autoIncrement: true }),
     assignmentId: integer("assignment_id")
       .notNull()
       .references(() => assignments.id, { onDelete: "cascade" }),
@@ -82,12 +92,12 @@ export const submissions = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     status: text("status", { enum: ["draft", "submitted", "returned", "graded"] }).notNull().default("draft"),
-    data: jsonb("data").$type<SubmissionData>().notNull(),
+    data: text("data", { mode: "json" }).$type<SubmissionData>().notNull(),
     grade: integer("grade"),
     comment: text("comment").notNull().default(""),
-    submittedAt: timestamp("submitted_at", { withTimezone: true }),
-    gradedAt: timestamp("graded_at", { withTimezone: true }),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    submittedAt: integer("submitted_at", { mode: "timestamp_ms" }),
+    gradedAt: integer("graded_at", { mode: "timestamp_ms" }),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(nowMs),
   },
-  (t) => [unique().on(t.assignmentId, t.studentId)],
+  (t) => [unique("gp_submissions_assignment_student_uq").on(t.assignmentId, t.studentId)],
 );

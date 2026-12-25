@@ -1,0 +1,28 @@
+# Единый Worker: сайт (Next.js через OpenNext) + API + база D1.
+# Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy` (дефолты).
+name = "physlab-life"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-03"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+# Переменные и секреты, заданные в дашборде Cloudflare (ADMIN_LOGIN, ADMIN_PASSWORD, ADMIN_NAME), не затираются
+keep_vars = true
+workers_dev = true
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lab_plat"
+database_id = "8c5c49d0-3b39-46d3-a039-394d20d172a1"
+
+# Прежний Durable Object RoomHub (от старого приложения) больше не используется.
+# История миграций сохранена (v1), v2 удаляет класс.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomHub"]
+
+[[migrations]]
+tag = "v2"
+deleted_classes = ["RoomHub"]

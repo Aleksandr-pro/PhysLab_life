@@ -103,10 +103,12 @@ export async function setClassTeachers(_: FormState, form: FormData): Promise<Fo
   const valid = ids.length
     ? await db.select({ id: users.id }).from(users).where(and(inArray(users.id, ids), eq(users.role, "teacher")))
     : [];
-  await db.transaction(async (tx) => {
-    await tx.delete(teacherClasses).where(eq(teacherClasses.classId, classId));
-    if (valid.length) await tx.insert(teacherClasses).values(valid.map((t) => ({ classId, teacherId: t.id })));
-  });
+  // D1 не поддерживает интерактивные транзакции: замена состава — одним пакетом (атомарно)
+  const ops = [db.delete(teacherClasses).where(eq(teacherClasses.classId, classId))] as const;
+  const batch = valid.length
+    ? [...ops, db.insert(teacherClasses).values(valid.map((t) => ({ classId, teacherId: t.id })))]
+    : [...ops];
+  await db.batch(batch as unknown as [(typeof ops)[0], ...never[]]);
   revalidatePath("/admin", "layout");
   return { ok: "Сохранено" };
 }

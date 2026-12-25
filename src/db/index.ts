@@ -1,24 +1,51 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import "server-only";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { drizzle, type DrizzleD1Database } from "drizzle-orm/d1";
+import * as schema from "./schema";
+import { DDL } from "./ddl";
 
-const databaseUrl = process.env.DATABASE_URL;
+export type Db = DrizzleD1Database<typeof schema>;
 
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
+const instances = new WeakMap<object, Db>();
+
+/** Экземпляр drizzle, привязанный к биндингу DB текущего запроса Cloudflare. */
+export function getDb(): Db {
+  const { env } = getCloudflareContext();
+  const d1 = (env as { DB?: D1Database }).DB;
+  if (!d1) throw new Error("Биндинг D1 «DB» не найден: проверьте wrangler.toml");
+  let db = instances.get(d1);
+  if (!db) {
+    db = drizzle(d1, { schema });
+    instances.set(d1, db);
+  }
+  return db;
 }
 
-const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
-};
+/**
+ * Совместимый с прежним кодом объект `db`: каждый вызов берёт экземпляр текущего запроса.
+ * Транзакций в D1 нет — пакетные операции выполняются через db.batch([...]).
+ */
+export const db = new Proxy({} as Db, {
+  get(_target, prop) {
+    const current = getDb();
+    const value = Reflect.get(current, prop, current);
+    return typeof value === "function" ? value.bind(current) : value;
+  },
+});
 
-export const pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  new Pool({
-    connectionString: databaseUrl,
-  });
+let schemaReady: Promise<void> | null = null;
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+/** Создаёт таблицы, если их ещё нет. Один раз на экземпляр Worker. */
+export function ensureSchema(): Promise<void> {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      const { env } = getCloudflareContext();
+      const d1 = (env as { DB: D1Database }).DB;
+      await d1.batch(DDL.map((sql) => d1.prepare(sql)));
+    })().catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
+  }
+  return schemaReady;
 }
-
-export const db = drizzle(pool);

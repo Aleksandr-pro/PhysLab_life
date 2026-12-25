@@ -105,7 +105,7 @@ export function Workspace(props: Props) {
   useEffect(() => {
     let alive = true;
     fetch(`/maps/${work.mapRegion}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => (r.ok ? (r.json() as Promise<MapData>) : Promise.reject()))
       .then((d) => alive && setMap(d))
       .catch(() => alive && setMapError(true));
     return () => {
